@@ -10,3 +10,10 @@ data/settings.json
 dist/
 build/
 screenshots/
+
+data/uploads/
+data/previews/
+data/artifacts/
+data/uvicorn*.log
+pytest.xml
+pytest.log

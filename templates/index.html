@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{{ p.name }} 工作台{% endblock %}
+{% block title %}{{ p.name }} · 遮挡台{% endblock %}
 {% block body %}
 <main class="shell">
   <section class="hero small">
@@ -10,34 +10,58 @@
   </section>
 
   {% if records %}
-<section class="current-strip"><div><span class="eyebrow">最近处理</span><b>{{ records[0].summary }}</b></div><span class="muted">{{ records[0].created_at[:10] }}</span></section>
-{% endif %}
+  <section class="current-strip"><div><span class="eyebrow">最近一次</span><b>{{ records[0].summary }}</b></div><span class="muted">{{ records[0].created_at[:16].replace('T',' ') }}</span></section>
+  {% endif %}
 
-  <div class="workspace">
-    <section class="pad">
+  <div class="workspace mask-workspace">
+    <section class="pad mask-pad">
       {% if error %}<div class="alert">{{ error }}</div>{% endif %}
-      {% if draft %}<div class="draftbar">已带入 AI 助手草稿；确认字段后再执行。<a href="/app">清掉</a></div>{% endif %}
-      <form method="post" action="/app/run" enctype="multipart/form-data">
-        {% for f in p.fields %}
-          {% if f.type == "file" %}
-            <label class="field"><span>{{ f.label }}</span><input type="file" name="{{ f.name }}" {% if f.multiple %}multiple{% endif %} accept="{{ f.accept|default('') }}"></label>
-          {% else %}
-            <label class="field"><span>{{ f.label }}</span><textarea name="{{ f.name }}" rows="{{ f.rows|default(4) }}" placeholder="{{ f.placeholder|default('') }}">{{ values.get(f.name,'') }}</textarea></label>
-          {% endif %}
-        {% endfor %}
-        <div class="actionline"><button class="btn" type="submit">{{ p.action }}</button><button class="btn ghost" type="button" id="fill-sample">填入样例</button>
-        <a class="btn ghost" href="/app/assistant">让 AI 帮我填</a></div>
-        <p class="fine">结果由本地规则复算；样例和真实资料都保留在记录里，可区分。</p>
+      {% if draft %}<div class="draftbar">已带入 AI 助手草稿；系统会把候选框标成待确认，请逐条核对坐标。<a href="/app">清掉</a></div>{% endif %}
+      <form method="post" action="/app/preview" enctype="multipart/form-data" class="mask-form">
+        <div class="upload-zone">
+          <div class="upload-copy">
+            <span class="eyebrow">Step 01 · 源文件</span>
+            <h2>上传一份有文字层的 PDF</h2>
+            <p>系统只读取本机文件：渲染页图用于预览，导出时重建图像层。原文件不会上传到模型。</p>
+            <div class="upload-meta"><span>≤ 20 MB</span><span>≤ 30 页</span><span>PDF 点坐标</span></div>
+          </div>
+          <label class="file-drop">
+            <input type="file" name="pdf" accept="application/pdf,.pdf" required>
+            <span class="file-icon">PDF</span>
+            <b>选择 PDF</b>
+            <small>点击选择；不会覆盖原文件</small>
+          </label>
+        </div>
+
+        <label class="field box-field">
+          <span>Step 02 · 遮挡框 <em>page,label,x,y,w,h,ok</em></span>
+          <textarea name="boxes" rows="10" spellcheck="false">{{ values.get('boxes','') }}</textarea>
+          <small class="field-hint">坐标单位是 PDF 点，原点在页面左上角；ok=yes 才会计入导出。有 no 时导出会被拒绝。</small>
+        </label>
+
+        <div class="actionline">
+          <button class="btn" type="submit">{{ p.action }}</button>
+          <button class="btn ghost" type="button" id="fill-sample">填入样例框</button>
+          <a class="btn ghost" href="/static/samples/mask-sample.pdf" download>下载样例 PDF</a>
+          <a class="btn ghost" href="/app/assistant">让 AI 帮我填</a>
+        </div>
+        <p class="fine">样例 PDF 含 2 页文字层：姓名、证件号、账号。预览页会直接画出框位；确认后才生成可下载副本。</p>
       </form>
     </section>
 
-    <aside class="side">
-      <span class="eyebrow">最近处理</span>
-{% if records %}
+    <aside class="side mask-side">
+      <span class="eyebrow">导出门槛</span>
+      <div class="gate-list">
+        <div><b>01</b><span>框必须落在页面内</span></div>
+        <div><b>02</b><span>每个框 ok=yes</span></div>
+        <div><b>03</b><span>输出文本层复核为空</span></div>
+      </div>
+      <span class="eyebrow recent-head">最近处理</span>
+      {% if records %}
         {% for r in records %}
-          <a class="recent" href="/app/records/{{ r.id }}"><b>{{ r.summary[:52] }}</b><span>{{ r.created_at[:16].replace('T',' ') }}</span></a>
+          <a class="recent" href="/app/records/{{ r.id }}"><b>{{ r.summary[:52] }}</b><span>{{ r.created_at[:16].replace('T',' ') }} · {{ '预览' if r.status == 'draft' else '已导出' }}</span></a>
         {% endfor %}
-      {% else %}<p class="empty">还没有记录。先用样例跑一单。</p>{% endif %}
+      {% else %}<p class="empty">还没有记录。上传样例 PDF 跑第一单。</p>{% endif %}
       <a class="side-link" href="/app/records">全部记录 →</a>
     </aside>
   </div>
@@ -51,6 +75,12 @@ document.getElementById('fill-sample')?.addEventListener('click', () => {
     const el = document.querySelector(`[name="${k}"]`);
     if (el) { el.value = v; el.dispatchEvent(new Event('input', {bubbles:true})); }
   }
+});
+const fileInput = document.querySelector('input[type=file]');
+fileInput?.addEventListener('change', () => {
+  const drop = fileInput.closest('.file-drop');
+  const name = fileInput.files?.[0]?.name;
+  if (name) { drop.classList.add('has-file'); drop.querySelector('b').textContent = name; }
 });
 </script>
 {% endblock %}

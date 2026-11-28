@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}{{ rec.result.title }} · {{ p.name }}{% endblock %}
+{% block body %}
+<main class="shell">
+  <a class="backlink" href="/app">← 回到遮挡台</a>
+  {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+  <header class="detail-head">
+    <div>
+      <span class="eyebrow">{{ '遮挡预览' if rec.result.kind == 'mask-preview' else '已导出副本' }} · {{ rec.created_at[:16].replace('T',' ') }}</span>
+      <h1>{{ rec.result.title }}</h1>
+      <p class="deck">{{ rec.result.summary }}</p>
+    </div>
+    <span class="status-badge {{ 'draft' if rec.result.kind == 'mask-preview' else 'ok' }}">{{ '待确认' if rec.result.kind == 'mask-preview' else '已完成' }}</span>
+  </header>
+
+  <section class="metrics mask-metrics">
+    {% for m in rec.result.metrics %}
+      <div class="metric {{ m.tone|default('') }}"><span>{{ m.label }}</span><b>{{ m.value }}</b></div>
+    {% endfor %}
+  </section>
+
+  <div class="detail-grid">
+    <section class="pad preview-pad">
+      <div class="preview-toolbar">
+        <div><span class="eyebrow">实际页面</span><h2>框位与覆盖预览</h2></div>
+        <span class="legend"><i class="legend-solid"></i>已确认 <i class="legend-pending"></i>待确认</span>
+      </div>
+      <div class="page-grid">
+        {% for page in pages %}
+        <figure class="page-card">
+          <div class="page-frame" style="aspect-ratio:{{ page.w }}/{{ page.h }}">
+            <img src="{{ page.image }}" alt="第 {{ page.number }} 页预览" loading="lazy">
+            {% for b in page.boxes %}
+            <div class="mask-box {{ 'is-pending' if not b.ok else '' }}"
+                 style="left:{{ (b.x / page.w * 100)|round(2) }}%;top:{{ (b.y / page.h * 100)|round(2) }}%;width:{{ (b.w / page.w * 100)|round(2) }}%;height:{{ (b.h / page.h * 100)|round(2) }}%">
+              <span>{{ b.label }}</span>
+            </div>
+            {% endfor %}
+          </div>
+          <figcaption><b>第 {{ page.number }} 页</b><span>{{ page.w }} × {{ page.h }} pt · 文字层 {{ page.chars }} 字 · {{ page.boxes|length }} 框</span></figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+      <p class="fine">红色斜纹是尚未确认的框；导出时只接受 ok=yes 的框。最终副本每页都是图像层。</p>
+    </section>
+
+    <aside class="side detail-side">
+      {% if rec.result.kind == 'mask-preview' %}
+      <span class="eyebrow">下一步</span>
+      <h2 class="side-title">确认后生成副本</h2>
+      <p class="side-copy">当前只是预览。点击导出会重新读取源 PDF，把每个框填黑，并把整页渲染成图像层，再复核文本层为空。</p>
+      <form method="post" action="/app/records/{{ rec.id }}/redact">
+        <button class="btn" type="submit">确认并导出脱敏副本</button>
+      </form>
+      {% else %}
+      <span class="eyebrow">交付</span>
+      <h2 class="side-title">下载脱敏副本</h2>
+      <p class="side-copy">已复核：输出 PDF 无文本层，被遮文字无法搜索、复制或提取。</p>
+      <a class="btn" href="{{ rec.result.download }}">下载 masked-copy.pdf</a>
+      <a class="btn ghost" href="/app/records/{{ rec.id }}.csv">导出框清单 CSV</a>
+      {% endif %}
+      <a class="btn ghost" href="/app/records/{{ rec.id }}.md">导出复核 Markdown</a>
+
+      <div class="source-kv">
+        <div><b>源文件</b><span>{{ rec.fields.pdf_name }}</span></div>
+        <div><b>记录</b><span>{{ rec.id }}</span></div>
+        <div><b>状态</b><span>{{ rec.status }}</span></div>
+      </div>
+
+      {% for section in rec.result.sections %}
+        <div class="side-sect">
+          <span class="eyebrow">{{ section.heading }}</span>
+          {% if section.type == 'table' %}
+            <div class="mini-table"><table><thead><tr>{% for c in section.columns %}<th>{{ c }}</th>{% endfor %}</tr></thead><tbody>{% for row in section.rows %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+          {% elif section.type == 'list' %}
+            <ul class="bullet">{% for item in section['items'] %}<li>{{ item }}</li>{% endfor %}</ul>
+          {% else %}<p>{{ section.text }}</p>{% endif %}
+        </div>
+      {% endfor %}
+    </aside>
+  </div>
+</main>
+{% endblock %}

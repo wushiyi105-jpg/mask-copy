@@ -7,13 +7,15 @@ from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
-from fastapi import FastAPI, Form, Request
-from fastapi.responses import HTMLResponse, PlainTextResponse, RedirectResponse
+from fastapi import FastAPI, File, Form, Request, UploadFile
+from fastapi.responses import FileResponse, HTMLResponse, PlainTextResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
+from mask_copy.adapters import pdf
 from mask_copy.adapters.db import init_db, store
 from mask_copy.adapters.model_api import OpenAICompatibleClient
+from mask_copy.app import service
 from mask_copy.app.assistant import generate_draft
 from mask_copy.app.service import execute
 from mask_copy.domain.reconcile import DomainError
@@ -25,9 +27,13 @@ ROOT = Path(__file__).resolve().parents[2]
 SETTINGS_PATH = ROOT / "data" / "settings.json"
 SLUG = PRODUCT.get("slug") or PRODUCT.get("repo") or "mask-copy"
 KIND = PRODUCT.get("kind") or SLUG
+UPLOAD_DIR = ROOT / "data" / "uploads"
+UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 settings_store = SettingsStore(SETTINGS_PATH)
 TEMPLATES = Jinja2Templates(directory=str(ROOT / "templates"))
 TEMPLATES.env.globals["p"] = PRODUCT
+MAX_UPLOAD = 20 * 1024 * 1024
+MAX_PAGES = 30
 
 app = FastAPI(title=PRODUCT["name"])
 app.mount("/static", StaticFiles(directory=str(ROOT / "static")), name="static")
@@ -75,7 +81,7 @@ def landing(request: Request):
 @app.get("/app", response_class=HTMLResponse)
 def workbench(request: Request):
     draft = None
-    vals = {}
+    vals = {"boxes": PRODUCT["sample"]["boxes"]}
     draft_id = request.query_params.get("draft")
     if draft_id:
         rec = store.get(draft_id)
@@ -87,26 +93,70 @@ def workbench(request: Request):
     })
 
 
-@app.post("/app/run")
-async def run_product(request: Request):
-    form = await request.form()
-    fields = {}
-    for item in PRODUCT["fields"]:
-        name = item["name"]
-        if item.get("type") == "file":
-            upload = form.get(name)
-            if upload and getattr(upload, "filename", ""):
-                fields[name] = {"filename": upload.filename, "size": 0}
-            else:
-                fields[name] = ""
-        else:
-            fields[name] = str(form.get(name, ""))
+async def _receive_pdf(upload: UploadFile | None) -> tuple[Path, str]:
+    if upload is None or not getattr(upload, "filename", ""):
+        raise DomainError("请先选择一份有文字层的 PDF")
+    name = Path(upload.filename or "upload.pdf").name
+    if not name.lower().endswith(".pdf"):
+        raise DomainError("只接受 .pdf 文件")
+    content = await upload.read()
+    if len(content) > MAX_UPLOAD:
+        raise DomainError(f"PDF 超过 {MAX_UPLOAD // (1024 * 1024)} MB 限制")
+    if content[:4] != b"%PDF":
+        raise DomainError("文件头不是 PDF，无法读取页面")
+    target = UPLOAD_DIR / f"{uuid4().hex[:12]}.pdf"
+    target.write_bytes(content)
     try:
-        data = execute(fields)
+        pages = pdf.inspect(target)
+    except Exception as exc:
+        target.unlink(missing_ok=True)
+        raise DomainError(f"PDF 无法读取：{exc}") from exc
+    if len(pages) > MAX_PAGES:
+        target.unlink(missing_ok=True)
+        raise DomainError(f"PDF 有 {len(pages)} 页，超过 {MAX_PAGES} 页限制")
+    return target, name
+
+
+def _preview_pages(rec: dict[str, Any]) -> list[dict[str, Any]]:
+    preview = rec["result"].get("preview", {})
+    all_boxes = preview.get("boxes", {})
+    pages = []
+    for page in preview.get("pages", []):
+        boxes = all_boxes.get(str(page["number"]), all_boxes.get(page["number"], []))
+        pages.append({**page, "boxes": boxes})
+    return pages
+
+
+@app.post("/app/preview")
+async def preview_pdf(request: Request, boxes: str = Form(""), pdf_file: UploadFile | None = File(None, alias="pdf")):
+    try:
+        source, name = await _receive_pdf(pdf_file)
+        data = service.preview({"boxes": boxes}, source, name)
         store.save("mask-copy", data["status"], data["fields"], data["result"], data["id"])
     except DomainError as exc:
         return TEMPLATES.TemplateResponse(request, "index.html", {
-            "values": fields, "records": store.list("mask-copy", 6), "draft": None, "error": str(exc),
+            "values": {"boxes": boxes}, "records": store.list("mask-copy", 6), "draft": None, "error": str(exc),
+        }, status_code=400)
+    return RedirectResponse(f"/app/records/{data['id']}", status_code=303)
+
+
+@app.post("/app/run")
+async def run_product(request: Request, boxes: str = Form(""), pdf_file: UploadFile | None = File(None, alias="pdf")):
+    """兼容旧入口；真实流程与 /app/preview 相同。"""
+    return await preview_pdf(request, boxes, pdf_file)
+
+
+@app.post("/app/records/{record_id}/redact")
+def redact_record(request: Request, record_id: str):
+    rec = store.get(record_id)
+    if rec is None or rec["kind"] != "mask-copy":
+        return PlainTextResponse("记录不存在", status_code=404)
+    try:
+        data = service.redact(rec)
+        store.save("mask-copy", "ok", data["fields"], data["result"], data["id"])
+    except DomainError as exc:
+        return TEMPLATES.TemplateResponse(request, "mask_record.html", {
+            "rec": rec, "pages": _preview_pages(rec), "error": str(exc),
         }, status_code=400)
     return RedirectResponse(f"/app/records/{data['id']}", status_code=303)
 
@@ -142,12 +192,39 @@ def export_csv(record_id: str):
                              headers={"Content-Disposition": f'attachment; filename="{record_id}.csv"'})
 
 
+@app.get("/app/records/{record_id}/download.pdf")
+def download_pdf(record_id: str):
+    rec = store.get(record_id)
+    if rec is None or rec["result"].get("kind") != "mask-copy":
+        return PlainTextResponse("脱敏副本不存在", status_code=404)
+    path = Path(rec["fields"].get("artifact_path", ""))
+    if not path.is_file():
+        return PlainTextResponse("脱敏副本文件已丢失，请重新导出", status_code=404)
+    return FileResponse(path, media_type="application/pdf", filename="masked-copy.pdf")
+
+
+@app.get("/files/{path:path}")
+def serve_file(path: str):
+    base = (ROOT / "data").resolve()
+    target = (base / path).resolve()
+    if not str(target).startswith(str(base)) or not target.is_file():
+        return PlainTextResponse("文件不存在", status_code=404)
+    return FileResponse(target)
+
+
 @app.get("/app/records/{record_id}", response_class=HTMLResponse)
 def record_detail(request: Request, record_id: str):
     rec = store.get(record_id)
     if rec is None:
         return PlainTextResponse("记录不存在", status_code=404)
-    return TEMPLATES.TemplateResponse(request, "record.html", {"rec": rec})
+    template = "mask_record.html" if rec["result"].get("kind") in {"mask-preview", "mask-copy"} else "record.html"
+    pages = []
+    preview = rec["result"].get("preview", {})
+    all_boxes = preview.get("boxes", {})
+    for page in preview.get("pages", []):
+        boxes = all_boxes.get(str(page["number"]), all_boxes.get(page["number"], []))
+        pages.append({**page, "boxes": boxes})
+    return TEMPLATES.TemplateResponse(request, template, {"rec": rec, "pages": pages, "error": None})
 
 
 def _markdown(rec: dict[str, Any]) -> str:

@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from fastapi.testclient import TestClient
 
 from mask_copy.iface import web
@@ -85,6 +87,12 @@ def test_draft_applies_to_form_and_can_be_saved(tmp_path, monkeypatch):
     assert match, response.text
     filled = client.get(f"/app?draft={match.group(1)}")
     assert filled.status_code == 200
-    assert str(PRODUCT["sample"][PRODUCT["fields"][0]["name"]]) in filled.text
-    saved = client.post("/app/run", data=PRODUCT["sample"], follow_redirects=False)
+    assert PRODUCT["sample"]["boxes"].splitlines()[1] in filled.text
+    sample_pdf = Path(__file__).resolve().parents[1] / "static" / "samples" / "mask-sample.pdf"
+    saved = client.post(
+        "/app/preview",
+        data={"boxes": PRODUCT["sample"]["boxes"]},
+        files={"pdf": (sample_pdf.name, sample_pdf.read_bytes(), "application/pdf")},
+        follow_redirects=False,
+    )
     assert saved.status_code == 303

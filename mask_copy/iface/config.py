@@ -7,29 +7,33 @@ PRODUCT = {
   "pkg": "mask_copy",
   "cn": "遮挡副本",
   "kicker": "可复核的脱敏副本",
-  "headline": "发出去之前，先看哪一页还没遮完。",
-  "deck": "按页登记待遮框和确认状态；覆盖率和未核对页分开显示，输出只保留处理后的图像层。",
-  "action": "核对遮挡覆盖",
+  "headline": "发出去之前，先在页面上看见每一块遮挡。",
+  "deck": "上传有文字层的 PDF，按 PDF 点框选姓名、账号和金额；预览确认后重建图像层副本，并复核被遮文字无法再被提取。",
+  "action": "上传并预览遮挡",
   "steps": [
-    "导入页列表",
-    "框选并确认遮挡",
-    "导出前逐页核对"
+    "上传有文字层的 PDF",
+    "在页图上核对框位和覆盖",
+    "确认导出并复核文本层为空"
   ],
   "fields": [
     {
-      "name": "pages",
-      "label": "页面（page,w,h,status）",
-      "rows": 6
+      "name": "pdf",
+      "label": "待脱敏 PDF",
+      "type": "file",
+      "accept": "application/pdf,.pdf",
+      "hint": "文本层 PDF；最大 20 MB，最多 30 页"
     },
     {
       "name": "boxes",
-      "label": "遮挡框（page,label,x,y,w,h,ok）",
-      "rows": 8
+      "label": "遮挡框（page,label,x,y,w,h,ok；坐标单位 PDF 点，左上角原点）",
+      "type": "textarea",
+      "rows": 10,
+      "hint": "ok=yes 才会计入导出；有 no 时拒绝导出"
     }
   ],
   "sample": {
-    "pages": "page,w,h,status\n1,595,842,checked\n2,595,842,unchecked\n3,842,595,checked\n4,595,842,unchecked",
-    "boxes": "page,label,x,y,w,h,ok\n1,姓名,60,80,180,30,yes\n1,账号,60,140,260,30,yes\n2,姓名,60,80,180,30,yes\n2,账号,60,140,260,30,no\n3,邮箱,80,90,240,30,no"
+    "pages": "page,w,h,status\n1,595,842,checked\n2,595,842,checked",
+    "boxes": "page,label,x,y,w,h,ok\n1,姓名,60,150,260,24,yes\n1,证件号,60,210,320,24,yes\n2,联系人,60,130,220,24,yes\n2,账号,60,250,320,24,yes"
   },
   "theme": {
     "bg": "#ececec",
