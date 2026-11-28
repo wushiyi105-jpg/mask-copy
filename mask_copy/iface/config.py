@@ -2,6 +2,7 @@
 
 PRODUCT = {
   "name": "Mask Copy",
+  "scope": "local",
   "slug": "mask-copy",
   "pkg": "mask_copy",
   "cn": "遮挡副本",
