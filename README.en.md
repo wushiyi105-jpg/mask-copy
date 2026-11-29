@@ -185,7 +185,7 @@ mask-copy/
 - **Old database regression**: v0.1.2 and v0.1.4 fixtures are snapshotted, upgraded, and compared in CI; an empty database upgrade is also kept.
 - **Container**: the CI `docker` job builds and probes `/app`; not re-run locally because Docker is absent.
 - **Real users and scale**: no real-user trial, 30-page stress test, or real model-key validation; no claim that 85/100 or UI 24/30 has been signed off.
-- **Release**: [v0.1.10](https://github.com/wushiyi105-jpg/mask-copy/releases/tag/v0.1.10). Release metadata and asset digests are in `docs/V0.1.10-VERIFICATION.md`; the v0.1.9 tag/Release stay untouched.
+- **Release**: [v0.1.10](https://github.com/wushiyi105-jpg/mask-copy/releases/tag/v0.1.10) (ID `462298071`, 17 assets). Per-asset digests, tag objects and CI are in `docs/RELEASE-EVIDENCE-v0.1.10.md`; the v0.1.9 tag/Release stay untouched.
 
 ## Container verification
 

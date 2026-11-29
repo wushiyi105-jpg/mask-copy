@@ -194,7 +194,7 @@ mask-copy/
 - **旧库回归**：v0.1.2 / v0.1.4 两套 fixture 在 CI 里先快照、再 `alembic upgrade head`、再逐条比对记录和下载 SHA；空库升级同样保留，检查输出进入工件。
 - **容器**：CI `docker` job 构建镜像并探活 `/app`；本机无 Docker，未本地重复。
 - **真实用户与规模**：未做真实用户试用、30 页大文件压测和真实模型 Key 验证；不宣称 85/100 或 UI 24/30 已签收。
-- **发布**：[v0.1.10 Release](https://github.com/wushiyi105-jpg/mask-copy/releases/tag/v0.1.10)。发布记录和资产摘要见 `docs/V0.1.10-VERIFICATION.md`；v0.1.9 tag/Release 保持不动。
+- **发布**：[v0.1.10 Release](https://github.com/wushiyi105-jpg/mask-copy/releases/tag/v0.1.10)（ID `462298071`，17 个资产）。逐件 digest、tag 对象和 CI 见 `docs/RELEASE-EVIDENCE-v0.1.10.md`；v0.1.9 tag/Release 保持不动。
 
 ## 容器验证
 
