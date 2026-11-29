@@ -1,4 +1,4 @@
-# 页面与工作台 · v0.1.9
+# 页面与工作台 · v0.1.10
 
 ## 站点地图
 
@@ -55,3 +55,4 @@
 - `/app/records/{id}/redact`：确认后重建图像层 PDF；有空页或未确认框返回 400；输出文本/附件/未允许元数据任一未清干净，删除产物并返回 400。`/files/` 只允许 `previews|artifacts/<12位id>/page-N.png`，不提供数据库、设置或上传原文件。
 - `/app/records/{id}/download.pdf`：下载实际脱敏副本。
 - `/files/previews/...`、`/files/artifacts/...`：只读本地页图，路径限制在 `data/` 下。
+

@@ -5,7 +5,7 @@
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)]()
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
-![Mask Copy v0.1.9 工作台到成品](assets/demo.gif)
+![Mask Copy v0.1.10 工作台到成品](assets/demo.gif)
 
 发出 PDF 之前，先在真实页面上看见每一块遮挡，再交付一份能复核的副本。
 
@@ -45,11 +45,11 @@ docker run --rm -p 127.0.0.1:8000:8000 mask-copy
 ### 真实样例
 
 - 源 PDF `static/samples/mask-sample.pdf`：4 页、3863 bytes、SHA-256 `7c17914b57f4553fb05d9ebf4969db36c08a42c5db7d50c4727e448bc36b4af6`；含文字层、白色隐藏文字、`/Rotate 90` 旋转页和 `settlement.csv` 附件。
-- 桌面框 `assets/mask-copy-boxes-v0.1.9.csv`：8 个框、295 bytes、SHA-256 `bf2ac91ab0f22fc5c423fb0c8822815a690b44dd2dcd18925a90e4d501cfaa63`。第 1 页姓名/证件号/银行账号/空白备注，第 2 页联系人/电话，第 3 页旋转页内部编号，第 4 页附件说明。
-- 桌面成品 `assets/mask-copy-masked-v0.1.9.pdf`：206450 bytes、SHA-256 `c7bbe8cf72a6f856cf6a1fdb872b991690ec4394460ec8066d4459ca4a76d689`；4 页图像层、strip 后文本 0 字符、附件 0、源文档元数据字段未继承。
-- 手机成品 `assets/mask-copy-masked-v0.1.9-mobile.pdf`：205318 bytes、SHA-256 `52a9a880aca943f2b72ae6dd6d14c5998da82519f208e1db6c14390ddf3bc36b`；7 个框覆盖姓名、证件号、银行账号、联系人、电话、旋转页代码、附件说明。它是从历史列表 `2d202da7ea02` 成品页实际下载的，不是桌面成品改名。
-- 手机框 `assets/mask-copy-boxes-v0.1.9-mobile.csv`：252 bytes、SHA-256 `0bbd2e3254dafe9938bec9fb41770966bed51799bc000f4316d6f2a0f5f79e3d`；7 行数据全部 `yes`。
-- 记录：桌面编辑器 `f0e1857c1f80` → 成品 `f57a666f6126`；手机编辑器 `45601664ee79` → 成品 `2d202da7ea02`。
+- 桌面框 `assets/mask-copy-boxes-v0.1.10.csv`：8 个框、295 bytes、SHA-256 `bf2ac91ab0f22fc5c423fb0c8822815a690b44dd2dcd18925a90e4d501cfaa63`。第 1 页姓名/证件号/银行账号/空白备注，第 2 页联系人/电话，第 3 页旋转页内部编号，第 4 页附件说明。
+- 桌面成品 `assets/mask-copy-masked-v0.1.10.pdf`：206450 bytes、SHA-256 `7b7f2cc7e6933cd09a6b3b86435812ffdbc212ec9da8fb253497776fd64503cc`；4 页图像层、strip 后文本 0 字符、附件 0、源文档元数据字段未继承。
+- 手机成品 `assets/mask-copy-masked-v0.1.10-mobile.pdf`：205318 bytes、SHA-256 `9c6ff4640a1eadbe5059ca313b6249ecc2fea759570980f4f191b0b7dd92dd1a`；7 个框覆盖姓名、证件号、银行账号、联系人、电话、旋转页代码、附件说明。它是从历史列表 `8649cfc3ec2f` 成品页实际下载的，不是桌面成品改名。
+- 手机框 `assets/mask-copy-boxes-v0.1.10-mobile.csv`：252 bytes、SHA-256 `0bbd2e3254dafe9938bec9fb41770966bed51799bc000f4316d6f2a0f5f79e3d`；7 行数据全部 `yes`。
+- 记录：桌面编辑器 `82a6669d8181` → 成品 `830d8d463d69`；手机编辑器 `da1189be9bd7` → 成品 `8649cfc3ec2f`。
 - 第 1 页证件号被黑条覆盖；第 3 页标题完整、代码被盖。框位避开标签行，保留姓名、证件号、银行账号等非目标标签。
 
 ## 为什么不用通用大模型直接问
@@ -178,7 +178,7 @@ mask-copy/
 ├── scripts/           make_sample_pdf.py  legacy_snapshot.py  check_legacy_db.py
 ├── tests/             25 条 + v0.1.2/v0.1.4/v0.1.7 fixtures
 ├── assets/            工作台 GIF、成品 PDF、框 CSV、shots/、evidence/
-├── docs/              PAGES、UI-EVIDENCE、V0.1.9-VERIFICATION
+├── docs/              PAGES、UI-EVIDENCE、PIXEL-METRIC、V0.1.10-VERIFICATION、RELEASE-EVIDENCE-v0.1.10
 ├── README.md / README.en.md / SECURITY.md / CONTRIBUTING.md / CODE_OF_CONDUCT.md
 ├── Dockerfile / .dockerignore
 └── .github/workflows/test.yml
@@ -194,7 +194,7 @@ mask-copy/
 - **旧库回归**：v0.1.2 / v0.1.4 两套 fixture 在 CI 里先快照、再 `alembic upgrade head`、再逐条比对记录和下载 SHA；空库升级同样保留，检查输出进入工件。
 - **容器**：CI `docker` job 构建镜像并探活 `/app`；本机无 Docker，未本地重复。
 - **真实用户与规模**：未做真实用户试用、30 页大文件压测和真实模型 Key 验证；不宣称 85/100 或 UI 24/30 已签收。
-- **发布**：[v0.1.9 Release](https://github.com/wushiyi105-jpg/mask-copy/releases/tag/v0.1.9)（462271194）15 个资产全部 uploaded；tag CI 46253161864 的 JUnit/coverage/旧库检查随 Release 发布。
+- **发布**：[v0.1.10 Release](https://github.com/wushiyi105-jpg/mask-copy/releases/tag/v0.1.10)。发布记录和资产摘要见 `docs/V0.1.10-VERIFICATION.md`；v0.1.9 tag/Release 保持不动。
 
 ## 容器验证
 
@@ -202,28 +202,32 @@ Dockerfile 使用 `python:3.11-slim`，从 `ghcr.io/astral-sh/uv` 复制 `uv`，
 
 ## 界面证据
 
-以下为本机 Playwright + Chrome 无头驱动真实服务的截图，不是效果图；同一提交的 v0.1.9：
+以下为本机 Playwright + Chrome 无头驱动真实服务的截图，不是效果图；同一提交的 v0.1.10：
 
-![工作台上传 1280](assets/shots/mask-copy-v0.1.9-workbench-1280.png)
+![工作台上传 1280](assets/shots/mask-copy-v0.1.10-workbench-1280.png)
 
-![四页 8 框全部确认 1280](assets/shots/mask-copy-v0.1.9-editor-page-1-1280.png)
+![四页 8 框全部确认 1280](assets/shots/mask-copy-v0.1.10-editor-page-1-1280.png)
 
-![旋转页只遮代码 1280](assets/shots/mask-copy-v0.1.9-editor-page-3-1280.png)
+![旋转页只遮代码 1280](assets/shots/mask-copy-v0.1.10-editor-page-3-1280.png)
 
-![实际成品页 1280](assets/shots/mask-copy-v0.1.9-final-1280.png)
+![实际成品页 1280](assets/shots/mask-copy-v0.1.10-final-1280.png)
 
-- 桌面完整流程 `assets/evidence/mask-copy-v0.1.9-flow.json`：记录 `f0e1857c1f80`，点页/`N`/按钮共建 8 框，先保存第 1 页时 2–4 页空页拦截，补齐后 4/4、2/2、1/1（90°）、1/1，导出 `f57a666f6126`，历史回访 4 页成品。`ready.total_rows=8` 按 CSV 非空数据行统计，并记录 `total_rows_basis`；手机 `mobile.ready.total_rows=7` 共用同一口径。
-- 手机流程：从 `/app` 上传，390 宽建 7 框（第 1 页姓名/证件号/银行账号 3 个，第 2 页联系人/电话 2 个，第 3/4 页各 1 个），记录 `45601664ee79`，导出 `2d202da7ea02`；从历史列表点已完成项，实际打开 4 页成品并从成品页下载手机 PDF/CSV。焦点截图 `mask-copy-v0.1.9-mobile-focus-keyboard-390.png` 为 390×520 视口模拟，不冒充真实 OS 键盘；160% 缩放截图对应的 `#editorFrame` 实测 464px 宽，大于 390px 视口，不是仍被压成 100%。
-- 记录列表：`mask-copy-v0.1.9-history-1280.png` 与 `...-mobile-history-390.png` 同时出现「已导出」「可导出」「待确认」；草稿不再显示 `ok`。
-- 录屏：`assets/evidence/videos/mask-copy-v0.1.9-desktop.webm`（28.68s、1280×1200）与 `...-mobile.webm`（25.64s、390×844）；`assets/demo.gif` 为桌面录屏 2× 加速、880×825、86 帧、14.34s。
-- 四宽度：`mask-copy-v0.1.9-final-360/390/768/1280.png`；设置保存后刷新见 `...-settings-1280.png` 与 `...-settings-390.png`。
-- 保存重试：成功记录 `30015ad14433` 前两次 abort、第三次发出并成功；该记录数据库 status 为 `partial`，含义是保存重试成功，不是完整 4 页成品；全失败 `56120cb43095` 三次 abort 后框位与 CSV 保留，手动保存恢复。详见 `assets/evidence/mask-copy-v0.1.9-save-retry.json`。
-- 成品页图：桌面/手机各 4 页，文件在 `assets/shots/mask-copy-v0.1.9-(mobile-)artifact-page-1..4.png`；第 1 页银行账号和证件号已遮，第 2 页电话已遮，第 3 页标题保留、代码被盖。
-- 截图包：`assets/mask-copy-v0.1.9-screenshots.zip`，35 张、2253601 bytes、SHA-256 `f61a0eea8816c0560f08e94fb4bc694407a8fbc2acae72d8be1712c00be3581a`。
-- 像素复核：桌面/手机每个框内黑像素比例均为 1.0；框外与源页渲染平均绝对差 0.03–0.091/页，最大 41（抗锯齿边缘）；raw 文本 3 个换行、strip 后 0 字符，附件 0，只保留 `Title`/`CreationDate`/`ModDate`。详见 `assets/evidence/mask-copy-v0.1.9-verification.json`。
+- 桌面完整流程 `assets/evidence/mask-copy-v0.1.10-flow.json`：记录 `82a6669d8181`，点页/`N`/按钮共建 8 框，先保存第 1 页时 2–4 页空页拦截，补齐后 4/4、2/2、1/1（90°）、1/1，导出 `830d8d463d69`，历史回访 4 页成品。`ready.total_rows=8` 按 CSV 非空数据行统计，并记录 `total_rows_basis`；手机 `mobile.ready.total_rows=7` 共用同一口径。
+- 手机流程：从 `/app` 上传，390 宽建 7 框（第 1 页姓名/证件号/银行账号 3 个，第 2 页联系人/电话 2 个，第 3/4 页各 1 个），记录 `da1189be9bd7`，导出 `8649cfc3ec2f`；从历史列表点已完成项，实际打开 4 页成品并从成品页下载手机 PDF/CSV。焦点截图 `mask-copy-v0.1.10-mobile-focus-keyboard-390.png` 为 390×520 视口模拟，不冒充真实 OS 键盘。缩放证据另见 `assets/evidence/mask-copy-v0.1.10-zoom.json`：360 宽 100%/160% 的 `#editorFrame` 为 260/416px，390 宽为 290/464px（160% 大于 390px 视口）；160% 时左缘 50px，横移 174px 到最右后右缘 340px，框位比例最大差 0.001946，保存回访 3 个框坐标一致。`mobile.zoom` 不写进 flow JSON。
+- 记录列表：`mask-copy-v0.1.10-history-1280.png` 与 `...-mobile-history-390.png` 同时出现「已导出」「可导出」「待确认」；草稿不再显示 `ok`。
+- 录屏：`assets/evidence/videos/mask-copy-v0.1.10-desktop.webm`（27.24s、1280×1200）与 `...-mobile.webm`（25.84s、390×844）；`assets/demo.gif` 为桌面录屏 2× 加速、880×825、82 帧、13.67s。
+- 四宽度：`mask-copy-v0.1.10-final-360/390/768/1280.png`；设置保存后刷新见 `...-settings-1280.png` 与 `...-settings-390.png`。
+- 保存重试：成功记录 `e3ced91be979` 前两次 abort、第三次发出并成功；该记录数据库 status 为 `partial`，含义是保存重试成功，不是完整 4 页成品；全失败 `54bbc7c1bb5e` 三次 abort 后框位与 CSV 保留，手动保存恢复。详见 `assets/evidence/mask-copy-v0.1.10-save-retry.json`。
+- 成品页图：桌面/手机各 4 页，文件在 `assets/shots/mask-copy-v0.1.10-(mobile-)artifact-page-1..4.png`；第 1 页银行账号和证件号已遮，第 2 页电话已遮，第 3 页标题保留、代码被盖。
+- 截图包：`assets/mask-copy-v0.1.10-screenshots.zip`，40 张、2455232 bytes、SHA-256 `9653eb9ecb8bd4eb730ac69d3238e6ef80a9d5f79af92588b174f55fa71d308c`。
+- 像素复核：桌面/手机每个框内黑像素比例均为 1.0；框外与源页渲染平均绝对差 0.030–0.097/页（框外分母；旧全页分母为 0.030–0.091），最大 41（抗锯齿边缘）；raw 文本 3 个换行、strip 后 0 字符，附件 0，只保留 `Title`/`CreationDate`/`ModDate`。算法与边界见 `docs/PIXEL-METRIC.md`，数据见 `assets/evidence/mask-copy-v0.1.10-verification.json`。
 
 ## 作者
 
 shiyi · GitHub [@wushiyi105-jpg](https://github.com/wushiyi105-jpg) · 18384198104
 
 MIT License，见 [LICENSE](./LICENSE)。
+
+
+
+

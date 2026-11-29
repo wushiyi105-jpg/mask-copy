@@ -5,7 +5,7 @@
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)]()
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
-![Mask Copy v0.1.9 from workbench to output](assets/demo.gif)
+![Mask Copy v0.1.10 from workbench to output](assets/demo.gif)
 
 Draw every redaction box on the real page before a PDF leaves your machine.
 
@@ -44,10 +44,10 @@ The image exposes 8000 and the command matches the server default. CI builds the
 ### Sample evidence
 
 - Source `static/samples/mask-sample.pdf`: 4 pages, 3863 bytes, SHA-256 `7c17914b57f4553fb05d9ebf4969db36c08a42c5db7d50c4727e448bc36b4af6`; text layer, white hidden text, `/Rotate 90` page, and `settlement.csv` attachment.
-- Desktop box CSV `assets/mask-copy-boxes-v0.1.9.csv`: 8 boxes, 295 bytes, SHA-256 `bf2ac91ab0f22fc5c423fb0c8822815a690b44dd2dcd18925a90e4d501cfaa63`. Page 1 has name, identity number, bank account, and blank note; page 2 has contact and phone; page 3 has the rotated-page code; page 4 has the attachment caption.
-- Desktop output `assets/mask-copy-masked-v0.1.9.pdf`: 206450 bytes, SHA-256 `c7bbe8cf72a6f856cf6a1fdb872b991690ec4394460ec8066d4459ca4a76d689`; 4 image pages, stripped text 0, attachments 0, source metadata fields not inherited.
-- Mobile output downloaded from the history record `2d202da7ea02`: `assets/mask-copy-masked-v0.1.9-mobile.pdf`, 205318 bytes, SHA-256 `52a9a880aca943f2b72ae6dd6d14c5998da82519f208e1db6c14390ddf3bc36b`; 7 boxes covering name, identity number, bank account, contact, phone, rotated code, and attachment caption.
-- Desktop editor record `f0e1857c1f80`, output record `f57a666f6126`; mobile editor record `45601664ee79`, output record `2d202da7ea02`. The page title remains visible on the rotated page; non-target labels remain visible.
+- Desktop box CSV `assets/mask-copy-boxes-v0.1.10.csv`: 8 boxes, 295 bytes, SHA-256 `bf2ac91ab0f22fc5c423fb0c8822815a690b44dd2dcd18925a90e4d501cfaa63`. Page 1 has name, identity number, bank account, and blank note; page 2 has contact and phone; page 3 has the rotated-page code; page 4 has the attachment caption.
+- Desktop output `assets/mask-copy-masked-v0.1.10.pdf`: 206450 bytes, SHA-256 `7b7f2cc7e6933cd09a6b3b86435812ffdbc212ec9da8fb253497776fd64503cc`; 4 image pages, stripped text 0, attachments 0, source metadata fields not inherited.
+- Mobile output downloaded from the history record `8649cfc3ec2f`: `assets/mask-copy-masked-v0.1.10-mobile.pdf`, 205318 bytes, SHA-256 `9c6ff4640a1eadbe5059ca313b6249ecc2fea759570980f4f191b0b7dd92dd1a`; 7 boxes covering name, identity number, bank account, contact, phone, rotated code, and attachment caption.
+- Desktop editor record `82a6669d8181`, output record `830d8d463d69`; mobile editor record `da1189be9bd7`, output record `8649cfc3ec2f`. The page title remains visible on the rotated page; non-target labels remain visible.
 
 ## Why not ask a general model
 
@@ -168,8 +168,8 @@ mask-copy/
 ├── migrations/        Alembic 0001 / 0002
 ├── scripts/           make_sample_pdf.py  legacy_snapshot.py  check_legacy_db.py
 ├── tests/             25 tests + v0.1.2/v0.1.4/v0.1.7 fixtures
-├── assets/            demo.gif, output PDFs, box CSVs, shots/, evidence/
-├── docs/              PAGES, UI-EVIDENCE, V0.1.9-VERIFICATION
+├── assets/            assets/demo.gif, output PDFs, box CSVs, shots/, evidence/
+├── docs/              PAGES, UI-EVIDENCE, PIXEL-METRIC, V0.1.10-VERIFICATION, RELEASE-EVIDENCE-v0.1.10
 ├── README.md / README.en.md / SECURITY.md / CONTRIBUTING.md / CODE_OF_CONDUCT.md
 ├── Dockerfile / .dockerignore
 └── .github/workflows/test.yml
@@ -185,7 +185,7 @@ mask-copy/
 - **Old database regression**: v0.1.2 and v0.1.4 fixtures are snapshotted, upgraded, and compared in CI; an empty database upgrade is also kept.
 - **Container**: the CI `docker` job builds and probes `/app`; not re-run locally because Docker is absent.
 - **Real users and scale**: no real-user trial, 30-page stress test, or real model-key validation; no claim that 85/100 or UI 24/30 has been signed off.
-- **Release**: [v0.1.9](https://github.com/wushiyi105-jpg/mask-copy/releases/tag/v0.1.9) (462271194) has 15 uploaded assets; tag CI 46253161864's JUnit/coverage/legacy checks ship with the Release.
+- **Release**: [v0.1.10](https://github.com/wushiyi105-jpg/mask-copy/releases/tag/v0.1.10). Release metadata and asset digests are in `docs/V0.1.10-VERIFICATION.md`; the v0.1.9 tag/Release stay untouched.
 
 ## Container verification
 
@@ -193,28 +193,33 @@ The Dockerfile uses `python:3.11-slim`, copies `uv` from `ghcr.io/astral-sh/uv`,
 
 ## UI evidence
 
-These are real screenshots from Playwright driving local Chrome against the running service, not mockups. All are from the same v0.1.9 build:
+These are real screenshots from Playwright driving local Chrome against the running service, not mockups. All are from the same v0.1.10 build:
 
-![Workbench 1280](assets/shots/mask-copy-v0.1.9-workbench-1280.png)
+![Workbench 1280](assets/shots/mask-copy-v0.1.10-workbench-1280.png)
 
-![Four pages, eight boxes confirmed 1280](assets/shots/mask-copy-v0.1.9-editor-page-1-1280.png)
+![Four pages, eight boxes confirmed 1280](assets/shots/mask-copy-v0.1.10-editor-page-1-1280.png)
 
-![Rotated page, code masked 1280](assets/shots/mask-copy-v0.1.9-editor-page-3-1280.png)
+![Rotated page, code masked 1280](assets/shots/mask-copy-v0.1.10-editor-page-3-1280.png)
 
-![Actual output 1280](assets/shots/mask-copy-v0.1.9-final-1280.png)
+![Actual output 1280](assets/shots/mask-copy-v0.1.10-final-1280.png)
 
-- Desktop flow `assets/evidence/mask-copy-v0.1.9-flow.json`: record `f0e1857c1f80`, 8 boxes across 4 pages; export `f57a666f6126`; history reopens the 4-page output. `ready.total_rows=8` is the CSV non-empty data-row count, excluding the header and blank lines; mobile `mobile.ready.total_rows=7` uses the same basis.
-- Mobile flow: record `45601664ee79`, 7 boxes across 4 pages (3/3, 2/2, 1/1 rotated, 1/1); export `2d202da7ea02`; the history page is reopened and the actual PDF and CSV are downloaded. Mobile output `assets/mask-copy-masked-v0.1.9-mobile.pdf` is 205318 bytes with SHA-256 `52a9a880aca943f2b72ae6dd6d14c5998da82519f208e1db6c14390ddf3bc36b`.
+- Desktop flow `assets/evidence/mask-copy-v0.1.10-flow.json`: record `82a6669d8181`, 8 boxes across 4 pages; export `830d8d463d69`; history reopens the 4-page output. `ready.total_rows=8` is the CSV non-empty data-row count, excluding the header and blank lines; mobile `mobile.ready.total_rows=7` uses the same basis.
+- Mobile flow: record `da1189be9bd7`, 7 boxes across 4 pages (3/3, 2/2, 1/1 rotated, 1/1); export `8649cfc3ec2f`; the history page is reopened and the actual PDF and CSV are downloaded. Mobile output `assets/mask-copy-masked-v0.1.10-mobile.pdf` is 205318 bytes with SHA-256 `9c6ff4640a1eadbe5059ca313b6249ecc2fea759570980f4f191b0b7dd92dd1a`.
+- Zoom evidence `assets/evidence/mask-copy-v0.1.10-zoom.json`: at 360 width the `#editorFrame` is 260px at 100% and 416px at 160%; at 390 width it is 290px and 464px, so 160% is wider than the 390px viewport. At 160% the frame starts at content edge 50px and can pan 174px to the right content edge at 340px; box ratios differ by at most 0.001946 between 100% and 160%, and three boxes keep identical inline coordinates after save and reopen. `mobile.zoom` is intentionally not added to the flow JSON.
 - Record list now separates `待确认` (draft), `可导出` (all boxes confirmed preview), and `已导出` (artifact).
 - The record page states the verification scope: boxes mask the selected value rows; text outside the boxes may still be readable on the page image.
-- Screenshots: 35 PNGs (`assets/mask-copy-v0.1.9-screenshots.zip`, 2253601 bytes, SHA-256 `f61a0eea8816c0560f08e94fb4bc694407a8fbc2acae72d8be1712c00be3581a`); includes 8 artifact pages (desktop and mobile, four pages each) and the full mobile editor.
-- Videos: `assets/evidence/videos/mask-copy-v0.1.9-desktop.webm` (28.68s, 1280×1200) and `...-mobile.webm` (25.64s, 390×844). `assets/demo.gif` is 2× desktop speed: 880×825, 86 frames, 14.34s.
-- Four widths: `mask-copy-v0.1.9-final-360/390/768/1280.png`; settings after refresh: `...-settings-1280.png` and `...-settings-390.png`.
-- Save retry: success record `30015ad14433` (two aborts, third request succeeds; database status is `partial`, meaning the save retry succeeded, not that a 4-page artifact was finished); failed record `56120cb43095` keeps boxes and CSV through three aborts and a manual save. See `assets/evidence/mask-copy-v0.1.9-save-retry.json`.
-- Pixel verification: every desktop/mobile box has dark ratio 1.0; outside-box mean absolute difference from the source render is 0.03–0.091 per page; raw text is three newline characters, stripped text 0; attachments 0; only `Title`/`CreationDate`/`ModDate` remain, with Title `<record>-masked`.
+- Screenshots: 40 PNGs (`assets/mask-copy-v0.1.10-screenshots.zip`, 2455232 bytes, SHA-256 `9653eb9ecb8bd4eb730ac69d3238e6ef80a9d5f79af92588b174f55fa71d308c`); includes 8 artifact pages (desktop and mobile, four pages each) and the full mobile editor.
+- Videos: `assets/evidence/videos/mask-copy-v0.1.10-desktop.webm` (27.24s, 1280×1200) and `...-mobile.webm` (25.84s, 390×844). `assets/demo.gif` is 2× desktop speed: 880×825, 82 frames, 13.67s.
+- Four widths: `mask-copy-v0.1.10-final-360/390/768/1280.png`; settings after refresh: `...-settings-1280.png` and `...-settings-390.png`.
+- Save retry: success record `e3ced91be979` (two aborts, third request succeeds; database status is `partial`, meaning the save retry succeeded, not that a 4-page artifact was finished); failed record `54bbc7c1bb5e` keeps boxes and CSV through three aborts and a manual save. See `assets/evidence/mask-copy-v0.1.10-save-retry.json`.
+- Pixel verification: every desktop/mobile box has dark ratio 1.0; outside-box mean absolute difference from the source render is 0.030–0.097 per page using only outside pixels (the legacy full-page denominator gives 0.030–0.091); raw text is three newline characters, stripped text 0; attachments 0; only `Title`/`CreationDate`/`ModDate` remain, with Title `<record>-masked`. The exact mask boundary and denominator are in `docs/PIXEL-METRIC.md`; data is in `assets/evidence/mask-copy-v0.1.10-verification.json`.
 
 ## Author
 
 shiyi · GitHub [@wushiyi105-jpg](https://github.com/wushiyi105-jpg) · 18384198104
 
 MIT License, see [LICENSE](./LICENSE).
+
+
+
+

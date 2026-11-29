@@ -1,0 +1,1100 @@
+{
+  "summary": {
+    "record": "da1189be9bd7",
+    "viewport": {
+      "360": {
+        "width": 360,
+        "height": 1200
+      },
+      "390": {
+        "width": 390,
+        "height": 1200
+      }
+    },
+    "sizes": {
+      "360": {
+        "100": {
+          "zoom": "100",
+          "viewport_width": 360,
+          "stage_client_width": 288,
+          "stage_scroll_width": 288,
+          "stage_scroll_left": 0,
+          "stage_max_scroll_left": 0,
+          "stage_left": 35,
+          "stage_right": 325,
+          "stage_content_left": 50,
+          "stage_content_right": 310,
+          "stage_padding_left": 14,
+          "stage_padding_right": 14,
+          "frame_left": 50,
+          "frame_right": 310,
+          "frame_width": 260,
+          "frame_height": 367.92,
+          "page_fully_visible": true,
+          "box_count": 3
+        },
+        "160_left": {
+          "zoom": "160",
+          "viewport_width": 360,
+          "stage_client_width": 288,
+          "stage_scroll_width": 444,
+          "stage_scroll_left": 0,
+          "stage_max_scroll_left": 156,
+          "stage_left": 35,
+          "stage_right": 325,
+          "stage_content_left": 50,
+          "stage_content_right": 310,
+          "stage_padding_left": 14,
+          "stage_padding_right": 14,
+          "frame_left": 50,
+          "frame_right": 466,
+          "frame_width": 416,
+          "frame_height": 588.69,
+          "page_fully_visible": false,
+          "box_count": 3
+        },
+        "160_right": {
+          "zoom": "160",
+          "viewport_width": 360,
+          "stage_client_width": 288,
+          "stage_scroll_width": 444,
+          "stage_scroll_left": 156,
+          "stage_max_scroll_left": 156,
+          "stage_left": 35,
+          "stage_right": 325,
+          "stage_content_left": 50,
+          "stage_content_right": 310,
+          "stage_padding_left": 14,
+          "stage_padding_right": 14,
+          "frame_left": -106,
+          "frame_right": 310,
+          "frame_width": 416,
+          "frame_height": 588.69,
+          "page_fully_visible": false,
+          "box_count": 3
+        }
+      },
+      "390": {
+        "100": {
+          "zoom": "100",
+          "viewport_width": 390,
+          "stage_client_width": 318,
+          "stage_scroll_width": 318,
+          "stage_scroll_left": 0,
+          "stage_max_scroll_left": 0,
+          "stage_left": 35,
+          "stage_right": 355,
+          "stage_content_left": 50,
+          "stage_content_right": 340,
+          "stage_padding_left": 14,
+          "stage_padding_right": 14,
+          "frame_left": 50,
+          "frame_right": 340,
+          "frame_width": 290,
+          "frame_height": 410.38,
+          "page_fully_visible": true,
+          "box_count": 3
+        },
+        "160_left": {
+          "zoom": "160",
+          "viewport_width": 390,
+          "stage_client_width": 318,
+          "stage_scroll_width": 492,
+          "stage_scroll_left": 0,
+          "stage_max_scroll_left": 174,
+          "stage_left": 35,
+          "stage_right": 355,
+          "stage_content_left": 50,
+          "stage_content_right": 340,
+          "stage_padding_left": 14,
+          "stage_padding_right": 14,
+          "frame_left": 50,
+          "frame_right": 514,
+          "frame_width": 464,
+          "frame_height": 656.61,
+          "page_fully_visible": false,
+          "box_count": 3
+        },
+        "160_right": {
+          "zoom": "160",
+          "viewport_width": 390,
+          "stage_client_width": 318,
+          "stage_scroll_width": 492,
+          "stage_scroll_left": 174,
+          "stage_max_scroll_left": 174,
+          "stage_left": 35,
+          "stage_right": 355,
+          "stage_content_left": 50,
+          "stage_content_right": 340,
+          "stage_padding_left": 14,
+          "stage_padding_right": 14,
+          "frame_left": -124,
+          "frame_right": 340,
+          "frame_width": 464,
+          "frame_height": 656.61,
+          "page_fully_visible": false,
+          "box_count": 3
+        }
+      }
+    },
+    "save_reopen": {
+      "360": {
+        "inline_style_equal": true,
+        "save_state_after": "改动会写回这条记录，不会覆盖原 PDF。",
+        "box_count_before": 3,
+        "box_count_after": 3,
+        "attempts": []
+      },
+      "390": {
+        "inline_style_equal": true,
+        "save_state_after": "改动会写回这条记录，不会覆盖原 PDF。",
+        "box_count_before": 3,
+        "box_count_after": 3,
+        "attempts": []
+      }
+    },
+    "box_alignment": {
+      "360": {
+        "compared_boxes": 3,
+        "max_abs_ratio_delta": 0.001946,
+        "within_0_002": true
+      },
+      "390": {
+        "compared_boxes": 3,
+        "max_abs_ratio_delta": 0.001697,
+        "within_0_002": true
+      }
+    }
+  },
+  "raw": {
+    "record": "da1189be9bd7",
+    "viewport": {
+      "360": {
+        "width": 360,
+        "height": 1200
+      },
+      "390": {
+        "width": 390,
+        "height": 1200
+      }
+    },
+    "sizes": {
+      "360": {
+        "100": {
+          "viewport": {
+            "width": 360,
+            "height": 1200
+          },
+          "stage": {
+            "clientWidth": 288,
+            "scrollWidth": 288,
+            "scrollLeft": 0,
+            "maxScrollLeft": 0,
+            "left": 35,
+            "right": 325,
+            "contentLeft": 50,
+            "contentRight": 310,
+            "paddingLeft": 14,
+            "paddingRight": 14
+          },
+          "frame": {
+            "left": 50,
+            "right": 310,
+            "width": 260,
+            "height": 367.921875
+          },
+          "zoom": "100",
+          "boxes": [
+            {
+              "label": "遮挡框 姓名",
+              "style": {
+                "left": "10.084%",
+                "top": "20.6651%",
+                "width": "38.6555%",
+                "height": "2.85036%"
+              },
+              "rect": {
+                "left": 77.015625,
+                "top": 1126.0625,
+                "width": 99.71875,
+                "height": 10.421875
+              },
+              "frame_ratio": {
+                "left": 0.10390625,
+                "top": 0.2082218541640124,
+                "width": 0.38353365384615384,
+                "height": 0.02832632607126173
+              }
+            },
+            {
+              "label": "遮挡框 证件号",
+              "style": {
+                "left": "10.084%",
+                "top": "27.791%",
+                "width": "38.6555%",
+                "height": "2.85036%"
+              },
+              "rect": {
+                "left": 77.015625,
+                "top": 1152.140625,
+                "width": 99.71875,
+                "height": 10.421875
+              },
+              "frame_ratio": {
+                "left": 0.10390625,
+                "top": 0.27910137172463584,
+                "width": 0.38353365384615384,
+                "height": 0.02832632607126173
+              }
+            },
+            {
+              "label": "遮挡框 银行账号",
+              "style": {
+                "left": "10.084%",
+                "top": "33.0166%",
+                "width": "65.5462%",
+                "height": "2.85036%"
+              },
+              "rect": {
+                "left": 77.015625,
+                "top": 1171.265625,
+                "width": 169.09375,
+                "height": 10.421875
+              },
+              "frame_ratio": {
+                "left": 0.10390625,
+                "top": 0.331082515819425,
+                "width": 0.6503605769230769,
+                "height": 0.02832632607126173
+              }
+            }
+          ]
+        },
+        "160_left": {
+          "viewport": {
+            "width": 360,
+            "height": 1200
+          },
+          "stage": {
+            "clientWidth": 288,
+            "scrollWidth": 444,
+            "scrollLeft": 0,
+            "maxScrollLeft": 156,
+            "left": 35,
+            "right": 325,
+            "contentLeft": 50,
+            "contentRight": 310,
+            "paddingLeft": 14,
+            "paddingRight": 14
+          },
+          "frame": {
+            "left": 50,
+            "right": 466,
+            "width": 416,
+            "height": 588.6875
+          },
+          "zoom": "160",
+          "boxes": [
+            {
+              "label": "遮挡框 姓名",
+              "style": {
+                "left": "10.084%",
+                "top": "20.6651%",
+                "width": "38.6555%",
+                "height": "2.85036%"
+              },
+              "rect": {
+                "left": 92.734375,
+                "top": 1171.6875,
+                "width": 160.03125,
+                "height": 16.71875
+              },
+              "frame_ratio": {
+                "left": 0.10272686298076923,
+                "top": 0.2076388151608451,
+                "width": 0.3846905048076923,
+                "height": 0.028400042467353222
+              }
+            },
+            {
+              "label": "遮挡框 证件号",
+              "style": {
+                "left": "10.084%",
+                "top": "27.791%",
+                "width": "38.6555%",
+                "height": "2.85036%"
+              },
+              "rect": {
+                "left": 92.734375,
+                "top": 1213.484375,
+                "width": 160.03125,
+                "height": 16.71875
+              },
+              "frame_ratio": {
+                "left": 0.10272686298076923,
+                "top": 0.27863892132922813,
+                "width": 0.3846905048076923,
+                "height": 0.028400042467353222
+              }
+            },
+            {
+              "label": "遮挡框 银行账号",
+              "style": {
+                "left": "10.084%",
+                "top": "33.0166%",
+                "width": "65.5462%",
+                "height": "2.85036%"
+              },
+              "rect": {
+                "left": 92.734375,
+                "top": 1244.15625,
+                "width": 271.359375,
+                "height": 16.71875
+              },
+              "frame_ratio": {
+                "left": 0.10272686298076923,
+                "top": 0.33074105531372755,
+                "width": 0.6523061899038461,
+                "height": 0.028400042467353222
+              }
+            }
+          ]
+        },
+        "160_right": {
+          "viewport": {
+            "width": 360,
+            "height": 1200
+          },
+          "stage": {
+            "clientWidth": 288,
+            "scrollWidth": 444,
+            "scrollLeft": 156,
+            "maxScrollLeft": 156,
+            "left": 35,
+            "right": 325,
+            "contentLeft": 50,
+            "contentRight": 310,
+            "paddingLeft": 14,
+            "paddingRight": 14
+          },
+          "frame": {
+            "left": -106,
+            "right": 310,
+            "width": 416,
+            "height": 588.6875
+          },
+          "zoom": "160",
+          "boxes": [
+            {
+              "label": "遮挡框 姓名",
+              "style": {
+                "left": "10.084%",
+                "top": "20.6651%",
+                "width": "38.6555%",
+                "height": "2.85036%"
+              },
+              "rect": {
+                "left": -63.265625,
+                "top": 1171.6875,
+                "width": 160.03125,
+                "height": 16.71875
+              },
+              "frame_ratio": {
+                "left": 0.10272686298076923,
+                "top": 0.2076388151608451,
+                "width": 0.3846905048076923,
+                "height": 0.028400042467353222
+              }
+            },
+            {
+              "label": "遮挡框 证件号",
+              "style": {
+                "left": "10.084%",
+                "top": "27.791%",
+                "width": "38.6555%",
+                "height": "2.85036%"
+              },
+              "rect": {
+                "left": -63.265625,
+                "top": 1213.484375,
+                "width": 160.03125,
+                "height": 16.71875
+              },
+              "frame_ratio": {
+                "left": 0.10272686298076923,
+                "top": 0.27863892132922813,
+                "width": 0.3846905048076923,
+                "height": 0.028400042467353222
+              }
+            },
+            {
+              "label": "遮挡框 银行账号",
+              "style": {
+                "left": "10.084%",
+                "top": "33.0166%",
+                "width": "65.5462%",
+                "height": "2.85036%"
+              },
+              "rect": {
+                "left": -63.265625,
+                "top": 1244.15625,
+                "width": 271.359375,
+                "height": 16.71875
+              },
+              "frame_ratio": {
+                "left": 0.10272686298076923,
+                "top": 0.33074105531372755,
+                "width": 0.6523061899038461,
+                "height": 0.028400042467353222
+              }
+            }
+          ]
+        }
+      },
+      "390": {
+        "100": {
+          "viewport": {
+            "width": 390,
+            "height": 1200
+          },
+          "stage": {
+            "clientWidth": 318,
+            "scrollWidth": 318,
+            "scrollLeft": 0,
+            "maxScrollLeft": 0,
+            "left": 35,
+            "right": 355,
+            "contentLeft": 50,
+            "contentRight": 340,
+            "paddingLeft": 14,
+            "paddingRight": 14
+          },
+          "frame": {
+            "left": 50,
+            "right": 340,
+            "width": 290,
+            "height": 410.375
+          },
+          "zoom": "100",
+          "boxes": [
+            {
+              "label": "遮挡框 姓名",
+              "style": {
+                "left": "10.084%",
+                "top": "20.6651%",
+                "width": "38.6555%",
+                "height": "2.85036%"
+              },
+              "rect": {
+                "left": 80.03125,
+                "top": 962.75,
+                "width": 111.3125,
+                "height": 11.625
+              },
+              "frame_ratio": {
+                "left": 0.10355603448275862,
+                "top": 0.20807950045689919,
+                "width": 0.38383620689655173,
+                "height": 0.02832774901005178
+              }
+            },
+            {
+              "label": "遮挡框 证件号",
+              "style": {
+                "left": "10.084%",
+                "top": "27.791%",
+                "width": "38.6555%",
+                "height": "2.85036%"
+              },
+              "rect": {
+                "left": 80.03125,
+                "top": 991.84375,
+                "width": 111.3125,
+                "height": 11.625
+              },
+              "frame_ratio": {
+                "left": 0.10355603448275862,
+                "top": 0.2789750228449589,
+                "width": 0.38383620689655173,
+                "height": 0.02832774901005178
+              }
+            },
+            {
+              "label": "遮挡框 银行账号",
+              "style": {
+                "left": "10.084%",
+                "top": "33.0166%",
+                "width": "65.5462%",
+                "height": "2.85036%"
+              },
+              "rect": {
+                "left": 80.03125,
+                "top": 1013.1875,
+                "width": 188.765625,
+                "height": 11.625
+              },
+              "frame_ratio": {
+                "left": 0.10355603448275862,
+                "top": 0.3309853792263174,
+                "width": 0.6509159482758621,
+                "height": 0.02832774901005178
+              }
+            }
+          ]
+        },
+        "160_left": {
+          "viewport": {
+            "width": 390,
+            "height": 1200
+          },
+          "stage": {
+            "clientWidth": 318,
+            "scrollWidth": 492,
+            "scrollLeft": 0,
+            "maxScrollLeft": 174,
+            "left": 35,
+            "right": 355,
+            "contentLeft": 50,
+            "contentRight": 340,
+            "paddingLeft": 14,
+            "paddingRight": 14
+          },
+          "frame": {
+            "left": 50,
+            "right": 514,
+            "width": 464,
+            "height": 656.609375
+          },
+          "zoom": "160",
+          "boxes": [
+            {
+              "label": "遮挡框 姓名",
+              "style": {
+                "left": "10.084%",
+                "top": "20.6651%",
+                "width": "38.6555%",
+                "height": "2.85036%"
+              },
+              "rect": {
+                "left": 97.578125,
+                "top": 1013.625,
+                "width": 178.578125,
+                "height": 18.65625
+              },
+              "frame_ratio": {
+                "left": 0.1025390625,
+                "top": 0.20752921019441734,
+                "width": 0.3848666487068966,
+                "height": 0.02841301192204269
+              }
+            },
+            {
+              "label": "遮挡框 证件号",
+              "style": {
+                "left": "10.084%",
+                "top": "27.791%",
+                "width": "38.6555%",
+                "height": "2.85036%"
+              },
+              "rect": {
+                "left": 97.578125,
+                "top": 1060.28125,
+                "width": 178.578125,
+                "height": 18.65625
+              },
+              "frame_ratio": {
+                "left": 0.1025390625,
+                "top": 0.2785855364919211,
+                "width": 0.3848666487068966,
+                "height": 0.02841301192204269
+              }
+            },
+            {
+              "label": "遮挡框 银行账号",
+              "style": {
+                "left": "10.084%",
+                "top": "33.0166%",
+                "width": "65.5462%",
+                "height": "2.85036%"
+              },
+              "rect": {
+                "left": 97.578125,
+                "top": 1094.484375,
+                "width": 302.8125,
+                "height": 18.65625
+              },
+              "frame_ratio": {
+                "left": 0.1025390625,
+                "top": 0.3306760583489994,
+                "width": 0.6526131465517241,
+                "height": 0.02841301192204269
+              }
+            }
+          ]
+        },
+        "160_right": {
+          "viewport": {
+            "width": 390,
+            "height": 1200
+          },
+          "stage": {
+            "clientWidth": 318,
+            "scrollWidth": 492,
+            "scrollLeft": 174,
+            "maxScrollLeft": 174,
+            "left": 35,
+            "right": 355,
+            "contentLeft": 50,
+            "contentRight": 340,
+            "paddingLeft": 14,
+            "paddingRight": 14
+          },
+          "frame": {
+            "left": -124,
+            "right": 340,
+            "width": 464,
+            "height": 656.609375
+          },
+          "zoom": "160",
+          "boxes": [
+            {
+              "label": "遮挡框 姓名",
+              "style": {
+                "left": "10.084%",
+                "top": "20.6651%",
+                "width": "38.6555%",
+                "height": "2.85036%"
+              },
+              "rect": {
+                "left": -76.421875,
+                "top": 1013.625,
+                "width": 178.578125,
+                "height": 18.65625
+              },
+              "frame_ratio": {
+                "left": 0.1025390625,
+                "top": 0.20752921019441734,
+                "width": 0.3848666487068966,
+                "height": 0.02841301192204269
+              }
+            },
+            {
+              "label": "遮挡框 证件号",
+              "style": {
+                "left": "10.084%",
+                "top": "27.791%",
+                "width": "38.6555%",
+                "height": "2.85036%"
+              },
+              "rect": {
+                "left": -76.421875,
+                "top": 1060.28125,
+                "width": 178.578125,
+                "height": 18.65625
+              },
+              "frame_ratio": {
+                "left": 0.1025390625,
+                "top": 0.2785855364919211,
+                "width": 0.3848666487068966,
+                "height": 0.02841301192204269
+              }
+            },
+            {
+              "label": "遮挡框 银行账号",
+              "style": {
+                "left": "10.084%",
+                "top": "33.0166%",
+                "width": "65.5462%",
+                "height": "2.85036%"
+              },
+              "rect": {
+                "left": -76.421875,
+                "top": 1094.484375,
+                "width": 302.8125,
+                "height": 18.65625
+              },
+              "frame_ratio": {
+                "left": 0.1025390625,
+                "top": 0.3306760583489994,
+                "width": 0.6526131465517241,
+                "height": 0.02841301192204269
+              }
+            }
+          ]
+        }
+      }
+    },
+    "save_reopen": {
+      "360": {
+        "save_state_after": "改动会写回这条记录，不会覆盖原 PDF。",
+        "before": {
+          "viewport": {
+            "width": 360,
+            "height": 1200
+          },
+          "stage": {
+            "clientWidth": 288,
+            "scrollWidth": 288,
+            "scrollLeft": 0,
+            "maxScrollLeft": 0,
+            "left": 35,
+            "right": 325,
+            "contentLeft": 50,
+            "contentRight": 310,
+            "paddingLeft": 14,
+            "paddingRight": 14
+          },
+          "frame": {
+            "left": 50,
+            "right": 310,
+            "width": 260,
+            "height": 367.921875
+          },
+          "zoom": "100",
+          "boxes": [
+            {
+              "label": "遮挡框 姓名",
+              "style": {
+                "left": "10.084%",
+                "top": "20.6651%",
+                "width": "38.6555%",
+                "height": "2.85036%"
+              },
+              "rect": {
+                "left": 77.015625,
+                "top": 1126.0625,
+                "width": 99.71875,
+                "height": 10.421875
+              },
+              "frame_ratio": {
+                "left": 0.10390625,
+                "top": 0.2082218541640124,
+                "width": 0.38353365384615384,
+                "height": 0.02832632607126173
+              }
+            },
+            {
+              "label": "遮挡框 证件号",
+              "style": {
+                "left": "10.084%",
+                "top": "27.791%",
+                "width": "38.6555%",
+                "height": "2.85036%"
+              },
+              "rect": {
+                "left": 77.015625,
+                "top": 1152.140625,
+                "width": 99.71875,
+                "height": 10.421875
+              },
+              "frame_ratio": {
+                "left": 0.10390625,
+                "top": 0.27910137172463584,
+                "width": 0.38353365384615384,
+                "height": 0.02832632607126173
+              }
+            },
+            {
+              "label": "遮挡框 银行账号",
+              "style": {
+                "left": "10.084%",
+                "top": "33.0166%",
+                "width": "65.5462%",
+                "height": "2.85036%"
+              },
+              "rect": {
+                "left": 77.015625,
+                "top": 1171.265625,
+                "width": 169.09375,
+                "height": 10.421875
+              },
+              "frame_ratio": {
+                "left": 0.10390625,
+                "top": 0.331082515819425,
+                "width": 0.6503605769230769,
+                "height": 0.02832632607126173
+              }
+            }
+          ]
+        },
+        "after": {
+          "viewport": {
+            "width": 360,
+            "height": 1200
+          },
+          "stage": {
+            "clientWidth": 288,
+            "scrollWidth": 288,
+            "scrollLeft": 0,
+            "maxScrollLeft": 0,
+            "left": 35,
+            "right": 325,
+            "contentLeft": 50,
+            "contentRight": 310,
+            "paddingLeft": 14,
+            "paddingRight": 14
+          },
+          "frame": {
+            "left": 50,
+            "right": 310,
+            "width": 260,
+            "height": 367.921875
+          },
+          "zoom": "100",
+          "boxes": [
+            {
+              "label": "遮挡框 姓名",
+              "style": {
+                "left": "10.084%",
+                "top": "20.6651%",
+                "width": "38.6555%",
+                "height": "2.85036%"
+              },
+              "rect": {
+                "left": 77.015625,
+                "top": 1126.0625,
+                "width": 99.71875,
+                "height": 10.421875
+              },
+              "frame_ratio": {
+                "left": 0.10390625,
+                "top": 0.2082218541640124,
+                "width": 0.38353365384615384,
+                "height": 0.02832632607126173
+              }
+            },
+            {
+              "label": "遮挡框 证件号",
+              "style": {
+                "left": "10.084%",
+                "top": "27.791%",
+                "width": "38.6555%",
+                "height": "2.85036%"
+              },
+              "rect": {
+                "left": 77.015625,
+                "top": 1152.140625,
+                "width": 99.71875,
+                "height": 10.421875
+              },
+              "frame_ratio": {
+                "left": 0.10390625,
+                "top": 0.27910137172463584,
+                "width": 0.38353365384615384,
+                "height": 0.02832632607126173
+              }
+            },
+            {
+              "label": "遮挡框 银行账号",
+              "style": {
+                "left": "10.084%",
+                "top": "33.0166%",
+                "width": "65.5462%",
+                "height": "2.85036%"
+              },
+              "rect": {
+                "left": 77.015625,
+                "top": 1171.265625,
+                "width": 169.09375,
+                "height": 10.421875
+              },
+              "frame_ratio": {
+                "left": 0.10390625,
+                "top": 0.331082515819425,
+                "width": 0.6503605769230769,
+                "height": 0.02832632607126173
+              }
+            }
+          ]
+        },
+        "inline_style_equal": true,
+        "attempts": []
+      },
+      "390": {
+        "save_state_after": "改动会写回这条记录，不会覆盖原 PDF。",
+        "before": {
+          "viewport": {
+            "width": 390,
+            "height": 1200
+          },
+          "stage": {
+            "clientWidth": 318,
+            "scrollWidth": 318,
+            "scrollLeft": 0,
+            "maxScrollLeft": 0,
+            "left": 35,
+            "right": 355,
+            "contentLeft": 50,
+            "contentRight": 340,
+            "paddingLeft": 14,
+            "paddingRight": 14
+          },
+          "frame": {
+            "left": 50,
+            "right": 340,
+            "width": 290,
+            "height": 410.375
+          },
+          "zoom": "100",
+          "boxes": [
+            {
+              "label": "遮挡框 姓名",
+              "style": {
+                "left": "10.084%",
+                "top": "20.6651%",
+                "width": "38.6555%",
+                "height": "2.85036%"
+              },
+              "rect": {
+                "left": 80.03125,
+                "top": 962.75,
+                "width": 111.3125,
+                "height": 11.625
+              },
+              "frame_ratio": {
+                "left": 0.10355603448275862,
+                "top": 0.20807950045689919,
+                "width": 0.38383620689655173,
+                "height": 0.02832774901005178
+              }
+            },
+            {
+              "label": "遮挡框 证件号",
+              "style": {
+                "left": "10.084%",
+                "top": "27.791%",
+                "width": "38.6555%",
+                "height": "2.85036%"
+              },
+              "rect": {
+                "left": 80.03125,
+                "top": 991.84375,
+                "width": 111.3125,
+                "height": 11.625
+              },
+              "frame_ratio": {
+                "left": 0.10355603448275862,
+                "top": 0.2789750228449589,
+                "width": 0.38383620689655173,
+                "height": 0.02832774901005178
+              }
+            },
+            {
+              "label": "遮挡框 银行账号",
+              "style": {
+                "left": "10.084%",
+                "top": "33.0166%",
+                "width": "65.5462%",
+                "height": "2.85036%"
+              },
+              "rect": {
+                "left": 80.03125,
+                "top": 1013.1875,
+                "width": 188.765625,
+                "height": 11.625
+              },
+              "frame_ratio": {
+                "left": 0.10355603448275862,
+                "top": 0.3309853792263174,
+                "width": 0.6509159482758621,
+                "height": 0.02832774901005178
+              }
+            }
+          ]
+        },
+        "after": {
+          "viewport": {
+            "width": 390,
+            "height": 1200
+          },
+          "stage": {
+            "clientWidth": 318,
+            "scrollWidth": 318,
+            "scrollLeft": 0,
+            "maxScrollLeft": 0,
+            "left": 35,
+            "right": 355,
+            "contentLeft": 50,
+            "contentRight": 340,
+            "paddingLeft": 14,
+            "paddingRight": 14
+          },
+          "frame": {
+            "left": 50,
+            "right": 340,
+            "width": 290,
+            "height": 410.375
+          },
+          "zoom": "100",
+          "boxes": [
+            {
+              "label": "遮挡框 姓名",
+              "style": {
+                "left": "10.084%",
+                "top": "20.6651%",
+                "width": "38.6555%",
+                "height": "2.85036%"
+              },
+              "rect": {
+                "left": 80.03125,
+                "top": 962.75,
+                "width": 111.3125,
+                "height": 11.625
+              },
+              "frame_ratio": {
+                "left": 0.10355603448275862,
+                "top": 0.20807950045689919,
+                "width": 0.38383620689655173,
+                "height": 0.02832774901005178
+              }
+            },
+            {
+              "label": "遮挡框 证件号",
+              "style": {
+                "left": "10.084%",
+                "top": "27.791%",
+                "width": "38.6555%",
+                "height": "2.85036%"
+              },
+              "rect": {
+                "left": 80.03125,
+                "top": 991.84375,
+                "width": 111.3125,
+                "height": 11.625
+              },
+              "frame_ratio": {
+                "left": 0.10355603448275862,
+                "top": 0.2789750228449589,
+                "width": 0.38383620689655173,
+                "height": 0.02832774901005178
+              }
+            },
+            {
+              "label": "遮挡框 银行账号",
+              "style": {
+                "left": "10.084%",
+                "top": "33.0166%",
+                "width": "65.5462%",
+                "height": "2.85036%"
+              },
+              "rect": {
+                "left": 80.03125,
+                "top": 1013.1875,
+                "width": 188.765625,
+                "height": 11.625
+              },
+              "frame_ratio": {
+                "left": 0.10355603448275862,
+                "top": 0.3309853792263174,
+                "width": 0.6509159482758621,
+                "height": 0.02832774901005178
+              }
+            }
+          ]
+        },
+        "inline_style_equal": true,
+        "attempts": []
+      }
+    }
+  }
+}

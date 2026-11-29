@@ -1,5 +1,12 @@
 # 变更记录
 
+## 0.1.10 · 2026-11-29
+
+- 按 v0.1.9 复核整改补齐手机缩放证据：`#editorFrame` 在 360 宽 100%/160% 为 260/416px，390 宽为 290/464px；160% 页面可横移到内容区左右边缘，框位比例最大差 0.001946，保存回访 3 个框坐标一致。编辑器舞台由居中改为 `flex-start` + `margin:0 auto`，消除宽页左缘被居中溢出裁掉的问题；证据 `assets/evidence/mask-copy-v0.1.10-zoom.json` 与 6 张 360/390 截图。
+- 修复 `README.en.md` 目录树的裸 `demo.gif`，改为完整 `assets/demo.gif`；`docs/UI-EVIDENCE.md` 桌面成品写明新生成的 `CreationDate=D:20261129111003Z`、`ModDate=D:20261129111003Z`，不再写「其余元数据为空」。
+- 像素复核口径统一：框外均值改用框外像素作分母，桌面第 1 页为 0.097（旧全页分母 0.091）；JSON 同时保存两种值，新增 `docs/PIXEL-METRIC.md` 说明渲染倍数、框边界、裁剪与复算入口。
+- 重新跑桌面/手机流程、40 张截图、两段 webm、82 帧 GIF；桌面导出 `830d8d463d69`、手机从历史成品页下载 `8649cfc3ec2f`；25 tests、ruff、mypy、pip-audit 待 CI 复核。
+
 ## 0.1.9 · 2026-11-29
 
 - 修复 v0.1.8 复核退回的手机缩放：移除 900px 断点下 `.editor-frame{width:100%!important}` 覆盖，160% 时 `#editorFrame` 实测 464px 宽（390px 视口），不再是 100%。

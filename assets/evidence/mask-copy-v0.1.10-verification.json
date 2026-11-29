@@ -1,0 +1,182 @@
+{
+  "desktop": {
+    "pdf": "mask-copy-masked-v0.1.10.pdf",
+    "bytes": 206450,
+    "sha256": "7b7f2cc7e6933cd09a6b3b86435812ffdbc212ec9da8fb253497776fd64503cc",
+    "pages": 4,
+    "text_chars_raw": 3,
+    "text_chars_stripped": 0,
+    "newline_count": 3,
+    "document_info": {
+      "pages": 4,
+      "attachments": [],
+      "metadata": {
+        "Title": "830d8d463d69-masked",
+        "CreationDate": "D:20261129111003Z",
+        "ModDate": "D:20261129111003Z"
+      }
+    },
+    "boxes": [
+      {
+        "page": 1,
+        "label": "姓名",
+        "dark_ratio": 1.0
+      },
+      {
+        "page": 1,
+        "label": "银行账号",
+        "dark_ratio": 1.0
+      },
+      {
+        "page": 1,
+        "label": "空白备注",
+        "dark_ratio": 1.0
+      },
+      {
+        "page": 1,
+        "label": "证件号",
+        "dark_ratio": 1.0
+      },
+      {
+        "page": 2,
+        "label": "联系人",
+        "dark_ratio": 1.0
+      },
+      {
+        "page": 2,
+        "label": "电话",
+        "dark_ratio": 1.0
+      },
+      {
+        "page": 3,
+        "label": "旋转页内部编号",
+        "dark_ratio": 1.0
+      },
+      {
+        "page": 4,
+        "label": "附件说明",
+        "dark_ratio": 1.0
+      }
+    ],
+    "min_box_dark_ratio": 1.0,
+    "outside_box_diff": [
+      {
+        "page": 1,
+        "outside_box_mean_abs_diff": 0.097,
+        "outside_box_mean_abs_diff_full_page": 0.091,
+        "outside_box_max_abs_diff": 41
+      },
+      {
+        "page": 2,
+        "outside_box_mean_abs_diff": 0.055,
+        "outside_box_mean_abs_diff_full_page": 0.053,
+        "outside_box_max_abs_diff": 41
+      },
+      {
+        "page": 3,
+        "outside_box_mean_abs_diff": 0.03,
+        "outside_box_mean_abs_diff_full_page": 0.03,
+        "outside_box_max_abs_diff": 39
+      },
+      {
+        "page": 4,
+        "outside_box_mean_abs_diff": 0.074,
+        "outside_box_mean_abs_diff_full_page": 0.073,
+        "outside_box_max_abs_diff": 40
+      }
+    ],
+    "record": "830d8d463d69"
+  },
+  "mobile": {
+    "pdf": "mask-copy-masked-v0.1.10-mobile.pdf",
+    "bytes": 205318,
+    "sha256": "9c6ff4640a1eadbe5059ca313b6249ecc2fea759570980f4f191b0b7dd92dd1a",
+    "pages": 4,
+    "text_chars_raw": 3,
+    "text_chars_stripped": 0,
+    "newline_count": 3,
+    "document_info": {
+      "pages": 4,
+      "attachments": [],
+      "metadata": {
+        "Title": "8649cfc3ec2f-masked",
+        "CreationDate": "D:20261129111044Z",
+        "ModDate": "D:20261129111044Z"
+      }
+    },
+    "boxes": [
+      {
+        "page": 1,
+        "label": "姓名",
+        "dark_ratio": 1.0
+      },
+      {
+        "page": 1,
+        "label": "证件号",
+        "dark_ratio": 1.0
+      },
+      {
+        "page": 1,
+        "label": "银行账号",
+        "dark_ratio": 1.0
+      },
+      {
+        "page": 2,
+        "label": "联系人",
+        "dark_ratio": 1.0
+      },
+      {
+        "page": 2,
+        "label": "电话",
+        "dark_ratio": 1.0
+      },
+      {
+        "page": 3,
+        "label": "旋转页内部编号",
+        "dark_ratio": 1.0
+      },
+      {
+        "page": 4,
+        "label": "附件说明",
+        "dark_ratio": 1.0
+      }
+    ],
+    "min_box_dark_ratio": 1.0,
+    "outside_box_diff": [
+      {
+        "page": 1,
+        "outside_box_mean_abs_diff": 0.094,
+        "outside_box_mean_abs_diff_full_page": 0.09,
+        "outside_box_max_abs_diff": 41
+      },
+      {
+        "page": 2,
+        "outside_box_mean_abs_diff": 0.055,
+        "outside_box_mean_abs_diff_full_page": 0.053,
+        "outside_box_max_abs_diff": 41
+      },
+      {
+        "page": 3,
+        "outside_box_mean_abs_diff": 0.03,
+        "outside_box_mean_abs_diff_full_page": 0.03,
+        "outside_box_max_abs_diff": 39
+      },
+      {
+        "page": 4,
+        "outside_box_mean_abs_diff": 0.074,
+        "outside_box_mean_abs_diff_full_page": 0.073,
+        "outside_box_max_abs_diff": 40
+      }
+    ],
+    "record": "8649cfc3ec2f"
+  },
+  "metric_definition": {
+    "render_scale": 2,
+    "render_pixels": "1191x1684 for a 595x842 pt page",
+    "box_boundary": "exact PDF-point box converted with round(point*2); rectangle filled 0; no dilation",
+    "outside_mean": "mean over only mask=255 pixels (ImageStat.Stat(diff, mask=mask)); box pixels and their exact boundary excluded",
+    "full_page_mean": "mean over every page pixel after setting box pixels to 0 (legacy field); lower because the zero box area is included in the denominator",
+    "max": "max absolute per-pixel gray difference outside the exact box rectangles",
+    "source": "bare PDF rendered with pypdfium2 at scale 2; output PDF rendered with the same scale"
+  }
+}

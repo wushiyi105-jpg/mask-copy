@@ -4,7 +4,7 @@
 
 | Version | Supported |
 | --- | --- |
-| 0.1.9 | Yes |
+| 0.1.10 | Yes |
 | 0.1.8 and earlier | No |
 
 Security fixes land in the current 0.1.x release. Published tags and GitHub Releases are immutable; a fix gets a new version rather than a moved tag.
@@ -48,3 +48,4 @@ Out of scope:
 - Model keys are encrypted with Fernet and shown only as a masked suffix.
 - CI runs `ruff`, `mypy`, the test suite with a coverage gate, `pip-audit --skip-editable`, old-database upgrades, and a Docker build/probe.
 - No real user data, real model key, or production deployment is included in this repository.
+

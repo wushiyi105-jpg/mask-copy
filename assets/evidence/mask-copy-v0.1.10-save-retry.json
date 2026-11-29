@@ -1,0 +1,63 @@
+{
+  "source": "mask-copy-v0.1.10-flow.json",
+  "desktop_retry": {
+    "success": {
+      "record": "e3ced91be979",
+      "attempts": [
+        {
+          "url": "http://127.0.0.1:8035/app/records/e3ced91be979/boxes",
+          "attempt": 1
+        },
+        {
+          "url": "http://127.0.0.1:8035/app/records/e3ced91be979/boxes",
+          "attempt": 2
+        },
+        {
+          "url": "http://127.0.0.1:8035/app/records/e3ced91be979/boxes",
+          "attempt": 3
+        }
+      ],
+      "coords": [
+        "60",
+        "170",
+        "230",
+        "28"
+      ],
+      "label": "重试框",
+      "confirmed": true,
+      "save_state": "改动会写回这条记录，不会覆盖原 PDF。"
+    },
+    "failed": {
+      "record": "54bbc7c1bb5e",
+      "attempts": [
+        {
+          "url": "http://127.0.0.1:8035/app/records/54bbc7c1bb5e/boxes",
+          "attempt": 1
+        },
+        {
+          "url": "http://127.0.0.1:8035/app/records/54bbc7c1bb5e/boxes",
+          "attempt": 2
+        },
+        {
+          "url": "http://127.0.0.1:8035/app/records/54bbc7c1bb5e/boxes",
+          "attempt": 3
+        }
+      ],
+      "save_state": "网络不稳定，保存没成功；框位还在本页，点“保存框位”重试。",
+      "rows": 1,
+      "coords_before": [
+        "60",
+        "170",
+        "230",
+        "28"
+      ],
+      "coords_after": [
+        "60",
+        "170",
+        "230",
+        "28"
+      ],
+      "status": "源文件\nmask-sample.pdf\n记录\n54bbc7c1bb5e\n状态\npartial"
+    }
+  }
+}
