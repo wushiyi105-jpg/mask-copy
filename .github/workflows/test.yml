@@ -86,7 +86,7 @@ jobs:
       - name: Verify failed legacy check blocks this step
         run: |
           set -euo pipefail
-          if LEGACY_RECORD_ID=c7947e3b760f LEGACY_BYTES=207330 \
+          if MASK_COPY_DB="$PWD/data/legacy-v0.1.7.db" LEGACY_RECORD_ID=c7947e3b760f LEGACY_BYTES=207330 \
             LEGACY_SHA=80a2cb8bc8330028b7094ae50cbd9fd95be64951ad944fddf19298a057fbfdab \
             uv run python scripts/check_legacy_db.py 2>&1 | tee data/negative-legacy-check.txt; then
             echo "negative legacy check unexpectedly passed"
