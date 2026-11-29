@@ -949,7 +949,7 @@ wheels = [
 
 [[package]]
 name = "mask-copy"
-version = "0.1.10"
+version = "0.1.11"
 source = { editable = "." }
 dependencies = [
     { name = "alembic" },

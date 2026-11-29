@@ -30,6 +30,10 @@
           <button class="btn ghost page-nav" type="button" id="prevPage">上一页</button>
           <span class="page-counter" id="pageCounter">第 1 / {{ pages|length }} 页</span>
           <button class="btn ghost page-nav" type="button" id="nextPage">下一页</button>
+          <div class="view-switch" role="group" aria-label="页面操作模式">
+            <button class="chip active" type="button" id="modeDraw" aria-pressed="true">画框</button>
+            <button class="chip" type="button" id="modePan" aria-pressed="false">平移</button>
+          </div>
           <label class="zoom-control">缩放
             <input type="range" id="zoom" min="50" max="160" value="100" step="10">
             <b id="zoomLabel">100%</b>
@@ -178,6 +182,7 @@ const pageData = {{ pages|tojson }};
 const state = {
   index: 0,
   zoom: 100,
+  mode: 'draw',
   boxes: pageData.flatMap(p => p.boxes.map(b => ({...b, page: p.number}))),
   selected: null,
   dirty: false,
@@ -185,6 +190,10 @@ const state = {
 const frame = document.getElementById('editorFrame');
 const image = document.getElementById('pageImage');
 const overlay = document.getElementById('drawLayer');
+const editorStage = document.getElementById('editorStage');
+const modeDraw = document.getElementById('modeDraw');
+const modePan = document.getElementById('modePan');
+const editorHint = document.getElementById('editorHint');
 const csv = document.getElementById('boxesCsv');
 const boxEditor = document.getElementById('boxEditor');
 const boxEmpty = document.getElementById('boxEmpty');
@@ -197,6 +206,25 @@ const zoomLabel = document.getElementById('zoomLabel');
 const pageStatusStrip = document.getElementById('pageStatusStrip');
 
 function currentPage() { return pageData[state.index]; }
+
+function setMode(mode) {
+  state.mode = mode;
+  const draw = mode === 'draw';
+  editorStage.classList.toggle('mode-draw', draw);
+  editorStage.classList.toggle('mode-pan', !draw);
+  editorStage.classList.remove('panning');
+  modeDraw.classList.toggle('active', draw);
+  modePan.classList.toggle('active', !draw);
+  modeDraw.setAttribute('aria-pressed', String(draw));
+  modePan.setAttribute('aria-pressed', String(!draw));
+  editorHint.textContent = draw
+    ? '画框模式：在页面上拖出遮挡框；要查看左右请切到「平移」。'
+    : '平移模式：单指或鼠标拖动查看左右，不会新增框；要画框请切到「画框」。';
+  if (!draw) {
+    dragStart = null;
+    document.getElementById('draftRect')?.remove();
+  }
+}
 
 function pageStatus(pageNumber) {
   const boxes = state.boxes.filter(b => b.page === pageNumber);
@@ -412,6 +440,7 @@ function point(event) {
 }
 
 frame.addEventListener('pointerdown', (event) => {
+  if (state.mode !== 'draw') return;
   if (event.button !== 0) return;
   if (event.target.closest('.mask-box')) return;
   const p = point(event);
@@ -458,6 +487,29 @@ frame.addEventListener('pointerup', (event) => {
   renderPageStatus();
 });
 
+let panStart = null;
+editorStage.addEventListener('pointerdown', (event) => {
+  if (state.mode !== 'pan' || event.pointerType !== 'mouse' || event.button !== 0) return;
+  if (event.target.closest('.mask-box')) return;
+  panStart = {x: event.clientX, left: editorStage.scrollLeft};
+  editorStage.classList.add('panning');
+  editorStage.setPointerCapture(event.pointerId);
+});
+editorStage.addEventListener('pointermove', (event) => {
+  if (!panStart) return;
+  editorStage.scrollLeft = panStart.left - (event.clientX - panStart.x);
+});
+function endPan(event) {
+  if (!panStart) return;
+  panStart = null;
+  editorStage.classList.remove('panning');
+  if (event.pointerId && editorStage.hasPointerCapture(event.pointerId)) {
+    editorStage.releasePointerCapture(event.pointerId);
+  }
+}
+editorStage.addEventListener('pointerup', endPan);
+editorStage.addEventListener('pointercancel', endPan);
+
 function goPage(delta) {
   state.index = Math.max(0, Math.min(pageData.length - 1, state.index + delta));
   state.selected = null;
@@ -467,6 +519,8 @@ function goPage(delta) {
 document.getElementById('prevPage').addEventListener('click', () => goPage(-1));
 document.getElementById('nextPage').addEventListener('click', () => goPage(1));
 document.getElementById('addBox').addEventListener('click', () => addDefaultBox());
+modeDraw.addEventListener('click', () => setMode('draw'));
+modePan.addEventListener('click', () => setMode('pan'));
 document.getElementById('zoom').addEventListener('input', (event) => {
   state.zoom = Number(event.target.value);
   renderPage();
@@ -550,6 +604,8 @@ document.getElementById('redactForm').addEventListener('submit', (event) => {
     alert('先点“保存框位”，让服务端收到最新框位。');
   }
 });
+const initialMode = (window.matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0) ? 'pan' : 'draw';
+setMode(initialMode);
 syncCsv();
 renderPage();
 {% else %}

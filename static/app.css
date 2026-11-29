@@ -215,7 +215,10 @@ input[type=range]{width:130px;min-height:24px;padding:0;background:transparent}
 .zoom-control b{color:var(--ink)}
 .new-label input{width:130px;min-height:40px;padding:6px 8px;font-size:12px}
 .editor-stage{display:flex;justify-content:flex-start;overflow:auto;max-height:76vh;padding:14px;background:#e4e0d7;border:1px solid var(--line);touch-action:pan-x pan-y}
-.editor-frame{flex:0 0 auto;max-width:none;margin:0 auto;touch-action:none;cursor:crosshair;box-shadow:0 18px 34px color-mix(in srgb,#000 12%,transparent)}
+.editor-frame{flex:0 0 auto;max-width:none;margin:0 auto;box-shadow:0 18px 34px color-mix(in srgb,#000 12%,transparent)}
+.editor-stage.mode-draw .editor-frame{touch-action:none;cursor:crosshair}
+.editor-stage.mode-pan .editor-frame{touch-action:pan-x pan-y;cursor:grab}
+.editor-stage.mode-pan.panning .editor-frame{cursor:grabbing}
 .editor-frame img{pointer-events:none;user-select:none}
 .draw-layer{position:absolute;inset:0;pointer-events:none}
 .draw-layer .mask-box{pointer-events:auto;cursor:pointer}
