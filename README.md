@@ -1,7 +1,7 @@
 # Mask Copy · 遮挡副本
 
 [![test](https://github.com/wushiyi105-jpg/mask-copy/workflows/test/badge.svg)](https://github.com/wushiyi105-jpg/mask-copy/actions)
-[![codecov](https://codecov.io/gh/wushiyi105-jpg/mask-copy/branch/main/graph/badge.svg)](https://codecov.io/gh/wushiyi105-jpg/mask-copy)
+[![codecov](https://codecov.io/gh/wushiyi105-jpg/mask-copy/branch/master/graph/badge.svg)](https://codecov.io/gh/wushiyi105-jpg/mask-copy)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)]()
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
