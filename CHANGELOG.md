@@ -1,5 +1,16 @@
 # 变更记录
 
+## 0.1.8 · 2026-11-29
+
+- 按 v0.1.7 复核整改：手机流程加银行账号与电话两个目标框，手机成品从 5 框改为 7 框（3/3、2/2、1/1、1/1）；从历史列表点 `4e56587ca752` 成品后实际下载手机 PDF 与框 CSV，落盘 `mask-copy-masked-v0.1.8-mobile.pdf`（205318 bytes、SHA-256 `9f0b834adddb61d25a5da173cafcbcacb8b21d36452e25da8f4966d5caef1178`）和 7 行 `mask-copy-boxes-v0.1.8-mobile.csv`。
+- flow 的 `ready.total_rows` 改为统计 CSV 非空数据行，排除表头/空行，并写 `total_rows_basis`；桌面 8 框显示 8，手机 7 框显示 7，修复 v0.1.7 的 7/8 冲突。
+- 记录列表区分「待确认／可导出／已导出」，不再把草稿和成品都写成 `ok`；记录页补核验范围说明：只覆盖已确认框内值行，框外文字仍可能可读。
+- CLI 恢复 `demo` 作为 `sample` 的兼容别名，新增 2 条 CLI 回归；新调用仍公开用 `sample`。
+- 补 `README.en.md`、`SECURITY.md`、`CONTRIBUTING.md`、`CODE_OF_CONDUCT.md`、`.github/ISSUE_TEMPLATE/bug_report.yml`、`feature_request.yml`、`config.yml`、`.github/PULL_REQUEST_TEMPLATE.md`。
+- CI 增加 `pip-audit --skip-editable`；升级 `cryptography`/`pillow`/`pytest` 到无已知漏洞版本，Python 最低版本升到 3.11，Docker 改 `python:3.11-slim`；旧库与空库检查输出写入工件。
+- 重新导出桌面 `mask-copy-masked-v0.1.8.pdf`（206450 bytes、SHA-256 `a10c1a365b5114be99259d4f175a5d11dda35a65b0fee6a9ebb482dd264b78f2`）、8 框 CSV、35 张截图、两段 webm 与 81 帧 `assets/demo.gif`。
+- 本机 22 tests passed、coverage 77%、ruff 全过、mypy 20 个源文件无问题、pip-audit 无已知漏洞；新增 `docs/V0.1.8-VERIFICATION.md`，v0.1.7 报告保留为历史。
+
 ## 0.1.7 · 2026-11-29
 
 - 按 v0.1.6 复核整改：手机重跑完整流程并新增历史列表点击已完成项，实际打开 `c7947e3b760f` 的 4 页成品（`output_pages=4`、下载链接 `/app/records/c7947e3b760f/download.pdf`），不再是 5/5 编辑器预览；新增 `mask-copy-v0.1.7-mobile-history-reopen-390.png` 与更长的手机录屏。

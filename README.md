@@ -1,26 +1,27 @@
-# Mask Copy · 遮挡副本
+# Mask Copy · 可复核的 PDF 遮挡副本
 
 [![test](https://github.com/wushiyi105-jpg/mask-copy/workflows/test/badge.svg)](https://github.com/wushiyi105-jpg/mask-copy/actions)
 [![codecov](https://codecov.io/gh/wushiyi105-jpg/mask-copy/branch/master/graph/badge.svg)](https://codecov.io/gh/wushiyi105-jpg/mask-copy)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)]()
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)]()
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
-![Mask Copy v0.1.7 工作台到成品](assets/demo.gif)
+![Mask Copy v0.1.8 工作台到成品](assets/demo.gif)
 
-发出 PDF 之前，先在页面上看见每一块遮挡。
+发出 PDF 之前，先在真实页面上看见每一块遮挡，再交付一份能复核的副本。
 
-Mask Copy 是一个本地 PDF 遮挡台：上传带文字层的 PDF，在真实页面上画框、逐页确认，再导出整页图像层副本。它不靠模型猜哪里该遮，也不把「遮了」当成一句说明——导出后会重新提取文本、附件和元数据，任何一项没清干净就拒绝交付。
+Mask Copy 是一个本地 PDF 遮挡台：上传带文字层的 PDF，在页面上画框、逐页确认，导出整页图像层副本。它不让模型猜哪里敏感；导出后会重新提取文本、附件、元数据和像素，任何一项没清干净就拒绝交付。
 
 ## 功能特性
 
-- **在真实页面上画框**：PDF 页图直接铺在编辑器里，鼠标或手指拖框；桌面还支持点页加默认框、`N` 加框、「添加框」按钮、方向键移动、`Shift` + 方向键改大小、Enter 展开、PageUp/PageDown 翻页。坐标输入与页面拖动改的是同一组值。
-- **逐页确认，空页拦住**：每一页至少一个框，且所有框勾了「确认」才能导出；UI 按钮禁用，服务端也返回 400。只保存第 1 页时，第 2–4 页空页会明确列在待处理里。
-- **旋转页与非目标文字分开处理**：样例第 3 页是真正的 `/Rotate 90` 页面；v0.1.7 的框只盖竖排代码列 `ROTATED CODE 7788`，页标题 `ROTATED PAGE · INTERNAL COPY` 完整保留。
+- **在真实页面上画框**：PDF 页图直接铺在编辑器里，鼠标或手指拖框；桌面还支持点页加框、`N`、添加框按钮、方向键移动、`Shift` + 方向键改大小、Enter 展开、PageUp/PageDown 翻页。坐标输入与页面拖动改同一组值。
+- **逐页确认，空页拦住**：每页至少一个框，所有框都确认才能导出；UI 按钮禁用，服务端也返回 400。只保存第 1 页时，2–4 页空页会明确列在待处理里。
+- **旋转页与非目标文字分开**：样例第 3 页是真正的 `/Rotate 90` 页面；框只盖竖排代码列，页标题 `ROTATED PAGE · INTERNAL COPY` 完整保留。
 - **导出是重建，不是覆盖**：每页重新渲染为图像层 PDF，文字层、隐藏文字、嵌入附件和源文档元数据字段都不进入副本；再抽取一次文本和附件做交付前复核。
-- **结果可回访、可核对**：结果页并列/切换原稿页图与实际成品页图，提供 `masked-copy.pdf`、框清单 CSV、复核 Markdown；历史列表可重新打开实际成品。
+- **结果可回访、可核对**：结果页并列/切换原稿页图与实际成品页图，提供 `masked-copy.pdf`、框清单 CSV、复核 Markdown；历史列表可重新打开实际成品，并从成品页真实下载。
+- **草稿与成品分状态**：记录列表用「待确认／可导出／已导出」区分草稿、全框确认的预览和已出成品的记录，不再一律显示 `ok`。
 - **保存失败不丢框位**：保存请求失败时提示「框位还在本页」，可手动重试；刷新后以数据库里的框位为准。
 - **本地优先**：SQLite、上传文件、预览图、成品都留在本机；模型 Key 用 Fernet 加密保存，页面只显示末四位。没有 Key 时主流程照常可用。
-- **Web + CLI**：网页完成画框、确认、导出；`python -m mask_copy sample` 用内置样例跑一次同样的领域流程。
+- **Web + CLI**：网页完成画框、确认、导出；`python -m mask_copy sample` 用内置样例跑一次同样的领域流程；旧 `demo` 保留为兼容别名，新调用请用 `sample`。
 
 ## 快速开始
 
@@ -44,17 +45,19 @@ docker run --rm -p 8000:8000 mask-copy
 ### 真实样例
 
 - 源 PDF `static/samples/mask-sample.pdf`：4 页、3863 bytes、SHA-256 `7c17914b57f4553fb05d9ebf4969db36c08a42c5db7d50c4727e448bc36b4af6`；含文字层、白色隐藏文字、`/Rotate 90` 旋转页和 `settlement.csv` 附件。
-- 样例框 `assets/mask-copy-boxes-v0.1.7.csv`：8 个框、295 bytes、SHA-256 `bf2ac91ab0f22fc5c423fb0c8822815a690b44dd2dcd18925a90e4d501cfaa63`。第 1 页姓名/证件号/银行账号/空白备注，第 2 页联系人/电话，第 3 页旋转页内部编号，第 4 页附件说明。
-- 成品 `assets/mask-copy-masked-v0.1.7.pdf`：206457 bytes、SHA-256 `3ccee1914a59eae83533aa10411cae36b409a4119938ddf77c66bca309525fce`；4 页图像层、每页文本层 0 字符、附件 0、源文档元数据字段值未继承。
-- v0.1.7 的成品由应用实际导出，不是手工渲染：记录 `aedb9ce2fc54` 含四页 8 个已确认框；桌面编辑器记录 `e907a087d946`。
-- 第 1 页证件号 `110101199001011234` 已被黑条覆盖；第 3 页标题完整、代码被盖。框位避开标签行，保留姓名、证件号、银行账号等非目标标签。
+- 桌面框 `assets/mask-copy-boxes-v0.1.8.csv`：8 个框、295 bytes、SHA-256 `bf2ac91ab0f22fc5c423fb0c8822815a690b44dd2dcd18925a90e4d501cfaa63`。第 1 页姓名/证件号/银行账号/空白备注，第 2 页联系人/电话，第 3 页旋转页内部编号，第 4 页附件说明。
+- 桌面成品 `assets/mask-copy-masked-v0.1.8.pdf`：206450 bytes、SHA-256 `a10c1a365b5114be99259d4f175a5d11dda35a65b0fee6a9ebb482dd264b78f2`；4 页图像层、strip 后文本 0 字符、附件 0、源文档元数据字段未继承。
+- 手机成品 `assets/mask-copy-masked-v0.1.8-mobile.pdf`：205318 bytes、SHA-256 `9f0b834adddb61d25a5da173cafcbcacb8b21d36452e25da8f4966d5caef1178`；7 个框覆盖姓名、证件号、银行账号、联系人、电话、旋转页代码、附件说明。它是从历史列表 `4e56587ca752` 成品页实际下载的，不是桌面成品改名。
+- 手机框 `assets/mask-copy-boxes-v0.1.8-mobile.csv`：252 bytes、SHA-256 `0bbd2e3254dafe9938bec9fb41770966bed51799bc000f4316d6f2a0f5f79e3d`；7 行数据全部 `yes`。
+- 记录：桌面编辑器 `7effdde903de` → 成品 `2916eb495045`；手机编辑器 `43771251b35f` → 成品 `4e56587ca752`。
+- 第 1 页证件号被黑条覆盖；第 3 页标题完整、代码被盖。框位避开标签行，保留姓名、证件号、银行账号等非目标标签。
 
 ## 为什么不用通用大模型直接问
 
 把 PDF 丢给通用模型说「帮我脱敏」，会得到一段看起来很合理的回答，但它答不了下面四件事：
 
 1. **模型不知道坐标，也不该猜**。哪些字要遮是业务判断，不是语言模型能替你确认的；Mask Copy 把画框、确认、导出拆成显式步骤，样例框只是默认起点。
-2. **模型无法给你可复核的 PDF**。这里的成品由 `pypdfium2` 重新渲染图像层，再抽文本、读附件、读元数据；任何一项非空就拒绝交付，不依赖模型说「已经遮好」。
+2. **模型无法给你可复核的 PDF**。成品由 `pypdfium2` 重新渲染图像层，再抽文本、读附件、读元数据；任何一项不符合就拒绝交付，不依赖模型说「已经遮好」。
 3. **模型会漏掉旋转页、隐藏文字和附件**。这些不是自然语言里能看出来的东西；这里逐页处理旋转，输出附件必须为 0，隐藏文字在整页图像化后不再可提取。
 4. **模型无法保证「每页都被确认」**。导出前逐页检查框数和确认状态，缺一页就拦住；这是流程约束，不是提示词能保证的。
 
@@ -88,6 +91,12 @@ docker run --rm -p 8000:8000 mask-copy
 **为什么每一页都要求至少一个框？**
 防止漏页。哪怕某页没有敏感内容，也要显式建一个框并确认，或者先调整业务范围；空页会让导出按钮保持禁用。
 
+**为什么桌面是 8 个框、手机是 7 个框？**
+桌面样例多一个「空白备注」框，用来演示空白值也能显式确认；手机成品只覆盖 7 个目标字段。两者不是同一份成品，SHA 不同。
+
+**核验范围到底覆盖什么？**
+只覆盖已确认框内的值行：这些像素被填黑，文本层被移除，附件被清掉。框外的文字、图片和未框选内容仍可能出现在页图上，导出前要逐页核对框清单。
+
 **扫描件没有文字层怎么办？**
 仍然可以预览和画框，但无法用文本提取做交付复核，页面会提示「未检测到文字层」；这类文件需要人工复核成品页图。
 
@@ -106,11 +115,13 @@ CI 的 `docker` job 构建并启动容器、轮询 `/app`；本机未装 Docker�
 | --- | --- |
 | `uv run python -m mask_copy web [--host 127.0.0.1] [--port 8000]` | 启动 Web 工作台，默认 8000 |
 | `uv run python -m mask_copy sample [--json-out]` | 用内置样例跑一次领域流程 |
+| `uv run python -m mask_copy demo` | 旧调用兼容别名，等同 `sample`；新调用请用 `sample` |
 | `uv run alembic upgrade head` | 升级数据库到 `0002` |
-| `uv run pytest` | 19 条测试 |
+| `uv run pytest` | 22 条测试 |
 | `uv run coverage run --source=mask_copy -m pytest && uv run coverage report --fail-under=70` | 覆盖率门槛 70% |
 | `uv run ruff check .` | 风格检查 |
 | `uv run mypy mask_copy` | 类型检查 |
+| `uv run pip-audit --skip-editable` | 依赖漏洞审计 |
 | `MASK_COPY_DB=... uv run python scripts/legacy_snapshot.py` | 升级前快照旧库记录 |
 | `MASK_COPY_DB=... uv run python scripts/check_legacy_db.py` | 升级后逐条比对记录、框位、确认与下载 SHA |
 
@@ -130,14 +141,14 @@ CI 的 `docker` job 构建并启动容器、轮询 `/app`；本机未装 Docker�
 | `cryptography` | 模型 Key 的 Fernet 加密 | Key 只能明文落盘 |
 | `httpx` | 调用 OpenAI 兼容接口，带超时 | 助手请求可能卡死 |
 | `typer` | CLI 子命令 | 只能手写参数解析 |
-| `pytest` / `coverage` / `ruff` / `mypy` | 测试、覆盖率、风格、类型 | CI 只剩「能启动」 |
+| `pytest` / `coverage` / `ruff` / `mypy` / `pip-audit` | 测试、覆盖率、风格、类型、漏洞审计 | CI 只剩「能启动」 |
 
 ## 工作原理
 
 ```mermaid
 flowchart TD
     WEB["iface/web.py<br/>FastAPI + Jinja2"] --> SVC
-    CLI["__main__.py<br/>Typer: web / sample"] --> SVC
+    CLI["__main__.py<br/>Typer: web / sample / demo"] --> SVC
     SVC["app/service.py<br/>preview / save boxes / redact"] --> DOMAIN
     DOMAIN["domain/engine.py<br/>parse_boxes / summarize"] --> PDF
     SVC --> DB[("SQLite<br/>records / settings")]
@@ -149,7 +160,7 @@ flowchart TD
 三处取舍：
 
 1. **框位是显式数据，不是模型输出**：坐标存在记录里，页面拖动、键盘、坐标输入改同一组值；服务端重新校验页号、越界和确认状态。
-2. **交付前复核比生成更重要**：导出后重新打开成品，提取文本、附件和元数据；任何一项不符合就删除产物并拒绝。页图不是「看起来黑了」，而是从成品 PDF 重新渲染。
+2. **交付前复核比生成更重要**：导出后重新打开成品，提取文本、附件和元数据；任何一项不符合就删除产物并拒绝。页图不是「看起来黑了」，而是从成品 PDF 重新渲染，并做框内黑像素与框外差异检查。
 3. **旧数据只升级结构，不改旧产物字节**：迁移只补来源和状态，不重写旧 PDF；CI 用快照逐条比对记录、框位、确认状态，再校验旧下载 SHA-256。
 
 ## 目录结构
@@ -161,49 +172,55 @@ mask-copy/
 │   ├── app/           service.py（预览 / 保存 / 导出 / 复核）
 │   ├── adapters/      pdf.py  db.py  model_api.py
 │   ├── iface/         web.py  config.py  settings_store.py
-│   └── __main__.py    Typer: web / sample
+│   └── __main__.py    Typer: web / sample / demo
 ├── templates/         index / mask_record / record / list / settings / help
 ├── static/            app.css  samples/mask-sample.pdf
 ├── migrations/        Alembic 0001 / 0002
 ├── scripts/           make_sample_pdf.py  legacy_snapshot.py  check_legacy_db.py
-├── tests/             19 条 + v0.1.2/v0.1.4 fixtures
-├── assets/            工作台 GIF（assets/demo.gif）、成品 PDF、框 CSV、shots/、evidence/
+├── tests/             22 条 + v0.1.2/v0.1.4 fixtures
+├── assets/            工作台 GIF、成品 PDF、框 CSV、shots/、evidence/
+├── docs/              PAGES、UI-EVIDENCE、V0.1.8-VERIFICATION
+├── README.md / README.en.md / SECURITY.md / CONTRIBUTING.md / CODE_OF_CONDUCT.md
 ├── Dockerfile / .dockerignore
 └── .github/workflows/test.yml
 ```
 
 ## 质量与供应链
 
-- **测试**：19 条，覆盖领域框位解析、PDF 文本层/附件/旋转、真实导出复核、旧库升级、Web 主路径和保存重试。
-- **覆盖率**：本机 `coverage` 75%，CI `coverage report --fail-under=70` 低于 70% 直接失败；`coverage.xml` 作为工件保留。
+- **测试**：22 条，覆盖领域框位解析、PDF 文本层/附件/旋转、真实导出复核、旧库升级、Web 主路径、保存重试和旧 `demo` CLI 兼容。
+- **覆盖率**：本机 `coverage` 77%，CI `coverage report --fail-under=70` 低于 70% 直接失败；`coverage.xml` 作为工件保留。
 - **Codecov**：`codecov/codecov-action@v4` 上传 `coverage.xml`；CI 运行后以 Actions 与 Codecov 页面为准。
 - **静态检查**：`ruff check .` 全过；`mypy mask_copy` 20 个源文件无问题。
-- **旧库回归**：v0.1.2 / v0.1.4 两套 fixture 在 CI 里先快照、再 `alembic upgrade head`、再逐条比对记录和下载 SHA；空库升级同样保留。
+- **依赖审计**：`pip-audit --skip-editable` 在锁定环境无已知漏洞；`cryptography` 50.0.2、`pillow` 13.0.0、`pytest` 9.2.0。
+- **旧库回归**：v0.1.2 / v0.1.4 两套 fixture 在 CI 里先快照、再 `alembic upgrade head`、再逐条比对记录和下载 SHA；空库升级同样保留，检查输出进入工件。
 - **容器**：CI `docker` job 构建镜像并探活 `/app`；本机无 Docker，未本地重复。
 - **真实用户与规模**：未做真实用户试用、30 页大文件压测和真实模型 Key 验证；不宣称 85/100 或 UI 24/30 已签收。
 
 ## 容器验证
 
-Dockerfile 使用 `python:3.10-slim`，从 `ghcr.io/astral-sh/uv` 复制 `uv`，`uv sync --frozen --no-dev` 安装锁定依赖，`EXPOSE 8000`，CMD 为 `uvicorn mask_copy.iface.web:app --host 0.0.0.0 --port 8000`。CI 会构建、启动并轮询 `/app`。
+Dockerfile 使用 `python:3.11-slim`，从 `ghcr.io/astral-sh/uv` 复制 `uv`，`uv sync --frozen --no-dev` 安装锁定依赖，`EXPOSE 8000`，CMD 为 `uvicorn mask_copy.iface.web:app --host 0.0.0.0 --port 8000`。CI 会构建、启动并轮询 `/app`。
 
 ## 界面证据
 
-以下为本机 Playwright + Chrome 无头驱动真实服务的截图，不是效果图；同一提交的 v0.1.7：
+以下为本机 Playwright + Chrome 无头驱动真实服务的截图，不是效果图；同一提交的 v0.1.8：
 
-![工作台上传 1280](assets/shots/mask-copy-v0.1.7-workbench-1280.png)
+![工作台上传 1280](assets/shots/mask-copy-v0.1.8-workbench-1280.png)
 
-![四页 8 框全部确认 1280](assets/shots/mask-copy-v0.1.7-editor-page-1-1280.png)
+![四页 8 框全部确认 1280](assets/shots/mask-copy-v0.1.8-editor-page-1-1280.png)
 
-![旋转页只遮代码 1280](assets/shots/mask-copy-v0.1.7-editor-page-3-1280.png)
+![旋转页只遮代码 1280](assets/shots/mask-copy-v0.1.8-editor-page-3-1280.png)
 
-![实际成品页 1280](assets/shots/mask-copy-v0.1.7-final-1280.png)
+![实际成品页 1280](assets/shots/mask-copy-v0.1.8-final-1280.png)
 
-- 桌面完整流程 `assets/evidence/mask-copy-v0.1.7-flow.json`：记录 `e907a087d946`，点页/`N`/按钮共建 8 框，先保存第 1 页时 2–4 页空页拦截，补齐后 4/4、2/2、1/1（90°）、1/1，导出 `aedb9ce2fc54`，历史回访 4 页成品。
-- 手机流程：从 `/app` 上传，390 宽点页建 2 框、按钮补 3 页，记录 `ecf6a146ade0`，导出 `c7947e3b760f` 为 5 框成品；从历史列表点已完成项，实际打开同名记录 4 页成品（截图 `mask-copy-v0.1.7-mobile-history-reopen-390.png`）；焦点截图 `mask-copy-v0.1.7-mobile-focus-keyboard-390.png` 为 390×520 视口模拟，不冒充真实 OS 键盘。
-- 录屏：`assets/evidence/videos/mask-copy-v0.1.7-desktop.webm`（28.04s）与 `...-mobile.webm`（23.16s）；`assets/demo.gif` 为桌面录屏 2× 加速、880 宽、84 帧、14.0s。
-- 四宽度：`mask-copy-v0.1.7-final-360/390/768/1280.png`；设置保存后刷新见 `...-settings-1280.png` 与 `...-settings-390.png`。
-- 保存重试：成功记录 `c1f5df26a6f4` 前两次 abort、第三次发出并成功；全失败 `2c6b81031c4c` 三次 abort 后框位与 CSV 保留，手动保存恢复。详见 `assets/evidence/mask-copy-v0.1.7-save-retry.json` 与 flow JSON 的 `desktop_retry`。
-- 成品页图：`assets/shots/mask-copy-v0.1.7-artifact-page-1..4.png`；第 1 页证件号已遮、标签保留，第 3 页标题保留、代码被盖。
+- 桌面完整流程 `assets/evidence/mask-copy-v0.1.8-flow.json`：记录 `7effdde903de`，点页/`N`/按钮共建 8 框，先保存第 1 页时 2–4 页空页拦截，补齐后 4/4、2/2、1/1（90°）、1/1，导出 `2916eb495045`，历史回访 4 页成品。`ready.total_rows=8` 按 CSV 非空数据行统计，并记录 `total_rows_basis`。
+- 手机流程：从 `/app` 上传，390 宽建 7 框（第 1 页姓名/证件号/银行账号 3 个，第 2 页联系人/电话 2 个，第 3/4 页各 1 个），记录 `43771251b35f`，导出 `4e56587ca752`；从历史列表点已完成项，实际打开 4 页成品并从成品页下载手机 PDF/CSV。焦点截图 `mask-copy-v0.1.8-mobile-focus-keyboard-390.png` 为 390×520 视口模拟，不冒充真实 OS 键盘。
+- 记录列表：`mask-copy-v0.1.8-history-1280.png` 与 `...-mobile-history-390.png` 同时出现「已导出」「可导出」「待确认」；草稿不再显示 `ok`。
+- 录屏：`assets/evidence/videos/mask-copy-v0.1.8-desktop.webm`（27.04s、1280×1200）与 `...-mobile.webm`（26.96s、390×844）；`assets/demo.gif` 为桌面录屏 2× 加速、880×825、81 帧、13.5s。
+- 四宽度：`mask-copy-v0.1.8-final-360/390/768/1280.png`；设置保存后刷新见 `...-settings-1280.png` 与 `...-settings-390.png`。
+- 保存重试：成功记录 `962d97fa3361` 前两次 abort、第三次发出并成功；该记录数据库 status 为 `partial`，含义是保存重试成功，不是完整 4 页成品；全失败 `447ad7ccfff9` 三次 abort 后框位与 CSV 保留，手动保存恢复。详见 `assets/evidence/mask-copy-v0.1.8-save-retry.json`。
+- 成品页图：桌面/手机各 4 页，文件在 `assets/shots/mask-copy-v0.1.8-(mobile-)artifact-page-1..4.png`；第 1 页银行账号和证件号已遮，第 2 页电话已遮，第 3 页标题保留、代码被盖。
+- 截图包：`assets/mask-copy-v0.1.8-screenshots.zip`，35 张、2203121 bytes、SHA-256 `ffa32604bd4274aae14b19eaf27815cdccab727b73b98a509227e8f33d15922d`。
+- 像素复核：桌面/手机每个框内黑像素比例均为 1.0；框外与源页渲染平均绝对差 0.03–0.097/页，最大 41（抗锯齿边缘）；raw 文本 3 个换行、strip 后 0 字符，附件 0，只保留 `Title`/`CreationDate`/`ModDate`。详见 `assets/evidence/mask-copy-v0.1.8-verification.json`。
 
 ## 作者
 

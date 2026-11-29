@@ -1,0 +1,72 @@
+name: Bug report
+description: Report a reproducible defect in Mask Copy
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not attach real identity documents, customer PDFs, API keys, or personal data. Redact the sample before uploading anything.
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: Release tag, version, or commit SHA
+      placeholder: v0.1.8 / 8353355
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where did it happen?
+      options:
+        - Web editor
+        - Result / download page
+        - History list
+        - CLI
+        - Docker
+        - Old-database upgrade
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      description: Give the shortest sequence that still fails.
+      placeholder: |
+        1. Start with `uv run python -m mask_copy web --port 8000`
+        2. Upload ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include the exact error, page status, or artifact SHA if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python, browser, and whether Docker was involved.
+      placeholder: Windows 11, Python 3.12, Chrome 142, local venv
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-flight
+      options:
+        - label: I removed real personal data from attachments and logs.
+          required: true
+        - label: I checked this is not a security vulnerability (those go through SECURITY.md).
+          required: true

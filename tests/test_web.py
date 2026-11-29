@@ -77,6 +77,22 @@ def test_empty_boxes_open_editor_and_save(tmp_path):
     assert "旋转页内部编号" in after.text
 
 
+def test_record_list_distinguishes_draft_and_exported():
+    client = TestClient(app)
+    draft = _upload(client, "page,label,x,y,w,h,ok\n1,姓名,60,174,230,24,yes")
+    record_id = draft.headers["location"].rsplit("/", 1)[-1]
+    listing = client.get("/app/records")
+    assert listing.status_code == 200
+    assert "待确认" in listing.text
+
+    saved = client.post(f"/app/records/{record_id}/boxes", data={"boxes": PRODUCT["sample"]["boxes"]})
+    assert saved.status_code == 200
+    redacted = client.post(f"/app/records/{record_id}/redact", follow_redirects=False)
+    assert redacted.status_code == 303
+    listing = client.get("/app/records")
+    assert "已导出" in listing.text
+
+
 def test_pages_without_boxes_block_export():
     client = TestClient(app)
     boxes = "page,label,x,y,w,h,ok\n1,姓名,60,170,230,28,yes"

@@ -1,0 +1,54 @@
+name: Feature request
+description: Propose a focused improvement for Mask Copy
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Mask Copy is a local, deterministic redaction tool. Proposals that add a model guess, a cloud upload, or an unverifiable shortcut need a clear reason.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What user problem does this solve? Who hits it, and how often?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Describe the smallest useful change, including the confirmation and verification steps.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Existing workflows, manual steps, or why a smaller change will not work.
+    validations:
+      required: false
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Editor drawing
+        - Confirmation / export gate
+        - PDF verification
+        - History / records
+        - CLI
+        - Old-database upgrade
+        - Docs / accessibility
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: This does not require uploading real identity documents or keys.
+          required: true
+        - label: This keeps a human confirmation step for any model-assisted suggestion.
+          required: true

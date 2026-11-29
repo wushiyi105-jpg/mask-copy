@@ -10,6 +10,8 @@ jobs:
           python-version: "3.12"
       - run: uv sync --locked
       - run: uv run ruff check .
+      - name: pip-audit
+        run: uv run pip-audit --skip-editable
       - name: mypy
         run: uv run mypy mask_copy
       - name: pytest with JUnit and coverage
@@ -55,7 +57,7 @@ jobs:
           uv run alembic upgrade head
           LEGACY_RECORD_ID=caa726cb6f18 LEGACY_BYTES=105155 \
             LEGACY_SHA=1585cec7e680d258ecdd3eecdf3f707c0bb42e3935daa61526e66b398a9b519a \
-            uv run python scripts/check_legacy_db.py
+            uv run python scripts/check_legacy_db.py 2>&1 | tee data/legacy-v0.1.2-check.txt
       - name: Upgrade v0.1.4 database
         run: |
           mkdir -p data
@@ -66,11 +68,11 @@ jobs:
           uv run alembic upgrade head
           LEGACY_RECORD_ID=a948f07736e9 LEGACY_BYTES=200067 \
             LEGACY_SHA=a62f85280bbd66110c2b4463d7a904d2db6012a84cb4c185a5500c994c802043 \
-            uv run python scripts/check_legacy_db.py
+            uv run python scripts/check_legacy_db.py 2>&1 | tee data/legacy-v0.1.4-check.txt
       - name: Empty database upgrade
         run: |
-          rm -f data/fresh-v0.1.6.db
-          MASK_COPY_DB="$PWD/data/fresh-v0.1.6.db" uv run alembic upgrade head
+          rm -f data/fresh-v0.1.8.db
+          MASK_COPY_DB="$PWD/data/fresh-v0.1.8.db" uv run alembic upgrade head 2>&1 | tee data/fresh-v0.1.8-check.txt
       - name: JUnit log
         if: always()
         run: cat pytest.xml
@@ -84,6 +86,9 @@ jobs:
             coverage.xml
             data/legacy-v0.1.2-before.json
             data/legacy-v0.1.4-before.json
+            data/legacy-v0.1.2-check.txt
+            data/legacy-v0.1.4-check.txt
+            data/fresh-v0.1.8-check.txt
   docker:
     runs-on: ubuntu-latest
     steps:

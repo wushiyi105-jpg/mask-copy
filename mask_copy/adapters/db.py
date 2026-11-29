@@ -71,7 +71,7 @@ class SqlStore:
         with SessionLocal() as db:
             rows = db.scalars(select(Record).where(Record.kind == kind).order_by(Record.created_at.desc()).limit(limit)).all()
             return [{"id": r.id, "status": r.status, "summary": r.result.get("summary", ""),
-                     "created_at": r.created_at.isoformat()} for r in rows]
+                     "created_at": r.created_at.isoformat(), "result": r.result} for r in rows]
 
 
 store = SqlStore()

@@ -1,4 +1,4 @@
-"""CLI 入口：python -m mask_copy web / sample。"""
+"""CLI 入口：python -m mask_copy web / sample（旧 demo 保留兼容）。"""
 import json
 
 import typer
@@ -34,6 +34,12 @@ def sample(json_out: bool = False) -> None:
         elif section.get("type") == "list":
             for item in section["items"]:
                 typer.echo(f"- {item}")
+
+
+@app.command("demo", hidden=True)
+def demo(json_out: bool = False) -> None:
+    """已弃用兼容入口；等同 sample。新调用请用 sample。"""
+    sample(json_out)
 
 
 if __name__ == "__main__":

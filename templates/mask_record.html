@@ -12,7 +12,7 @@
       <h1>{{ rec.result.title }}</h1>
       <p class="deck">{{ rec.result.summary }}</p>
     </div>
-    <span class="status-badge {{ 'draft' if is_preview else 'ok' }}">{{ '待确认' if is_preview else '已完成' }}</span>
+    <span class="status-badge {{ 'draft' if is_preview and not can_export else 'ok' }}">{{ '待确认' if is_preview and not can_export else ('可导出' if is_preview else '已导出') }}</span>
   </header>
 
   <section class="metrics mask-metrics">
@@ -144,6 +144,7 @@
       <span class="eyebrow">交付</span>
       <h2 class="side-title">下载脱敏副本</h2>
       <p class="side-copy">已复核：输出 PDF 无文本层、无附件，被遮文字无法搜索、复制或提取；未遮内容仍可在页图上读到。</p>
+      <p class="fine">核验范围只覆盖已确认框内的值行；框外文字、图片和未框选内容仍可能可读，导出前请逐页核对框清单。</p>
       <a class="btn" href="{{ rec.result.download }}">下载 masked-copy.pdf</a>
       <a class="btn ghost" href="/app/records/{{ rec.id }}.csv">导出框清单 CSV</a>
       <a class="btn ghost" href="/app/records/{{ rec.id }}.md">导出复核 Markdown</a>

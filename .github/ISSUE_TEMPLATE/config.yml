@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security report
+    url: https://github.com/wushiyi105-jpg/mask-copy/security/advisories/new
+    about: Report a vulnerability or suspected data leak privately. Do not open a public issue for it.
+  - name: Usage and failure recovery
+    url: https://github.com/wushiyi105-jpg/mask-copy#faq
+    about: Check the FAQ for export, save-retry, old-database, and Docker behavior before filing.

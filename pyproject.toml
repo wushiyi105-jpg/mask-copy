@@ -1,9 +1,9 @@
 [project]
 name = "mask-copy"
-version = "0.1.7"
+version = "0.1.8"
 description = "PDF 遮挡副本：上传有文字层的 PDF，页面上直接画框，导出无可提取文字层/附件的图像副本。"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = {text = "MIT"}
 authors = [{name = "shiyi"}]
 dependencies = [
@@ -15,20 +15,21 @@ dependencies = [
   "pydantic>=2.7,<3",
   "python-multipart>=0.0.9,<1",
   "typer>=0.12,<1",
-  "cryptography>=42,<47",
+  "cryptography>=49,<52",
   "httpx>=0.27,<1",
   "pypdfium2>=4,<5",
-  "pillow>=10,<12",
+  "pillow>=13,<14",
 ]
 
 [dependency-groups]
 dev = [
-    "pytest>=8,<9",
+    "pytest>=9,<10",
     "httpx>=0.27,<1",
     "ruff>=0.6,<1",
     "reportlab>=4,<5",
     "mypy>=1.10,<2",
     "coverage[toml]>=7,<8",
+    "pip-audit>=2,<3",
 ]
 
 [build-system]
@@ -55,7 +56,7 @@ select = ["E", "F", "I"]
 ignore = ["E501"]
 
 [tool.mypy]
-python_version = "3.10"
+python_version = "3.11"
 ignore_missing_imports = true
 check_untyped_defs = true
 exclude = ["tests", "scripts"]
