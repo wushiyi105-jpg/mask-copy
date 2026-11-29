@@ -4,8 +4,8 @@
 
 | Version | Supported |
 | --- | --- |
-| 0.1.8 | Yes |
-| 0.1.7 and earlier | No |
+| 0.1.9 | Yes |
+| 0.1.8 and earlier | No |
 
 Security fixes land in the current 0.1.x release. Published tags and GitHub Releases are immutable; a fix gets a new version rather than a moved tag.
 
@@ -43,8 +43,8 @@ Out of scope:
 ## Security practices
 
 - Uploads are type-checked by PDF header and stored under `data/`.
-- Preview and artifact paths are resolved under `data/`; record IDs are validated before lookup.
-- Output PDFs are reopened and checked for text, attachments, and metadata before delivery.
+- Preview and artifact page images are served only from `data/previews|artifacts/<12-hex-id>/page-N.png`; settings, uploads, databases, and arbitrary `data/` files are not exposed. Record IDs are validated before lookup.
+- Output PDFs are reopened and checked for text, attachments, and a metadata allowlist before delivery.
 - Model keys are encrypted with Fernet and shown only as a masked suffix.
 - CI runs `ruff`, `mypy`, the test suite with a coverage gate, `pip-audit --skip-editable`, old-database upgrades, and a Docker build/probe.
 - No real user data, real model key, or production deployment is included in this repository.

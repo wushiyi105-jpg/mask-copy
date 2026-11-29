@@ -1,0 +1,165 @@
+{
+  "desktop": {
+    "pdf": "mask-copy-masked-v0.1.9.pdf",
+    "bytes": 206450,
+    "sha256": "c7bbe8cf72a6f856cf6a1fdb872b991690ec4394460ec8066d4459ca4a76d689",
+    "pages": 4,
+    "text_chars_raw": 3,
+    "text_chars_stripped": 0,
+    "newline_count": 3,
+    "document_info": {
+      "pages": 4,
+      "attachments": [],
+      "metadata": {
+        "Title": "f57a666f6126-masked",
+        "CreationDate": "D:20261129100630Z",
+        "ModDate": "D:20261129100630Z"
+      }
+    },
+    "boxes": [
+      {
+        "page": 1,
+        "label": "姓名",
+        "dark_ratio": 1.0
+      },
+      {
+        "page": 1,
+        "label": "银行账号",
+        "dark_ratio": 1.0
+      },
+      {
+        "page": 1,
+        "label": "空白备注",
+        "dark_ratio": 1.0
+      },
+      {
+        "page": 1,
+        "label": "证件号",
+        "dark_ratio": 1.0
+      },
+      {
+        "page": 2,
+        "label": "联系人",
+        "dark_ratio": 1.0
+      },
+      {
+        "page": 2,
+        "label": "电话",
+        "dark_ratio": 1.0
+      },
+      {
+        "page": 3,
+        "label": "旋转页内部编号",
+        "dark_ratio": 1.0
+      },
+      {
+        "page": 4,
+        "label": "附件说明",
+        "dark_ratio": 1.0
+      }
+    ],
+    "min_box_dark_ratio": 1.0,
+    "outside_box_diff": [
+      {
+        "page": 1,
+        "outside_box_mean_abs_diff": 0.091,
+        "outside_box_max_abs_diff": 41
+      },
+      {
+        "page": 2,
+        "outside_box_mean_abs_diff": 0.053,
+        "outside_box_max_abs_diff": 41
+      },
+      {
+        "page": 3,
+        "outside_box_mean_abs_diff": 0.03,
+        "outside_box_max_abs_diff": 39
+      },
+      {
+        "page": 4,
+        "outside_box_mean_abs_diff": 0.073,
+        "outside_box_max_abs_diff": 40
+      }
+    ],
+    "record": "f57a666f6126"
+  },
+  "mobile": {
+    "pdf": "mask-copy-masked-v0.1.9-mobile.pdf",
+    "bytes": 205318,
+    "sha256": "52a9a880aca943f2b72ae6dd6d14c5998da82519f208e1db6c14390ddf3bc36b",
+    "pages": 4,
+    "text_chars_raw": 3,
+    "text_chars_stripped": 0,
+    "newline_count": 3,
+    "document_info": {
+      "pages": 4,
+      "attachments": [],
+      "metadata": {
+        "Title": "2d202da7ea02-masked",
+        "CreationDate": "D:20261129100713Z",
+        "ModDate": "D:20261129100713Z"
+      }
+    },
+    "boxes": [
+      {
+        "page": 1,
+        "label": "姓名",
+        "dark_ratio": 1.0
+      },
+      {
+        "page": 1,
+        "label": "证件号",
+        "dark_ratio": 1.0
+      },
+      {
+        "page": 1,
+        "label": "银行账号",
+        "dark_ratio": 1.0
+      },
+      {
+        "page": 2,
+        "label": "联系人",
+        "dark_ratio": 1.0
+      },
+      {
+        "page": 2,
+        "label": "电话",
+        "dark_ratio": 1.0
+      },
+      {
+        "page": 3,
+        "label": "旋转页内部编号",
+        "dark_ratio": 1.0
+      },
+      {
+        "page": 4,
+        "label": "附件说明",
+        "dark_ratio": 1.0
+      }
+    ],
+    "min_box_dark_ratio": 1.0,
+    "outside_box_diff": [
+      {
+        "page": 1,
+        "outside_box_mean_abs_diff": 0.09,
+        "outside_box_max_abs_diff": 41
+      },
+      {
+        "page": 2,
+        "outside_box_mean_abs_diff": 0.053,
+        "outside_box_max_abs_diff": 41
+      },
+      {
+        "page": 3,
+        "outside_box_mean_abs_diff": 0.03,
+        "outside_box_max_abs_diff": 39
+      },
+      {
+        "page": 4,
+        "outside_box_mean_abs_diff": 0.073,
+        "outside_box_max_abs_diff": 40
+      }
+    ],
+    "record": "2d202da7ea02"
+  }
+}

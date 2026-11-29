@@ -172,3 +172,62 @@ print("legacy-v014-ok")
                                capture_output=True, text=True, check=False)
     assert completed.returncode == 0, completed.stderr
     assert "legacy-v014-ok" in completed.stdout
+
+
+V017 = FIXTURES / "mask-copy-v0.1.7.db"
+V017_ARTIFACT_SHA = "80a2cb8bc8330028b7094ae50cbd9fd95be64951ad944fddf19298a057fbfdab"
+
+
+def test_v017_fixture_upgrades_with_records_and_artifact(tmp_path):
+    """上一发布版 v0.1.7 样本升级后，6 条记录、5 个框、4 页确认状态和下载摘要不变。"""
+    db = _copy_fixture(tmp_path, V017, "legacy-v0.1.7.db")
+    before = _rows(db)
+    before_boxes = _boxes(json.loads(before["c7947e3b760f"]["fields"])["boxes"])
+    expected_boxes = json.loads(before["c7947e3b760f"]["fields"])["boxes"]
+    assert len(before_boxes) == 5
+    assert [sum(1 for b in before_boxes if b["page"] == n) for n in range(1, 5)] == [2, 1, 1, 1]
+
+    completed = _run_alembic(db)
+    assert completed.returncode == 0, completed.stdout + completed.stderr
+
+    after = _rows(db)
+    assert after.keys() == before.keys()
+    for rid, row in before.items():
+        assert after[rid] == row
+    with sqlite3.connect(db) as conn:
+        assert conn.execute("select version_num from alembic_version").fetchone()[0] == "0002"
+        assert conn.execute("select count(*) from records where source_version='legacy-unknown'").fetchone()[0] == 6
+        assert conn.execute("select count(*) from records where source_version='v0.1.2'").fetchone()[0] == 0
+
+    code = f"""
+import hashlib
+from fastapi.testclient import TestClient
+from mask_copy.iface.web import app
+from mask_copy.adapters.db import store
+
+client = TestClient(app)
+record_id = "c7947e3b760f"
+response = client.get(f"/app/records/{{record_id}}")
+assert response.status_code == 200, response.text
+record = store.get(record_id)
+assert record is not None
+assert record["fields"]["boxes"] == {expected_boxes!r}
+assert len(record["result"]["preview"]["page_status"]) == 4
+assert record["result"]["preview"]["page_status"]["1"]["boxes"] == 2
+assert record["result"]["preview"]["page_status"]["2"]["boxes"] == 1
+assert record["result"]["preview"]["page_status"]["3"]["boxes"] == 1
+assert record["result"]["preview"]["page_status"]["4"]["boxes"] == 1
+assert len(record["result"]["output_preview"]["pages"]) == 4
+
+response = client.get(f"/app/records/{{record_id}}/download.pdf")
+assert response.status_code == 200, response.text
+assert response.content[:4] == b"%PDF"
+assert len(response.content) == 207331
+assert hashlib.sha256(response.content).hexdigest() == "{V017_ARTIFACT_SHA}"
+print("legacy-v017-ok")
+"""
+    env = {**os.environ, "MASK_COPY_DB": str(db), "PYTHONPATH": str(ROOT)}
+    completed = subprocess.run([sys.executable, "-c", code], cwd=ROOT, env=env,
+                               capture_output=True, text=True, check=False)
+    assert completed.returncode == 0, completed.stderr
+    assert "legacy-v017-ok" in completed.stdout

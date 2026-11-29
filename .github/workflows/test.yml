@@ -49,6 +49,7 @@ jobs:
           verbose: true
       - name: Upgrade v0.1.2 database
         run: |
+          set -euo pipefail
           mkdir -p data
           cp tests/fixtures/mask-copy-v0.1.2.db data/legacy-v0.1.2.db
           export MASK_COPY_DB="$PWD/data/legacy-v0.1.2.db"
@@ -60,6 +61,7 @@ jobs:
             uv run python scripts/check_legacy_db.py 2>&1 | tee data/legacy-v0.1.2-check.txt
       - name: Upgrade v0.1.4 database
         run: |
+          set -euo pipefail
           mkdir -p data
           cp tests/fixtures/mask-copy-v0.1.4.db data/legacy-v0.1.4.db
           export MASK_COPY_DB="$PWD/data/legacy-v0.1.4.db"
@@ -69,8 +71,32 @@ jobs:
           LEGACY_RECORD_ID=a948f07736e9 LEGACY_BYTES=200067 \
             LEGACY_SHA=a62f85280bbd66110c2b4463d7a904d2db6012a84cb4c185a5500c994c802043 \
             uv run python scripts/check_legacy_db.py 2>&1 | tee data/legacy-v0.1.4-check.txt
+      - name: Upgrade v0.1.7 database
+        run: |
+          set -euo pipefail
+          mkdir -p data
+          cp tests/fixtures/mask-copy-v0.1.7.db data/legacy-v0.1.7.db
+          export MASK_COPY_DB="$PWD/data/legacy-v0.1.7.db"
+          export LEGACY_SNAPSHOT="$PWD/data/legacy-v0.1.7-before.json"
+          uv run python scripts/legacy_snapshot.py
+          uv run alembic upgrade head
+          LEGACY_RECORD_ID=c7947e3b760f LEGACY_BYTES=207331 \
+            LEGACY_SHA=80a2cb8bc8330028b7094ae50cbd9fd95be64951ad944fddf19298a057fbfdab \
+            uv run python scripts/check_legacy_db.py 2>&1 | tee data/legacy-v0.1.7-check.txt
+      - name: Verify failed legacy check blocks this step
+        run: |
+          set -euo pipefail
+          if LEGACY_RECORD_ID=c7947e3b760f LEGACY_BYTES=207330 \
+            LEGACY_SHA=80a2cb8bc8330028b7094ae50cbd9fd95be64951ad944fddf19298a057fbfdab \
+            uv run python scripts/check_legacy_db.py 2>&1 | tee data/negative-legacy-check.txt; then
+            echo "negative legacy check unexpectedly passed"
+            exit 1
+          fi
+          grep -q "AssertionError" data/negative-legacy-check.txt
+          echo "negative legacy check failed as expected"
       - name: Empty database upgrade
         run: |
+          set -euo pipefail
           rm -f data/fresh-v0.1.8.db
           MASK_COPY_DB="$PWD/data/fresh-v0.1.8.db" uv run alembic upgrade head 2>&1 | tee data/fresh-v0.1.8-check.txt
       - name: JUnit log
@@ -86,8 +112,11 @@ jobs:
             coverage.xml
             data/legacy-v0.1.2-before.json
             data/legacy-v0.1.4-before.json
+            data/legacy-v0.1.7-before.json
             data/legacy-v0.1.2-check.txt
             data/legacy-v0.1.4-check.txt
+            data/legacy-v0.1.7-check.txt
+            data/negative-legacy-check.txt
             data/fresh-v0.1.8-check.txt
   docker:
     runs-on: ubuntu-latest
@@ -97,7 +126,7 @@ jobs:
         run: docker build -t mask-copy:ci .
       - name: Run and probe /app
         run: |
-          docker run -d --name mask-copy-ci -p 8000:8000 mask-copy:ci
+          docker run -d --name mask-copy-ci -p 127.0.0.1:8000:8000 mask-copy:ci
           for i in $(seq 1 30); do
             if curl -fsS http://127.0.0.1:8000/app >/dev/null; then
               echo "container ready on port 8000"

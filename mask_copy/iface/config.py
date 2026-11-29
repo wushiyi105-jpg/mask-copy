@@ -43,7 +43,7 @@ PRODUCT: dict[str, Any] = {
     "ink": "#242424",
     "muted": "#6e6e6e",
     "line": "#d2d2d2",
-    "accent": "#bf5a1c",
+    "accent": "#a94a10",
     "accent2": "#3d5f7a",
     "radius": "2px",
     "font": "system-ui, sans-serif",

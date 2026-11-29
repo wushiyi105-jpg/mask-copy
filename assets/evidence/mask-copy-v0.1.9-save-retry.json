@@ -1,0 +1,62 @@
+{
+  "success": {
+    "record": "30015ad14433",
+    "attempts": [
+      {
+        "url": "http://127.0.0.1:8034/app/records/30015ad14433/boxes",
+        "attempt": 1
+      },
+      {
+        "url": "http://127.0.0.1:8034/app/records/30015ad14433/boxes",
+        "attempt": 2
+      },
+      {
+        "url": "http://127.0.0.1:8034/app/records/30015ad14433/boxes",
+        "attempt": 3
+      }
+    ],
+    "coords": [
+      "60",
+      "170",
+      "230",
+      "28"
+    ],
+    "label": "重试框",
+    "confirmed": true,
+    "save_state": "改动会写回这条记录，不会覆盖原 PDF。"
+  },
+  "failed": {
+    "record": "56120cb43095",
+    "attempts": [
+      {
+        "url": "http://127.0.0.1:8034/app/records/56120cb43095/boxes",
+        "attempt": 1
+      },
+      {
+        "url": "http://127.0.0.1:8034/app/records/56120cb43095/boxes",
+        "attempt": 2
+      },
+      {
+        "url": "http://127.0.0.1:8034/app/records/56120cb43095/boxes",
+        "attempt": 3
+      }
+    ],
+    "save_state": "网络不稳定，保存没成功；框位还在本页，点“保存框位”重试。",
+    "rows": 1,
+    "coords_before": [
+      "60",
+      "170",
+      "230",
+      "28"
+    ],
+    "coords_after": [
+      "60",
+      "170",
+      "230",
+      "28"
+    ],
+    "status": "源文件\nmask-sample.pdf\n记录\n56120cb43095\n状态\npartial"
+  },
+  "source": "assets/evidence/mask-copy-v0.1.9-flow.json#desktop_retry",
+  "note": "success record status=partial is save-retry evidence, not a finished 4-page artifact; failed record kept boxes after 3 aborts and manual save."
+}

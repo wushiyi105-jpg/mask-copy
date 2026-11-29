@@ -218,6 +218,12 @@ def redact(record: dict[str, Any], artifact_name: str = "") -> dict[str, Any]:
     if output_info["attachments"]:
         target.unlink(missing_ok=True)
         raise DomainError("导出后仍带有附件，已拒绝交付")
+    unexpected_metadata = set(output_info.get("metadata", {})) - {"Title", "CreationDate", "ModDate"}
+    if unexpected_metadata:
+        target.unlink(missing_ok=True)
+        raise DomainError(
+            "导出后元数据包含未允许字段：" + "、".join(sorted(unexpected_metadata)) + "；已拒绝交付"
+        )
     output_pages = []
     for page_number in range(1, info["pages"] + 1):
         image_path = ARTIFACT_DIR / new_id / f"page-{page_number}.png"

@@ -1,5 +1,16 @@
 # 变更记录
 
+## 0.1.9 · 2026-11-29
+
+- 修复 v0.1.8 复核退回的手机缩放：移除 900px 断点下 `.editor-frame{width:100%!important}` 覆盖，160% 时 `#editorFrame` 实测 464px 宽（390px 视口），不再是 100%。
+- 主题强调色从 `#bf5a1c` 调深到 `#a94a10`，白字对比度 5.72:1；普通正文强调色对 `#ececec` 背景 4.84:1，均过 4.5。
+- Docker quick start 改为 `-p 127.0.0.1:8000:8000`，README 明示工作台无登录、不要绑 `0.0.0.0`；CI docker job 同步只绑 loopback。
+- `/files/` 只提供 `previews|artifacts/<12位id>/page-N.png`，拒绝 `data/settings.json`、上传原文件和数据库等任意数据目录文件；新增 Web 端点回归。
+- 导出元数据增加白名单校验（只允许 `Title`/`CreationDate`/`ModDate`），未允许字段删除产物并拒绝；README 不再把像素复核写成运行时拒绝条件。
+- CI 旧库/空库步骤加 `set -euo pipefail`，修掉 `tee` 吃掉迁移失败；新增 v0.1.7 fixture（6 条记录、5 框、4 页、207331 bytes）和一条故意失败的检查，二者在同一 job 产出证据。
+- README 公开命令只用 `sample`，移除裸 `demo` 行和「演示」措辞，只保留 `assets/demo.gif`；帮助页改为 Mask Copy 三步遮挡/导出核验/作者 `#project-author`，不再写差异单和格式转换。
+- 重新导出桌面 `assets/mask-copy-masked-v0.1.9.pdf`（206450 bytes、SHA-256 `c7bbe8cf72a6f856cf6a1fdb872b991690ec4394460ec8066d4459ca4a76d689`）、手机 `mask-copy-masked-v0.1.9-mobile.pdf`（205318 bytes、`52a9a880aca943f2b72ae6dd6d14c5998da82519f208e1db6c14390ddf3bc36b`）、35 张截图、两段 webm 和 86 帧 `assets/demo.gif`。
+- 本机 25 tests passed、coverage 77%、ruff 全过、mypy 20 个源文件无问题；新增 `docs/V0.1.9-VERIFICATION.md`，v0.1.8 报告保留为历史。
 ## 0.1.8 · 2026-11-29
 
 - 按 v0.1.7 复核整改：手机流程加银行账号与电话两个目标框，手机成品从 5 框改为 7 框（3/3、2/2、1/1、1/1）；从历史列表点 `4e56587ca752` 成品后实际下载手机 PDF 与框 CSV，落盘 `mask-copy-masked-v0.1.8-mobile.pdf`（205318 bytes、SHA-256 `9f0b834adddb61d25a5da173cafcbcacb8b21d36452e25da8f4966d5caef1178`）和 7 行 `mask-copy-boxes-v0.1.8-mobile.csv`。

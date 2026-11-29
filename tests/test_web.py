@@ -49,6 +49,10 @@ def test_full_pdf_preview_and_redact_flow(tmp_path):
     assert "成品页图" in final.text
     assert "输出附件" in final.text
 
+    record_id = final_url.rsplit("/", 1)[-1]
+    assert client.get(f"/files/artifacts/{record_id}/page-1.png").status_code == 200
+    assert client.get(f"/files/artifacts/{record_id}/page-4.png").status_code == 200
+
     download = client.get(final_url + "/download.pdf")
     assert download.status_code == 200
     assert download.content[:4] == b"%PDF"
@@ -128,3 +132,30 @@ def test_settings_and_me_pages():
     assert client.get("/app/me").status_code == 200
     assert client.get("/app/settings").status_code == 200
     assert client.get("/app/settings/ai").status_code == 200
+
+
+def test_file_endpoint_only_serves_page_images():
+    client = TestClient(app)
+    response = _upload(client, PRODUCT["sample"]["boxes"])
+    record_id = response.headers["location"].rsplit("/", 1)[-1]
+    preview = client.get(f"/files/previews/{record_id}/page-1.png")
+    assert preview.status_code == 200
+    assert preview.headers["content-type"].startswith("image/png")
+    for blocked in (
+        f"/files/artifacts/{record_id}-masked.pdf",
+        "/files/settings.json",
+        "/files/mask-copy.db",
+        "/files/uploads/sample.pdf",
+        "/files/previews/../../mask-copy.db",
+    ):
+        assert client.get(blocked).status_code == 404
+
+
+def test_help_describes_redaction_flow_and_author_anchor():
+    client = TestClient(app)
+    help_page = client.get("/help")
+    assert help_page.status_code == 200
+    assert 'id="project-author"' in help_page.text
+    assert "masked-copy.pdf" in help_page.text
+    assert "差异单" not in help_page.text
+    assert "data/mask-copy.db" in help_page.text

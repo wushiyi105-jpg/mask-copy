@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import csv
 import io
+import re
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
@@ -232,9 +233,20 @@ def download_pdf(record_id: str):
 
 @app.get("/files/{path:path}")
 def serve_file(path: str):
-    base = (ROOT / "data").resolve()
-    target = (base / path).resolve()
-    if not str(target).startswith(str(base)) or not target.is_file():
+    """只提供记录预览和成品页图，不把数据目录当静态文件服务。"""
+    parts = path.split("/")
+    if len(parts) != 3:
+        return PlainTextResponse("文件不存在", status_code=404)
+    root, record_dir, filename = parts
+    if root not in {"previews", "artifacts"}:
+        return PlainTextResponse("文件不存在", status_code=404)
+    if not re.fullmatch(r"(?:legacy-)?[a-f0-9]{12}", record_dir):
+        return PlainTextResponse("文件不存在", status_code=404)
+    if not re.fullmatch(r"page-[1-9][0-9]*\.png", filename):
+        return PlainTextResponse("文件不存在", status_code=404)
+    base = (ROOT / "data" / root).resolve()
+    target = (base / record_dir / filename).resolve()
+    if target.parent != base / record_dir or not target.is_file():
         return PlainTextResponse("文件不存在", status_code=404)
     return FileResponse(target)
 

@@ -1,0 +1,209 @@
+{
+  "methods": {
+    "point": {
+      "page": 1,
+      "boxes": 1
+    },
+    "keyboard": {
+      "page": 1,
+      "boxes": 2
+    },
+    "button": {
+      "page": 1,
+      "boxes": 3
+    },
+    "point_second": {
+      "page": 1,
+      "boxes": 4
+    }
+  },
+  "shots": [
+    "mask-copy-v0.1.9-workbench-1280.png",
+    "mask-copy-v0.1.9-editor-focus-1280.png",
+    "mask-copy-v0.1.9-editor-blocked-1280.png",
+    "mask-copy-v0.1.9-editor-ready-1280.png",
+    "mask-copy-v0.1.9-editor-zoom-1280.png",
+    "mask-copy-v0.1.9-final-1280.png",
+    "mask-copy-v0.1.9-history-1280.png",
+    "mask-copy-v0.1.9-settings-1280.png",
+    "mask-copy-v0.1.9-retry-success.png",
+    "mask-copy-v0.1.9-retry-failed.png",
+    "mask-copy-v0.1.9-workbench-390.png",
+    "mask-copy-v0.1.9-mobile-blocked-390.png",
+    "mask-copy-v0.1.9-mobile-ready-390.png",
+    "mask-copy-v0.1.9-mobile-zoom-390.png",
+    "mask-copy-v0.1.9-mobile-final-390.png",
+    "mask-copy-v0.1.9-mobile-history-390.png",
+    "mask-copy-v0.1.9-mobile-history-reopen-390.png",
+    "mask-copy-v0.1.9-mobile-focus-keyboard-390.png",
+    "mask-copy-v0.1.9-settings-390.png",
+    "mask-copy-v0.1.9-final-360.png",
+    "mask-copy-v0.1.9-final-390.png",
+    "mask-copy-v0.1.9-final-768.png",
+    "mask-copy-v0.1.9-final-1280.png"
+  ],
+  "desktop_retry": {
+    "success": {
+      "record": "30015ad14433",
+      "attempts": [
+        {
+          "url": "http://127.0.0.1:8034/app/records/30015ad14433/boxes",
+          "attempt": 1
+        },
+        {
+          "url": "http://127.0.0.1:8034/app/records/30015ad14433/boxes",
+          "attempt": 2
+        },
+        {
+          "url": "http://127.0.0.1:8034/app/records/30015ad14433/boxes",
+          "attempt": 3
+        }
+      ],
+      "coords": [
+        "60",
+        "170",
+        "230",
+        "28"
+      ],
+      "label": "重试框",
+      "confirmed": true,
+      "save_state": "改动会写回这条记录，不会覆盖原 PDF。"
+    },
+    "failed": {
+      "record": "56120cb43095",
+      "attempts": [
+        {
+          "url": "http://127.0.0.1:8034/app/records/56120cb43095/boxes",
+          "attempt": 1
+        },
+        {
+          "url": "http://127.0.0.1:8034/app/records/56120cb43095/boxes",
+          "attempt": 2
+        },
+        {
+          "url": "http://127.0.0.1:8034/app/records/56120cb43095/boxes",
+          "attempt": 3
+        }
+      ],
+      "save_state": "网络不稳定，保存没成功；框位还在本页，点“保存框位”重试。",
+      "rows": 1,
+      "coords_before": [
+        "60",
+        "170",
+        "230",
+        "28"
+      ],
+      "coords_after": [
+        "60",
+        "170",
+        "230",
+        "28"
+      ],
+      "status": "源文件\nmask-sample.pdf\n记录\n56120cb43095\n状态\npartial"
+    }
+  },
+  "mobile": {
+    "editor_record": "45601664ee79",
+    "history_reopen": {
+      "record": "2d202da7ea02",
+      "url": "http://127.0.0.1:8034/app/records/2d202da7ea02",
+      "output_pages": 4,
+      "heading": "脱敏副本",
+      "download_href": "/app/records/2d202da7ea02/download.pdf"
+    },
+    "download": {
+      "record": "2d202da7ea02",
+      "pdf_name": "masked-copy.pdf",
+      "pdf_path": "D:\\agent-portfolio\\_new24\\mask-copy\\assets\\mask-copy-masked-v0.1.9-mobile.pdf",
+      "pdf_bytes": 205318,
+      "pdf_sha256": "52a9a880aca943f2b72ae6dd6d14c5998da82519f208e1db6c14390ddf3bc36b",
+      "csv_name": "2d202da7ea02.csv",
+      "csv_path": "D:\\agent-portfolio\\_new24\\mask-copy\\assets\\mask-copy-boxes-v0.1.9-mobile.csv",
+      "csv_bytes": 252,
+      "csv_sha256": "0bbd2e3254dafe9938bec9fb41770966bed51799bc000f4316d6f2a0f5f79e3d",
+      "csv": "page,label,x,y,w,h,ok\n1,姓名,60,174,230,24,yes\n1,证件号,60,234,230,24,yes\n1,银行账号,60,278,390,24,yes\n2,联系人,60,158,260,24,yes\n2,电话,60,278,300,24,yes\n3,旋转页内部编号,100,65,25,135,yes\n4,附件说明,60,158,430,24,yes\n"
+    },
+    "ready": {
+      "page_status": [
+        "3/3 已确认",
+        "2/2 已确认",
+        "1/1 已确认 · 90°",
+        "1/1 已确认"
+      ],
+      "export_disabled": false,
+      "export_state": "条件满足，可以导出",
+      "total_rows": 7
+    },
+    "blocked": {
+      "record": "45601664ee79",
+      "page_status": [
+        "3/3 已确认",
+        "0/0 已确认",
+        "0/0 已确认 · 90°",
+        "0/0 已确认"
+      ],
+      "export_disabled": true,
+      "export_state": "还有页面或框没确认"
+    },
+    "final_record": "2d202da7ea02",
+    "settings_display_name": "罗总"
+  },
+  "editor_record": "f0e1857c1f80",
+  "blocked": {
+    "record": "f0e1857c1f80",
+    "page_status": [
+      "4/4 已确认",
+      "0/0 已确认",
+      "0/0 已确认 · 90°",
+      "0/0 已确认"
+    ],
+    "export_disabled": true,
+    "export_state": "还有页面或框没确认",
+    "save_state": "改动会写回这条记录，不会覆盖原 PDF。"
+  },
+  "ready": {
+    "record": "f0e1857c1f80",
+    "page_status": [
+      "4/4 已确认",
+      "2/2 已确认",
+      "1/1 已确认 · 90°",
+      "1/1 已确认"
+    ],
+    "export_disabled": false,
+    "export_state": "条件满足，可以导出",
+    "total_rows": 8,
+    "total_rows_basis": "CSV non-empty data rows excluding header"
+  },
+  "final": {
+    "record": "f57a666f6126",
+    "url": "http://127.0.0.1:8034/app/records/f57a666f6126"
+  },
+  "history_reopen": {
+    "url": "http://127.0.0.1:8034/app/records/f57a666f6126",
+    "output_pages": 4
+  },
+  "settings": {
+    "display_name": "罗总",
+    "unit": "份"
+  },
+  "widths": {
+    "360": "mask-copy-v0.1.9-final-360.png",
+    "390": "mask-copy-v0.1.9-final-390.png",
+    "768": "mask-copy-v0.1.9-final-768.png",
+    "1280": "mask-copy-v0.1.9-final-1280.png"
+  },
+  "artifact": {
+    "path": "D:\\agent-portfolio\\_new24\\mask-copy\\assets\\mask-copy-masked-v0.1.9.pdf",
+    "bytes": 206450,
+    "sha256": "c7bbe8cf72a6f856cf6a1fdb872b991690ec4394460ec8066d4459ca4a76d689",
+    "boxes_path": "D:\\agent-portfolio\\_new24\\mask-copy\\assets\\mask-copy-boxes-v0.1.9.csv",
+    "boxes_bytes": 295,
+    "boxes_sha256": "bf2ac91ab0f22fc5c423fb0c8822815a690b44dd2dcd18925a90e4d501cfaa63",
+    "status": "ok",
+    "boxes": "page,label,x,y,w,h,ok\r\n1,姓名,60,174,230,24,yes\r\n1,银行账号,60,274,390,24,yes\r\n1,空白备注,60,320,240,28,yes\r\n1,证件号,60,234,230,24,yes\r\n2,联系人,60,158,260,24,yes\r\n2,电话,60,278,300,24,yes\r\n3,旋转页内部编号,100,65,25,135,yes\r\n4,附件说明,60,158,430,24,yes"
+  },
+  "videos": {
+    "desktop": "D:\\agent-portfolio\\_new24\\mask-copy\\assets\\evidence\\videos\\mask-copy-v0.1.9-desktop.webm",
+    "mobile": "D:\\agent-portfolio\\_new24\\mask-copy\\assets\\evidence\\videos\\mask-copy-v0.1.9-mobile.webm"
+  }
+}
