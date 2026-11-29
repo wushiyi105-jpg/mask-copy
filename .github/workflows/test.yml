@@ -86,13 +86,14 @@ jobs:
       - name: Verify failed legacy check blocks this step
         run: |
           set -euo pipefail
-          if MASK_COPY_DB="$PWD/data/legacy-v0.1.7.db" LEGACY_RECORD_ID=c7947e3b760f LEGACY_BYTES=207330 \
+          if MASK_COPY_DB="$PWD/data/legacy-v0.1.7.db" LEGACY_SNAPSHOT="$PWD/data/legacy-v0.1.7-before.json" \
+            LEGACY_RECORD_ID=c7947e3b760f LEGACY_BYTES=207330 \
             LEGACY_SHA=80a2cb8bc8330028b7094ae50cbd9fd95be64951ad944fddf19298a057fbfdab \
             uv run python scripts/check_legacy_db.py 2>&1 | tee data/negative-legacy-check.txt; then
             echo "negative legacy check unexpectedly passed"
             exit 1
           fi
-          grep -q "AssertionError" data/negative-legacy-check.txt
+          grep -q "AssertionError: 207331" data/negative-legacy-check.txt
           echo "negative legacy check failed as expected"
       - name: Empty database upgrade
         run: |
