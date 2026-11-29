@@ -1,5 +1,13 @@
 # 变更记录
 
+## 0.1.7 · 2026-11-29
+
+- 按 v0.1.6 复核整改：手机重跑完整流程并新增历史列表点击已完成项，实际打开 `c7947e3b760f` 的 4 页成品（`output_pages=4`、下载链接 `/app/records/c7947e3b760f/download.pdf`），不再是 5/5 编辑器预览；新增 `mask-copy-v0.1.7-mobile-history-reopen-390.png` 与更长的手机录屏。
+- 统一发布证据索引：桌面 `e907a087d946 → aedb9ce2fc54`，手机 `ecf6a146ade0 → c7947e3b760f`，重试成功 `c1f5df26a6f4`，全失败后手动保存 `2c6b81031c4c`；`docs/V0.1.6-VERIFICATION.md` 的历史 ID 按 v0.1.6 发布 JSON 校正为 `bcd208864a9e → 29ae32cff39d`、`368ecf26b9be`、`2536542e2bab`。
+- 重新导出 `assets/mask-copy-masked-v0.1.7.pdf`：206457 bytes、SHA-256 `3ccee1914a59eae83533aa10411cae36b409a4119938ddf77c66bca309525fce`，4 页、文本层 0、附件 0；框 CSV 8 框 4/4、2/2、1/1、1/1。
+- README 清理裸 `demo` 措辞，只保留完整的 `assets/demo.gif`；CLI 子命令 `demo` 改为 `sample`，模块图、命令参考和目录树同步。
+- 本机 19 tests passed、coverage 75%、ruff 全过、mypy 20 个源文件无问题；新增 29 张 v0.1.7 截图、两份 webm、84 帧 `assets/demo.gif`。
+
 ## 0.1.6 · 2026-11-29
 
 - 按 v0.1.5 复核整改：默认样例从 7 框改为 8 框，第 1 页新增证件号，姓名/证件号/银行账号/联系人/电话/附件说明的框下移到值行，保留标签；第 3 页旋转页框收窄为 `100,65,25,135`，只盖竖排代码列，标题 `ROTATED PAGE · INTERNAL COPY` 完整保留。

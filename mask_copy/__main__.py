@@ -1,4 +1,4 @@
-"""CLI 入口：python -m mask_copy web / demo。"""
+"""CLI 入口：python -m mask_copy web / sample。"""
 import json
 
 import typer
@@ -19,7 +19,7 @@ def web(host: str = "127.0.0.1", port: int = 8000) -> None:
 
 
 @app.command()
-def demo(json_out: bool = False) -> None:
+def sample(json_out: bool = False) -> None:
     """用内置样例跑一次，输出结果。"""
     data = execute(PRODUCT["sample"])
     if json_out:
