@@ -129,6 +129,16 @@ def _preview_pages(rec: dict[str, Any]) -> list[dict[str, Any]]:
     return pages
 
 
+def _get_record(record_id: str) -> dict[str, Any] | None:
+    raw = store.get(record_id)
+    if raw is None:
+        return None
+    rec = service.normalize_record(raw)
+    if rec["fields"] != raw["fields"] or rec["result"] != raw["result"]:
+        store.update(record_id, status=rec["status"], fields=rec["fields"], result=rec["result"])
+    return rec
+
+
 @app.post("/app/preview")
 async def preview_pdf(request: Request, boxes: str = Form(""), pdf_file: UploadFile | None = File(None, alias="pdf")):
     try:
@@ -144,7 +154,7 @@ async def preview_pdf(request: Request, boxes: str = Form(""), pdf_file: UploadF
 
 @app.post("/app/records/{record_id}/boxes")
 def save_boxes(request: Request, record_id: str, boxes: str = Form("")):
-    rec = store.get(record_id)
+    rec = _get_record(record_id)
     if rec is None or rec["kind"] != "mask-copy":
         return PlainTextResponse("记录不存在", status_code=404)
     try:
@@ -165,7 +175,7 @@ async def run_product(request: Request, boxes: str = Form(""), pdf_file: UploadF
 
 @app.post("/app/records/{record_id}/redact")
 def redact_record(request: Request, record_id: str):
-    rec = store.get(record_id)
+    rec = _get_record(record_id)
     if rec is None or rec["kind"] != "mask-copy":
         return PlainTextResponse("记录不存在", status_code=404)
     try:
@@ -211,10 +221,10 @@ def export_csv(record_id: str):
 
 @app.get("/app/records/{record_id}/download.pdf")
 def download_pdf(record_id: str):
-    rec = store.get(record_id)
+    rec = _get_record(record_id)
     if rec is None or rec["result"].get("kind") != "mask-copy":
         return PlainTextResponse("脱敏副本不存在", status_code=404)
-    path = Path(rec["fields"].get("artifact_path", ""))
+    path = service.resolve_path(rec["fields"].get("artifact_path", ""))
     if not path.is_file():
         return PlainTextResponse("脱敏副本文件已丢失，请重新导出", status_code=404)
     return FileResponse(path, media_type="application/pdf", filename="masked-copy.pdf")
@@ -231,7 +241,7 @@ def serve_file(path: str):
 
 @app.get("/app/records/{record_id}", response_class=HTMLResponse)
 def record_detail(request: Request, record_id: str):
-    rec = store.get(record_id)
+    rec = _get_record(record_id)
     if rec is None:
         return PlainTextResponse("记录不存在", status_code=404)
     template = "mask_record.html" if rec["result"].get("kind") in {"mask-preview", "mask-copy"} else "record.html"

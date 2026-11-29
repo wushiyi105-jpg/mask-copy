@@ -1,0 +1,23 @@
+{
+  "cross_page": "第 2 / 4 页",
+  "editor": {
+    "record": "2ebb2b86719f",
+    "boxes": 2,
+    "page_after_save": "第 1 / 4 页",
+    "status": "还有页面或框没确认"
+  },
+  "mobile": {
+    "record": "2ebb2b86719f",
+    "boxes": 2
+  },
+  "preview_record": "ff32e261e45e",
+  "final": {
+    "record": "a948f07736e9",
+    "url": "http://127.0.0.1:8027/app/records/a948f07736e9",
+    "mobile_shot": "D:\\agent-portfolio\\_new24\\mask-copy\\assets\\shots\\mask-copy-v0.1.4-final-390.png",
+    "artifact": "D:\\agent-portfolio\\_new24\\mask-copy\\assets\\mask-copy-masked-v0.1.4.pdf",
+    "artifact_bytes": 200067,
+    "artifact_sha256": "a62f85280bbd66110c2b4463d7a904d2db6012a84cb4c185a5500c994c802043",
+    "result_kind": "mask-copy"
+  }
+}

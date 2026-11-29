@@ -1,0 +1,30 @@
+{
+  "#addBox": {
+    "width": 145,
+    "height": 44
+  },
+  "#saveBoxes": {
+    "width": 320,
+    "height": 48
+  },
+  "#prevPage": {
+    "width": 157,
+    "height": 44
+  },
+  "#nextPage": {
+    "width": 157,
+    "height": 44
+  },
+  "#exportBtn": {
+    "width": 319,
+    "height": 48
+  },
+  "#redactForm .btn": {
+    "width": 319,
+    "height": 48
+  },
+  "#zoom": {
+    "width": 229.4,
+    "height": 24
+  }
+}

@@ -240,7 +240,10 @@ input[type=range]{width:130px;min-height:24px;padding:0;background:transparent}
 .box-row-top .text-danger{margin-left:auto;min-height:32px;padding:4px 6px}
 .text-danger{border:1px solid var(--line);background:transparent;color:var(--accent);font:inherit;font-size:11px;cursor:pointer}
 .box-row input[type=text]{padding:8px 9px;font-size:13px}
-.box-row small{display:block;font-size:10px;color:var(--muted);margin-top:4px}
+.box-coords{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:6px}
+.box-coord{display:flex;align-items:center;gap:3px;font-size:10px;color:var(--muted)}
+.box-coord input{width:100%;min-height:34px;padding:4px 5px;font-size:11px}
+.box-row small{display:block;font-size:10px;color:var(--muted);margin-top:2px}
 .view-switch{display:flex;border:1px solid var(--line);background:var(--surface)}
 .chip{border:0;background:transparent;color:var(--muted);font:inherit;font-size:12px;padding:8px 12px;min-height:44px;cursor:pointer}
 .chip.active{background:var(--accent);color:#fff}

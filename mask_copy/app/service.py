@@ -22,6 +22,52 @@ def _now() -> str:
     return datetime.now().astimezone().isoformat()
 
 
+def resolve_path(value: str | Path) -> Path:
+    """仓内相对路径按仓库根目录解析，兼容旧记录和 CI 临时库。"""
+    path = Path(value)
+    return path if path.is_absolute() else ROOT / path
+
+
+def normalize_record(record: dict[str, Any]) -> dict[str, Any]:
+    """补齐上一版记录：相对路径、逐页确认状态和实际成品页图。"""
+    fields = dict(record.get("fields", {}))
+    result = dict(record.get("result", {}))
+    preview = dict(result.get("preview", {}))
+    source = resolve_path(fields.get("pdf_path", ""))
+    if preview.get("pages") and "page_status" not in preview and source.is_file():
+        try:
+            pages = pdf.inspect(source)
+            boxes = parse_boxes(str(fields.get("boxes", "")))
+            preview["page_status"] = _page_status(pages, boxes)
+            preview["boxes"] = {number: [b for b in boxes if int(b["page"]) == number]
+                                for number in range(1, len(pages) + 1)}
+            result["preview"] = preview
+            result["source_info"] = pdf.document_info(source)
+        except Exception:
+            pass
+    artifact = resolve_path(fields.get("artifact_path", ""))
+    if result.get("kind") == "mask-copy" and not result.get("output_preview") and artifact.is_file():
+        out_dir = ARTIFACT_DIR / f"legacy-{record['id']}"
+        out_dir.mkdir(parents=True, exist_ok=True)
+        output_pages = []
+        try:
+            info = pdf.document_info(artifact)
+            page_count = len(pdf.inspect(artifact))
+            for page_number in range(1, page_count + 1):
+                image_path = out_dir / f"page-{page_number}.png"
+                image_w, image_h = pdf.render_preview(artifact, page_number, image_path)
+                output_pages.append({
+                    "number": page_number,
+                    "w": round(image_w / pdf.PREVIEW_SCALE),
+                    "h": round(image_h / pdf.PREVIEW_SCALE),
+                    "image": f"/files/artifacts/legacy-{record['id']}/page-{page_number}.png",
+                })
+            result["output_preview"] = {"pages": output_pages, "info": info}
+        except Exception:
+            pass
+    return {**record, "fields": fields, "result": result}
+
+
 def _page_status(pages: list[dict[str, Any]], boxes: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
     out: dict[str, dict[str, Any]] = {}
     for page in pages:
@@ -112,7 +158,7 @@ def preview(fields: dict[str, Any], source: Path, source_name: str) -> dict[str,
 def update_boxes(record: dict[str, Any], boxes_text: str) -> dict[str, Any]:
     """把页面编辑器保存的框重新解析，刷新预览、逐页状态和导出条件。"""
     fields = record["fields"]
-    source = Path(fields.get("pdf_path", ""))
+    source = resolve_path(fields.get("pdf_path", ""))
     if not source.is_file():
         raise DomainError("源 PDF 已不在临时目录，请重新上传")
     pages = pdf.inspect(source)
@@ -153,7 +199,7 @@ def redact(record: dict[str, Any], artifact_name: str = "") -> dict[str, Any]:
     boxes = parse_boxes(str(fields.get("boxes", "")))
     if not boxes:
         raise DomainError("还没有遮挡框，先在页面上画框并保存")
-    source = Path(fields.get("pdf_path", ""))
+    source = resolve_path(fields.get("pdf_path", ""))
     if not source.is_file():
         raise DomainError("源 PDF 已不在临时目录，请重新上传")
     pages = pdf.inspect(source)

@@ -1,0 +1,41 @@
+{
+  "sample": {
+    "bytes": 3863,
+    "sha256": "7c17914b57f4553fb05d9ebf4969db36c08a42c5db7d50c4727e448bc36b4af6"
+  },
+  "artifact": {
+    "bytes": 200067,
+    "sha256": "a62f85280bbd66110c2b4463d7a904d2db6012a84cb4c185a5500c994c802043"
+  },
+  "boxes": {
+    "bytes": 220,
+    "sha256": "a6082631ae6911b310ca6ec557fec905114ead130faa77383dee1846a8954f07"
+  },
+  "touch_desktop": {
+    "bytes": 440,
+    "sha256": "098494a487d1c5b0f78beb1e76b767eecb1f16141d025d11c0ff296569c918ff"
+  },
+  "touch_mobile": {
+    "bytes": 435,
+    "sha256": "eeb20310cf8f6b602020a9ac977a3d821c2113c0afc766f2bdf5d00b1f213922"
+  },
+  "retry": {
+    "bytes": 474,
+    "sha256": "296b0539241605c978f9d7975d6dc3d310edf3cf0ca7e88b1979afbb7dc03f14"
+  },
+  "editor": {
+    "bytes": 770,
+    "sha256": "d603cf25262692f0838281ec4df2b37d80c9204f57fb0e5527b3ca992a3f4d71"
+  },
+  "base_url": "http://127.0.0.1:8027",
+  "editor_record": "2ebb2b86719f",
+  "preview_record": "ff32e261e45e",
+  "final_record": "a948f07736e9",
+  "legacy_record": "caa726cb6f18",
+  "retry_two_fail_record": "2911b254b977",
+  "retry_three_fail_record": "e90e21708869",
+  "evidence": {
+    "editor": "D:\\agent-portfolio\\_new24\\mask-copy\\assets\\evidence\\mask-copy-v0.1.4-editor.json",
+    "save_retry": "D:\\agent-portfolio\\_new24\\mask-copy\\assets\\evidence\\mask-copy-v0.1.4-save-retry.json"
+  }
+}

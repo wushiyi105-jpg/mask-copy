@@ -1,0 +1,15 @@
+{
+  "two_fail_then_ok": {
+    "record": "2911b254b977",
+    "requests": 3,
+    "final_url": "http://127.0.0.1:8027/app/records/2911b254b977"
+  },
+  "three_fail_then_manual_ok": {
+    "record": "e90e21708869",
+    "requests": 3,
+    "message": "网络不稳定，保存没成功；框位还在本页，点“保存框位”重试。",
+    "boxes_after_failure": 1,
+    "csv_has_box": true,
+    "final_url": "http://127.0.0.1:8027/app/records/e90e21708869"
+  }
+}

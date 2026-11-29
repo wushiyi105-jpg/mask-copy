@@ -37,6 +37,7 @@
           <label class="new-label">新框名
             <input type="text" id="newLabel" value="待命名" maxlength="40" aria-label="新框名称">
           </label>
+          <button class="btn ghost page-nav" type="button" id="addBox" aria-keyshortcuts="N">添加框</button>
         </div>
       </div>
 
@@ -46,7 +47,7 @@
           <div class="draw-layer" id="drawLayer"></div>
         </div>
       </div>
-      <p class="fine editor-hint" id="editorHint">按住鼠标或手指在页面上拖出一个框。框默认待确认，右侧改名字后勾“确认”。</p>
+      <p class="fine editor-hint" id="editorHint">拖一下画框，或点一下页面加默认框。键盘：N 加框、方向键移动、Shift+方向键改大小、Enter 打开框、PageUp/PageDown 翻页。</p>
 
       <div class="page-status-strip" id="pageStatusStrip">
         {% for page in pages %}
@@ -206,6 +207,35 @@ function allReady() {
   return pageData.every(p => pageStatus(p.number).ready);
 }
 
+function clampBox(box) {
+  const page = pageData.find(p => p.number === box.page);
+  box.w = Math.max(6, Math.min(Math.round(box.w), page.w));
+  box.h = Math.max(6, Math.min(Math.round(box.h), page.h));
+  box.x = Math.max(0, Math.min(Math.round(box.x), page.w - box.w));
+  box.y = Math.max(0, Math.min(Math.round(box.y), page.h - box.h));
+}
+
+function addDefaultBox(x, y) {
+  const page = currentPage();
+  const labelInput = document.getElementById('newLabel');
+  const w = Math.min(160, Math.max(50, Math.round(page.w * 0.26)));
+  const h = 26;
+  const box = {
+    page: page.number,
+    label: labelInput?.value?.trim() || '新框 ' + (state.boxes.length + 1),
+    x: x ?? Math.round(page.w * 0.1),
+    y: y ?? Math.min(page.h - h - 10, 40 + (state.boxes.filter(b => b.page === page.number).length * 36)),
+    w, h, ok: false,
+  };
+  clampBox(box);
+  state.boxes.push(box);
+  state.selected = state.boxes.length - 1;
+  setDirty(true);
+  renderBoxes();
+  renderBoxList();
+  renderPageStatus();
+}
+
 function syncCsv() {
   const lines = ['page,label,x,y,w,h,ok'];
   for (const b of state.boxes) {
@@ -327,8 +357,34 @@ function renderBoxList() {
       renderBoxes();
     });
     const meta = document.createElement('small');
-    meta.textContent = 'x ' + Math.round(b.x) + ' · y ' + Math.round(b.y) + ' · w ' + Math.round(b.w) + ' · h ' + Math.round(b.h);
-    row.append(top, input, meta);
+    meta.textContent = 'px';
+    const coords = document.createElement('div');
+    coords.className = 'box-coords';
+    for (const [field, name] of [['x', 'X'], ['y', 'Y'], ['w', '宽'], ['h', '高']]) {
+      const wrap = document.createElement('label');
+      wrap.className = 'box-coord';
+      const caption = document.createElement('span');
+      caption.textContent = name;
+      const num = document.createElement('input');
+      num.type = 'number';
+      num.min = field === 'w' || field === 'h' ? '6' : '0';
+      num.max = field === 'w' ? String(page.w) : field === 'h' ? String(page.h) : String(field === 'x' ? page.w : page.h);
+      num.value = String(Math.round(b[field]));
+      num.setAttribute('aria-label', '遮挡框' + name);
+      num.addEventListener('change', () => {
+        const value = Number(num.value);
+        if (!Number.isFinite(value)) return;
+        state.boxes[b.index][field] = value;
+        clampBox(state.boxes[b.index]);
+        setDirty(true);
+        renderBoxes();
+        renderBoxList();
+        renderPageStatus();
+      });
+      wrap.append(caption, num);
+      coords.appendChild(wrap);
+    }
+    row.append(top, input, coords, meta);
     boxEditor.appendChild(row);
   }
   updateExportState();
@@ -387,7 +443,10 @@ frame.addEventListener('pointerup', (event) => {
   const h = Math.round(Math.abs(p.y - dragStart.y));
   dragStart = null;
   document.getElementById('draftRect')?.remove();
-  if (w < 6 || h < 6) return;
+  if (w < 6 || h < 6) {
+    addDefaultBox(p.x, p.y);
+    return;
+  }
   const labelInput = document.getElementById('newLabel');
   const label = labelInput?.value?.trim() || '新框 ' + (state.boxes.length + 1);
   state.boxes.push({page: currentPage().number, label, x, y, w, h, ok: false});
@@ -406,9 +465,40 @@ function goPage(delta) {
 
 document.getElementById('prevPage').addEventListener('click', () => goPage(-1));
 document.getElementById('nextPage').addEventListener('click', () => goPage(1));
+document.getElementById('addBox').addEventListener('click', () => addDefaultBox());
 document.getElementById('zoom').addEventListener('input', (event) => {
   state.zoom = Number(event.target.value);
   renderPage();
+});
+document.addEventListener('keydown', (event) => {
+  const tag = event.target.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  if (event.key === 'n' || event.key === 'N') {
+    event.preventDefault();
+    addDefaultBox();
+    return;
+  }
+  if (event.key === 'PageDown' || event.key === 'PageUp') {
+    event.preventDefault();
+    goPage(event.key === 'PageDown' ? 1 : -1);
+    return;
+  }
+  if (state.selected === null) return;
+  const delta = event.shiftKey ? {x: 0, y: 0, w: 0, h: 0} : {x: 0, y: 0, w: 0, h: 0};
+  const step = event.altKey ? 10 : 1;
+  if (event.key === 'ArrowLeft') { event.shiftKey ? delta.w = -step : delta.x = -step; }
+  else if (event.key === 'ArrowRight') { event.shiftKey ? delta.w = step : delta.x = step; }
+  else if (event.key === 'ArrowUp') { event.shiftKey ? delta.h = -step : delta.y = -step; }
+  else if (event.key === 'ArrowDown') { event.shiftKey ? delta.h = step : delta.y = step; }
+  else return;
+  event.preventDefault();
+  const box = state.boxes[state.selected];
+  for (const key of ['x', 'y', 'w', 'h']) box[key] += delta[key];
+  clampBox(box);
+  setDirty(true);
+  renderBoxes();
+  renderBoxList();
+  renderPageStatus();
 });
 for (const btn of pageStatusStrip.querySelectorAll('[data-go-page]')) {
   btn.addEventListener('click', () => {
@@ -423,11 +513,15 @@ document.getElementById('boxesForm').addEventListener('submit', async (event) =>
   const button = document.getElementById('saveBoxes');
   button.disabled = true;
   saveState.textContent = '正在保存框位…';
+  const action = event.currentTarget.action;
   const body = new FormData(event.currentTarget);
+  window.__maskSaveAttempts = [];
   for (let attempt = 1; attempt <= 3; attempt += 1) {
+    window.__maskSaveAttempts.push({attempt, url: action, at: Date.now()});
     try {
-      const response = await fetch(event.currentTarget.action, {method: 'POST', body, redirect: 'follow'});
+      const response = await fetch(action, {method: 'POST', body, redirect: 'follow'});
       if (response.ok) {
+        window.__maskSaveAttempts[window.__maskSaveAttempts.length - 1].result = 'ok';
         window.location.href = response.url;
         return;
       }
@@ -437,6 +531,7 @@ document.getElementById('boxesForm').addEventListener('submit', async (event) =>
       document.close();
       return;
     } catch (error) {
+      window.__maskSaveAttempts[window.__maskSaveAttempts.length - 1].result = 'failed';
       if (attempt === 3) {
         saveState.textContent = '网络不稳定，保存没成功；框位还在本页，点“保存框位”重试。';
         button.disabled = false;
