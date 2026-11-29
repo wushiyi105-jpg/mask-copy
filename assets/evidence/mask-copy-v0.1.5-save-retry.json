@@ -1,0 +1,71 @@
+{
+  "success": {
+    "record": "37e8deec8f5c",
+    "attempts": 3,
+    "attempt_urls": [
+      "http://127.0.0.1:8030/app/records/37e8deec8f5c/boxes",
+      "http://127.0.0.1:8030/app/records/37e8deec8f5c/boxes",
+      "http://127.0.0.1:8030/app/records/37e8deec8f5c/boxes"
+    ],
+    "before_refresh": [
+      {
+        "label": "重试框",
+        "x": "60",
+        "y": "170",
+        "w": "230",
+        "h": "28",
+        "confirmed": true
+      }
+    ],
+    "after_refresh": [
+      {
+        "label": "重试框",
+        "x": "60",
+        "y": "170",
+        "w": "230",
+        "h": "28",
+        "confirmed": true
+      }
+    ],
+    "db": [
+      "page,label,x,y,w,h,ok\r\n1,重试框,60,170,230,28,yes",
+      "partial"
+    ]
+  },
+  "failed": {
+    "record": "201de2b3291d",
+    "attempts": 3,
+    "attempt_urls": [
+      "http://127.0.0.1:8030/app/records/201de2b3291d/boxes",
+      "http://127.0.0.1:8030/app/records/201de2b3291d/boxes",
+      "http://127.0.0.1:8030/app/records/201de2b3291d/boxes"
+    ],
+    "save_state": "网络不稳定，保存没成功；框位还在本页，点“保存框位”重试。",
+    "boxes": 1,
+    "csv": "page,label,x,y,w,h,ok\n1,重试框,60,170,230,28,yes",
+    "coords": [
+      {
+        "label": "重试框",
+        "x": "60",
+        "y": "170",
+        "w": "230",
+        "h": "28",
+        "confirmed": true
+      }
+    ],
+    "manual_retry_db": [
+      "page,label,x,y,w,h,ok\r\n1,重试框,60,170,230,28,yes",
+      "partial"
+    ],
+    "after_manual_refresh": [
+      {
+        "label": "重试框",
+        "x": "60",
+        "y": "170",
+        "w": "230",
+        "h": "28",
+        "confirmed": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "#addBox": [
+    {
+      "width": 78,
+      "height": 44
+    }
+  ],
+  "#saveBoxes": [
+    {
+      "width": 140,
+      "height": 47.9
+    }
+  ],
+  "#prevPage": [
+    {
+      "width": 78,
+      "height": 44
+    }
+  ],
+  "#nextPage": [
+    {
+      "width": 78,
+      "height": 44
+    }
+  ],
+  "#exportBtn": [
+    {
+      "width": 261.7,
+      "height": 47.9
+    }
+  ],
+  "#redactForm .btn": [
+    {
+      "width": 261.7,
+      "height": 47.9
+    }
+  ],
+  "#zoom": [
+    {
+      "width": 130,
+      "height": 24
+    }
+  ],
+  ".box-coord input": [
+    {
+      "width": 47.2,
+      "height": 34
+    },
+    {
+      "width": 47.6,
+      "height": 34
+    },
+    {
+      "width": 43.7,
+      "height": 34
+    },
+    {
+      "width": 43.7,
+      "height": 34
+    },
+    {
+      "width": 47.2,
+      "height": 34
+    },
+    {
+      "width": 47.6,
+      "height": 34
+    },
+    {
+      "width": 43.7,
+      "height": 34
+    },
+    {
+      "width": 43.7,
+      "height": 34
+    },
+    {
+      "width": 47.2,
+      "height": 34
+    },
+    {
+      "width": 47.6,
+      "height": 34
+    },
+    {
+      "width": 43.7,
+      "height": 34
+    },
+    {
+      "width": 43.7,
+      "height": 34
+    }
+  ]
+}

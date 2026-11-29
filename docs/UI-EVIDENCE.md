@@ -1,8 +1,30 @@
-# UI 证据 · v0.1.4
+# UI 证据 · v0.1.5
 
-本记录是 Mask Copy v0.1.4 同提交的浏览器证据。v0.1.4 新增截图由 Playwright 驱动本机 Chrome，从 `127.0.0.1:8027` 的真实服务操作后截取；输入是 `static/samples/mask-sample.pdf` 的 4 页真实文字层 PDF，框由页面点击、键盘或样例 CSV 写入，不是静态样张。
+本记录是 Mask Copy v0.1.5 同提交的浏览器证据。v0.1.5 的 10 张流程/重试截图和 4 张成品页图由 Playwright 驱动本机 Chrome，从 `127.0.0.1:8030` 的真实服务操作后截取；输入是 `static/samples/mask-sample.pdf` 的 4 页真实文字层 PDF，框由页面点击、`N`、添加框按钮和坐标输入写入，不是静态样张。
 
-## v0.1.4 新增截图
+## v0.1.5 新增截图
+
+| 文件 | 视口 | 场景 |
+| --- | --- | --- |
+| `mask-copy-v0.1.5-workbench-1280.png` | 1280×1200 | 工作台上传 4 页样例 |
+| `mask-copy-v0.1.5-editor-created-1280.png` | 1280×1200 | 点页、`N`、添加框按钮共 3 个框，坐标已改 |
+| `mask-copy-v0.1.5-editor-blocked-1280.png` | 1280×1200 | 只保存第 1 页，2–4 页无框，导出 disabled |
+| `mask-copy-v0.1.5-editor-all-pages-1280.png` | 1280×1200 | 4 页 7 个框，全部确认后待保存 |
+| `mask-copy-v0.1.5-final-1280.png` | 1280×1200 | 实际导出后的成品页、原稿/成品切换、下载 |
+| `mask-copy-v0.1.5-editor-390.png` | 390×844 | 手机打开编辑器记录，3 个框仍在 |
+| `mask-copy-v0.1.5-final-390.png` | 390×844 | 手机成品页 |
+| `mask-copy-v0.1.5-history-1280.png` | 1280×1200 | 历史列表回访实际成品 |
+| `mask-copy-v0.1.5-retry-success.png` | 1280×900 | 前两次 abort，第三次成功后刷新 |
+| `mask-copy-v0.1.5-retry-failed.png` | 1280×900 | 三次 abort，框位和 CSV 保留 |
+| `mask-copy-v0.1.5-artifact-page-1..4.png` | 1191×1684 | 实际成品 4 页 |
+
+## v0.1.5 已核对
+
+- 记录 `396f767c6b79` 从工作台建 7 个框；第 1 页保存后导出被拦住，4 页全确认后导出记录 `3f74100b679c`，历史回访看到 4 页成品。
+- 重试记录 `37e8deec8f5c` 三次请求，刷新前后坐标不变；`201de2b3291d` 三次失败后框位保留，手动保存再刷新坐标不变。
+- 旧 v0.1.2 库正式 `alembic upgrade head` 到 `0002`，3 条旧记录标记 `v0.1.2`；`caa726cb6f18` 的 2 页 4 框和 105155 bytes 产物仍可回访。
+
+## v0.1.4 历史截图
 
 | 文件 | 视口 | 场景 |
 | --- | --- | --- |

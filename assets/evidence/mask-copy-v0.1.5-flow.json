@@ -1,0 +1,65 @@
+{
+  "methods": {
+    "point": {
+      "page": 1,
+      "boxes": 1
+    },
+    "keyboard": {
+      "page": 1,
+      "boxes": 2
+    },
+    "button": {
+      "page": 1,
+      "boxes": 3
+    }
+  },
+  "shots": [
+    "mask-copy-v0.1.5-workbench-1280.png",
+    "mask-copy-v0.1.5-editor-created-1280.png",
+    "mask-copy-v0.1.5-editor-blocked-1280.png",
+    "mask-copy-v0.1.5-editor-all-pages-1280.png",
+    "mask-copy-v0.1.5-final-1280.png",
+    "mask-copy-v0.1.5-editor-390.png",
+    "mask-copy-v0.1.5-final-390.png",
+    "mask-copy-v0.1.5-history-1280.png"
+  ],
+  "blocked": {
+    "record": "396f767c6b79",
+    "page_1": "3/3 已确认",
+    "page_2": "0/0 已确认",
+    "export_disabled": true,
+    "export_state": "还有页面或框没确认"
+  },
+  "ready": {
+    "record": "396f767c6b79",
+    "export_disabled": false,
+    "export_state": "条件满足，可以导出",
+    "page_status": [
+      "3/3 已确认",
+      "2/2 已确认",
+      "1/1 已确认 · 90°",
+      "1/1 已确认"
+    ]
+  },
+  "final": {
+    "record": "3f74100b679c",
+    "url": "http://127.0.0.1:8030/app/records/3f74100b679c"
+  },
+  "mobile_editor": {
+    "record": "396f767c6b79",
+    "boxes": 3
+  },
+  "history_reopen": {
+    "record": "3f74100b679c",
+    "final": 4
+  },
+  "artifact": {
+    "path": "D:\\agent-portfolio\\_new24\\mask-copy\\assets\\mask-copy-masked-v0.1.5.pdf",
+    "bytes": 201302,
+    "sha256": "f917a7720ece5ad02e216df81cf2d7ab6cead53a581350213bb3bfbcfd4125bc",
+    "boxes_path": "D:\\agent-portfolio\\_new24\\mask-copy\\assets\\mask-copy-boxes-v0.1.5.csv",
+    "boxes_bytes": 262,
+    "boxes_sha256": "38a7a06f09b4d60f99f19f9fae5ef4befbeced2c5313c8ce3795209bc5264cf1",
+    "status": "ok"
+  }
+}

@@ -37,6 +37,12 @@ jobs:
               out.write(open('pytest.xml', encoding='utf-8').read())
               out.write('\n```\n')
           PY
+      - name: Upgrade v0.1.2 database
+        run: |
+          mkdir -p data
+          cp tests/fixtures/mask-copy-v0.1.2.db data/legacy-v0.1.2.db
+          MASK_COPY_DB="$PWD/data/legacy-v0.1.2.db" uv run alembic upgrade head
+          MASK_COPY_DB="$PWD/data/legacy-v0.1.2.db" uv run python scripts/check_legacy_db.py
       - name: JUnit log
         if: always()
         run: cat pytest.xml

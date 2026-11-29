@@ -4,12 +4,21 @@
 
 Mask Copy 只解决一个明确时刻：发出去之前，先看每一块遮挡是否盖住了该盖的字。输入是真实 PDF，输出是一份能打开、能复核的脱敏副本，不是覆盖率的文本对账。
 
+![Mask Copy v0.1.5 工作台到成品](assets/mask-copy-v0.1.5-demo.gif)
+
+## 产品四件事
+
+- 是什么：本地 PDF 遮挡台，先上传、再页面上建框、逐页确认，最后导出图像层副本。
+- 谁用：要把开户资料、联系人页、内部旋转页或带附件的 PDF 发出去，又不想把原文字层一起发的人。
+- 怎么交付：每页至少一个框且全部确认；导出后重新提取文本和附件，非空就拒绝交付。
+- 不做什么：不做在线协作、不做批量迁移、不承诺未遮挡区域仍可搜索复制。
+
 ## 真实样例
 
 - 样例 PDF：`static/samples/mask-sample.pdf`，4 页、595×842 pt，含文字层、白色隐藏文字、`/Rotate 90` 旋转页和嵌入的 `settlement.csv` 附件。
-- 样例框：`assets/mask-copy-boxes-v0.1.4.csv`，6 个框，覆盖姓名、银行账号、联系人、电话、旋转页内部编号和附件说明。
-- 真实产物：`assets/mask-copy-masked-v0.1.4.pdf`（200067 bytes），4 页图像层 PDF，文本层和附件都为空。
-- 复核：源文件 SHA-256 `7c17914b57f4553fb05d9ebf4969db36c08a42c5db7d50c4727e448bc36b4af6`；脱敏副本 SHA-256 `a62f85280bbd66110c2b4463d7a904d2db6012a84cb4c185a5500c994c802043`。
+- 样例框：`assets/mask-copy-boxes-v0.1.5.csv`，7 个框，覆盖姓名、银行账号、联系人、电话、旋转页内部编号和附件说明。
+- 真实产物：`assets/mask-copy-masked-v0.1.5.pdf`（201302 bytes），4 页图像层 PDF，文本层和附件都为空。
+- 复核：源文件 SHA-256 `7c17914b57f4553fb05d9ebf4969db36c08a42c5db7d50c4727e448bc36b4af6`；脱敏副本 SHA-256 `f917a7720ece5ad02e216df81cf2d7ab6cead53a581350213bb3bfbcfd4125bc`。
 - 用 pypdfium2 对源文件提取 `LIN ZHIYUAN`、`6222 0202 0000 9876 543`、`+86 138 0000 1234`、`HIDDEN CODE 9988` 均命中；对输出提取为空白，上述字符串均不命中。
 
 
@@ -25,12 +34,12 @@ uv run python -m mask_copy web --port 8000
 ## 主流程
 
 1. 上传一份有文字层的 PDF（≤20 MB、≤30 页）；框表可以留空。
-2. 进入页面编辑器：桌面拖鼠标、手机拖手指画框；也可以点一下页面加默认框、按 `N` 加框、方向键移动、Shift+方向键改大小、Tab 改坐标和确认。可翻页、缩放、改名称、删除和保存。
+2. 进入页面编辑器：桌面拖鼠标、手机拖手指画框；也可以点一下页面加默认框、按 `N` 加框、点「添加框」按钮，方向键移动、Shift+方向键改大小、Tab 改坐标和确认。可翻页、缩放、改名称、删除和保存。
 3. 每一页至少一个框，且所有框都勾“确认”；有未确认框或空页时，导出按钮不可用，服务端也返回 400。
 4. 点“确认并导出脱敏副本”。服务重新读取源 PDF，把框填黑，把整页渲染为图像层 PDF；导出后再用 pypdfium2 提取一次文本、读一次附件，非空则删除产物并拒绝交付。
 5. 结果页可切换原稿页图和实际成品页图；成品图从导出的 PDF 重新渲染，不是原稿复用。
 6. 结果页提供 `masked-copy.pdf` 下载、框清单 CSV、复核 Markdown。保存框位失败时，当前页框位保留；下一次点保存会重新发出请求。
-7. 旧 `v0.1.2` 记录由 `normalize_record()` 补齐逐页状态和成品页图；旧 PDF 和旧产物字节不改，仍可下载。
+7. 旧 `v0.1.2` 库先走正式 `alembic upgrade head` 到 `0002`；`normalize_record()` 再补齐逐页状态和成品页图。旧 PDF 和旧产物字节不改，旧记录仍可下载。
 
 ## 边界与失败
 
@@ -85,18 +94,17 @@ MIT。作者署名 shiyi。
 
 ## 界面证据
 
-以下为本机实跑、Playwright + Chrome 无头截图的真实页面，不是效果图；同一提交的 v0.1.4：
+以下为本机实跑、Playwright + Chrome 无头截图的真实页面，不是效果图；同一提交的 v0.1.5：
 
-![遮挡台键盘加框 1280](assets/shots/mask-copy-v0.1.4-editor-keyboard-1280.png)
+![工作台上传 1280](assets/shots/mask-copy-v0.1.5-workbench-1280.png)
 
-![保存三次失败后的提示 1280](assets/shots/mask-copy-v0.1.4-retry-failed.png)
+![点页/N/按钮建框 1280](assets/shots/mask-copy-v0.1.5-editor-created-1280.png)
 
-![原稿/成品对照 1280](assets/shots/mask-copy-v0.1.4-final-1280.png)
+![实际成品页 1280](assets/shots/mask-copy-v0.1.5-final-1280.png)
 
-![旧 v0.1.2 记录回访 1280](assets/shots/mask-copy-v0.1.4-legacy-1280.png)
-
-- v0.1.4 编辑器、手机、缩放、重试、旧记录和成品页图在 `assets/shots/mask-copy-v0.1.4-*.png`。
-- 保存重试证据：`assets/evidence/mask-copy-v0.1.4-save-retry.json`；前两次失败、第三次成功，三次全失败后框位保留并手动重试成功。
-- 旧数据库升级：`tests/fixtures/mask-copy-v0.1.2.db`；`uv run pytest` 的 `test_v012_database_upgrades_old_record_and_artifact` 打开旧记录、核对 4 个框、2 页确认状态和 105155 bytes 旧产物。
-- 触区实测：`assets/mask-copy-v0.1.4-touch-targets.json`、`assets/mask-copy-v0.1.4-touch-targets-mobile.json`；手机保存/导出 48px，添加框、上一页/下一页 44px。
+- v0.1.5 工作台、建框、拦截、全页、成品、历史、手机和实际成品页图在 `assets/shots/mask-copy-v0.1.5-*.png`。
+- 完整流程证据：`assets/evidence/mask-copy-v0.1.5-flow.json`；记录 `396f767c6b79` 建 7 个框、4 页全确认后导出，成品 `3f74100b679c`，历史回访看到 4 页成品。
+- 保存重试证据：`assets/evidence/mask-copy-v0.1.5-save-retry.json`；前两次失败、第三次成功后显式刷新，框名和坐标不变；三次全失败后框位和 CSV 保留，手动保存再刷新仍为同一坐标。
+- 旧数据库升级：`tests/fixtures/mask-copy-v0.1.2.db` 无 `alembic_version`；`uv run alembic upgrade head` 到 `0002`，旧记录 `caa726cb6f18` 的 2 页、4 框、每页 2 个确认和 105155 bytes 旧产物仍可回访。CI 单独跑升级和 `scripts/check_legacy_db.py`。
+- 触区实测：`assets/mask-copy-v0.1.5-touch-targets.json`、`assets/mask-copy-v0.1.5-touch-targets-mobile.json`；手机保存/导出 48px，添加框、上一页/下一页 44px。
 - 全部截图由真实上传的 4 页 PDF 和真实框坐标产生，非静态样张。

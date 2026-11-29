@@ -1,0 +1,47 @@
+{
+  "sample": {
+    "bytes": 3863,
+    "sha256": "7c17914b57f4553fb05d9ebf4969db36c08a42c5db7d50c4727e448bc36b4af6"
+  },
+  "artifact": {
+    "bytes": 201302,
+    "sha256": "f917a7720ece5ad02e216df81cf2d7ab6cead53a581350213bb3bfbcfd4125bc"
+  },
+  "boxes": {
+    "bytes": 262,
+    "sha256": "38a7a06f09b4d60f99f19f9fae5ef4befbeced2c5313c8ce3795209bc5264cf1"
+  },
+  "demo_gif": {
+    "bytes": 226650,
+    "sha256": "28d7036677ef0622b435f012cf805aa702ab5408468290aadb78ae14cac41f9e"
+  },
+  "flow": {
+    "bytes": 1759,
+    "sha256": "7dab9966e9ea02b0d40974e45b1471df2ffaf252a0ba93d974cffb29b844d1a0"
+  },
+  "save_retry": {
+    "bytes": 1759,
+    "sha256": "576c8944b21dd2031732fc09ace2b16d7a51b6830c4abae5578b214305ac6ec5"
+  },
+  "touch_desktop": {
+    "bytes": 1280,
+    "sha256": "591c29f4e6026380cb6278234acfa95bae222d2495b4ffb38f858bf4cbda8f2b"
+  },
+  "touch_mobile": {
+    "bytes": 1257,
+    "sha256": "ee67311dbb0b7ada8732ae1514c7968ea4602301417343b61d50a63366c56f57"
+  },
+  "base_url": "http://127.0.0.1:8030",
+  "editor_record": "396f767c6b79",
+  "final_record": "3f74100b679c",
+  "retry_two_fail_record": "37e8deec8f5c",
+  "retry_three_fail_record": "201de2b3291d",
+  "legacy_record": "caa726cb6f18",
+  "box_count": 7,
+  "page_status": {
+    "1": "3/3 confirmed",
+    "2": "2/2 confirmed",
+    "3": "1/1 confirmed, 90 degrees",
+    "4": "1/1 confirmed"
+  }
+}
