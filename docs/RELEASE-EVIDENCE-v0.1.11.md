@@ -16,7 +16,8 @@
 | Release 名称 | `mask-copy v0.1.11 — mobile draw/pan touch` | `mask-copy v0.1.10 — mobile zoom evidence and pixel metric` | `Mask Copy v0.1.9` |
 | Release target | `1a979588c124a655c3353b3ef0c9fc5a4e38f659` | `910dfcec094f1a4ca108618c868ead058e7d2168` | `master` |
 | 发布时间 | 2026-11-29T12:20:47Z | 2026-11-29T11:28:35Z | 2026-11-29T10:41:39Z |
-| 资产数 | 11 | 17 | 15 |
+| 资产数 | 11 |
+| post-tag 文档提交 | `195d821980e5f598dd39f41e65953eb1d44f35b5`（README、docs、证据文件；不改业务代码） | 17 | 15 |
 
 v0.1.11 发布后重新读取旧对象：
 
