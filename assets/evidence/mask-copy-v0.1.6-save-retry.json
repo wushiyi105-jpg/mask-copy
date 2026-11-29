@@ -1,0 +1,66 @@
+{
+  "version": "v0.1.6",
+  "generated_at": "2026-11-29T15:58+08:00",
+  "desktop_success": {
+    "record": "368ecf26b9be",
+    "attempts": [
+      {
+        "url": "http://127.0.0.1:8031/app/records/368ecf26b9be/boxes",
+        "attempt": 1
+      },
+      {
+        "url": "http://127.0.0.1:8031/app/records/368ecf26b9be/boxes",
+        "attempt": 2
+      },
+      {
+        "url": "http://127.0.0.1:8031/app/records/368ecf26b9be/boxes",
+        "attempt": 3
+      }
+    ],
+    "coords": [
+      "60",
+      "170",
+      "230",
+      "28"
+    ],
+    "label": "重试框",
+    "confirmed": true,
+    "save_state": "改动会写回这条记录，不会覆盖原 PDF。"
+  },
+  "desktop_all_failed_then_manual": {
+    "record": "2536542e2bab",
+    "attempts": [
+      {
+        "url": "http://127.0.0.1:8031/app/records/2536542e2bab/boxes",
+        "attempt": 1
+      },
+      {
+        "url": "http://127.0.0.1:8031/app/records/2536542e2bab/boxes",
+        "attempt": 2
+      },
+      {
+        "url": "http://127.0.0.1:8031/app/records/2536542e2bab/boxes",
+        "attempt": 3
+      }
+    ],
+    "save_state": "网络不稳定，保存没成功；框位还在本页，点“保存框位”重试。",
+    "rows": 1,
+    "coords_before": [
+      "60",
+      "170",
+      "230",
+      "28"
+    ],
+    "coords_after": [
+      "60",
+      "170",
+      "230",
+      "28"
+    ],
+    "status": "源文件\nmask-sample.pdf\n记录\n2536542e2bab\n状态\npartial"
+  },
+  "notes": [
+    "success record attempted the same endpoint three times: first two aborted in the browser, third reached the server and redirected.",
+    "all-failed record kept one box and its CSV after three aborts; removing the route and clicking save again persisted the same coordinates after reload."
+  ]
+}

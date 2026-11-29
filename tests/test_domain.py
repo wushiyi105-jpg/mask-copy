@@ -14,7 +14,7 @@ SAMPLE = Path(__file__).resolve().parents[1] / "static" / "samples" / "mask-samp
 
 def test_parse_boxes_marks_confirmation_and_rejects_bad_geometry():
     boxes = parse_boxes(PRODUCT["sample"]["boxes"])
-    assert len(boxes) == 6
+    assert len(boxes) == 8
     assert all(b["ok"] for b in boxes)
     bad = parse_boxes("page,label,x,y,w,h,ok\n1,越界,580,100,40,20,yes")
     with pytest.raises(DomainError, match="超出页面"):

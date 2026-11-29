@@ -1,4 +1,4 @@
-"""mark legacy rows migrated by the v0.1.5 upgrade
+"""add legacy provenance without guessing a release
 
 Revision ID: 0002
 Revises: 0001
@@ -15,7 +15,7 @@ depends_on = None
 
 def upgrade() -> None:
     op.add_column("records", sa.Column("source_version", sa.String(32), nullable=True))
-    op.execute("UPDATE records SET source_version = 'v0.1.2' WHERE source_version IS NULL")
+    op.execute("UPDATE records SET source_version = 'legacy-unknown' WHERE source_version IS NULL")
 
 
 def downgrade() -> None:

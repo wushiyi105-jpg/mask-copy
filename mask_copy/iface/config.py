@@ -35,7 +35,7 @@ PRODUCT: dict[str, Any] = {
   ],
   "sample": {
     "pages": "page,w,h,status\n1,595,842,checked\n2,595,842,checked\n3,595,842,checked\n4,595,842,checked",
-    "boxes": "page,label,x,y,w,h,ok\n1,姓名,60,170,230,28,yes\n1,银行账号,60,270,390,30,yes\n2,联系人,60,150,260,28,yes\n2,电话,60,270,300,30,yes\n3,旋转页内部编号,60,50,65,380,yes\n4,附件说明,60,150,430,30,yes"
+    "boxes": "page,label,x,y,w,h,ok\n1,姓名,60,174,230,24,yes\n1,证件号,60,234,230,24,yes\n1,银行账号,60,274,390,24,yes\n1,空白备注,60,320,240,28,yes\n2,联系人,60,158,260,24,yes\n2,电话,60,278,300,24,yes\n3,旋转页内部编号,100,65,25,135,yes\n4,附件说明,60,158,430,24,yes"
   },
   "theme": {
     "bg": "#ececec",

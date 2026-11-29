@@ -4,8 +4,9 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
-data/*.db
-data/settings.json
+.coverage
+coverage.xml
+data/
 *.egg-info/
 dist/
 build/
@@ -17,3 +18,5 @@ data/artifacts/
 data/uvicorn*.log
 pytest.xml
 pytest.log
+pytest-v*.xml
+assets/*-screenshots.zip

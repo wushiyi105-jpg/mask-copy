@@ -73,7 +73,7 @@ def test_empty_boxes_open_editor_and_save(tmp_path):
     assert saved.status_code == 303, saved.text
     after = client.get(url)
     assert after.status_code == 200
-    assert "6 个框" in after.text
+    assert "8 个框" in after.text
     assert "旋转页内部编号" in after.text
 
 

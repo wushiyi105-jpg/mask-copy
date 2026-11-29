@@ -1,5 +1,17 @@
 # 变更记录
 
+## 0.1.6 · 2026-11-29
+
+- 按 v0.1.5 复核整改：默认样例从 7 框改为 8 框，第 1 页新增证件号，姓名/证件号/银行账号/联系人/电话/附件说明的框下移到值行，保留标签；第 3 页旋转页框收窄为 `100,65,25,135`，只盖竖排代码列，标题 `ROTATED PAGE · INTERNAL COPY` 完整保留。
+- 实际导出 `assets/mask-copy-masked-v0.1.6.pdf`：206457 bytes，4 页，文本层 0，附件 0；第 1 页证件号黑条完整覆盖，第 3 页代码被遮而标题可读。
+- Alembic `0002` 的 `source_version` 改为 `legacy-unknown`，不再把来源未知的旧记录统一标为 `v0.1.2`；迁移说明改为不猜测发布版本。
+- 新增 v0.1.4 fixture（4 条记录、3 个文件），`tests/test_legacy_upgrade.py` 扩为 3 条：v0.1.2 与 v0.1.4 升级前后记录快照、逐页确认状态、旧下载字节和 SHA-256 都断言。
+- `scripts/legacy_snapshot.py` 升级前写全量记录 JSON；`scripts/check_legacy_db.py` 逐条比较记录、框位、结果，并校验 `0002`、`legacy-unknown` 数量、旧下载 SHA。
+- CI 增加 coverage 门槛 70%、Codecov 上传、v0.1.2/v0.1.4 双旧库升级、`coverage.xml` 和两份快照工件；新增 `docker` job 构建镜像并轮询 `/app`。
+- 新增 `Dockerfile` / `.dockerignore`，端口 8000 与 CLI 默认一致；README 重排为产品化章节，顶部改用 `assets/demo.gif`（83 帧、13.8s、880 宽）。
+- 修复 assistant/settings/settings_ai 缺 `<main class="shell narrow">` 导致设置页贴边的问题；补 `.grid.two` 双列布局。
+- 本机 19 tests passed、coverage 75%、ruff 全过、mypy 20 个源文件无问题；桌面/手机完整流程、两种保存重试、四宽度和旧库升级均已实跑。
+
 ## 0.1.5 · 2026-11-29
 
 - 按 v0.1.4 复核整改：补一条从工作台开始的完整流程，点页、`N`、添加框按钮各建框，坐标输入、翻页、确认、保存、导出和历史上回访都跑过；第 1 页保存后，第 2–4 页无框时导出确实被挡住。

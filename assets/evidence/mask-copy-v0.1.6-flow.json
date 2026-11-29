@@ -1,0 +1,185 @@
+{
+  "methods": {
+    "point": {
+      "page": 1,
+      "boxes": 1
+    },
+    "keyboard": {
+      "page": 1,
+      "boxes": 2
+    },
+    "button": {
+      "page": 1,
+      "boxes": 3
+    },
+    "point_second": {
+      "page": 1,
+      "boxes": 4
+    }
+  },
+  "shots": [
+    "mask-copy-v0.1.6-workbench-1280.png",
+    "mask-copy-v0.1.6-editor-focus-1280.png",
+    "mask-copy-v0.1.6-editor-blocked-1280.png",
+    "mask-copy-v0.1.6-editor-zoom-1280.png",
+    "mask-copy-v0.1.6-final-1280.png",
+    "mask-copy-v0.1.6-history-1280.png",
+    "mask-copy-v0.1.6-settings-1280.png",
+    "mask-copy-v0.1.6-retry-success.png",
+    "mask-copy-v0.1.6-retry-failed.png",
+    "mask-copy-v0.1.6-workbench-390.png",
+    "mask-copy-v0.1.6-mobile-blocked-390.png",
+    "mask-copy-v0.1.6-mobile-zoom-390.png",
+    "mask-copy-v0.1.6-mobile-final-390.png",
+    "mask-copy-v0.1.6-mobile-history-390.png",
+    "mask-copy-v0.1.6-mobile-focus-keyboard-390.png",
+    "mask-copy-v0.1.6-settings-390.png",
+    "mask-copy-v0.1.6-final-360.png",
+    "mask-copy-v0.1.6-final-390.png",
+    "mask-copy-v0.1.6-final-768.png",
+    "mask-copy-v0.1.6-final-1280.png"
+  ],
+  "desktop_retry": {
+    "success": {
+      "record": "368ecf26b9be",
+      "attempts": [
+        {
+          "url": "http://127.0.0.1:8031/app/records/368ecf26b9be/boxes",
+          "attempt": 1
+        },
+        {
+          "url": "http://127.0.0.1:8031/app/records/368ecf26b9be/boxes",
+          "attempt": 2
+        },
+        {
+          "url": "http://127.0.0.1:8031/app/records/368ecf26b9be/boxes",
+          "attempt": 3
+        }
+      ],
+      "coords": [
+        "60",
+        "170",
+        "230",
+        "28"
+      ],
+      "label": "重试框",
+      "confirmed": true,
+      "save_state": "改动会写回这条记录，不会覆盖原 PDF。"
+    },
+    "failed": {
+      "record": "2536542e2bab",
+      "attempts": [
+        {
+          "url": "http://127.0.0.1:8031/app/records/2536542e2bab/boxes",
+          "attempt": 1
+        },
+        {
+          "url": "http://127.0.0.1:8031/app/records/2536542e2bab/boxes",
+          "attempt": 2
+        },
+        {
+          "url": "http://127.0.0.1:8031/app/records/2536542e2bab/boxes",
+          "attempt": 3
+        }
+      ],
+      "save_state": "网络不稳定，保存没成功；框位还在本页，点“保存框位”重试。",
+      "rows": 1,
+      "coords_before": [
+        "60",
+        "170",
+        "230",
+        "28"
+      ],
+      "coords_after": [
+        "60",
+        "170",
+        "230",
+        "28"
+      ],
+      "status": "源文件\nmask-sample.pdf\n记录\n2536542e2bab\n状态\npartial"
+    }
+  },
+  "mobile": {
+    "editor_record": "bcd208864a9e",
+    "ready": {
+      "page_status": [
+        "2/2 已确认",
+        "1/1 已确认",
+        "1/1 已确认 · 90°",
+        "1/1 已确认"
+      ],
+      "export_disabled": false,
+      "export_state": "条件满足，可以导出"
+    },
+    "blocked": {
+      "record": "bcd208864a9e",
+      "page_status": [
+        "2/2 已确认",
+        "0/0 已确认",
+        "0/0 已确认 · 90°",
+        "0/0 已确认"
+      ],
+      "export_disabled": true,
+      "export_state": "还有页面或框没确认"
+    },
+    "final_record": "29ae32cff39d",
+    "settings_display_name": "罗总"
+  },
+  "editor_record": "adda19f3bbe5",
+  "blocked": {
+    "record": "adda19f3bbe5",
+    "page_status": [
+      "4/4 已确认",
+      "0/0 已确认",
+      "0/0 已确认 · 90°",
+      "0/0 已确认"
+    ],
+    "export_disabled": true,
+    "export_state": "还有页面或框没确认",
+    "save_state": "改动会写回这条记录，不会覆盖原 PDF。"
+  },
+  "ready": {
+    "record": "adda19f3bbe5",
+    "page_status": [
+      "4/4 已确认",
+      "2/2 已确认",
+      "1/1 已确认 · 90°",
+      "1/1 已确认"
+    ],
+    "export_disabled": false,
+    "export_state": "条件满足，可以导出",
+    "total_rows": 8
+  },
+  "final": {
+    "record": "ca2ea0a236ef",
+    "url": "http://127.0.0.1:8031/app/records/ca2ea0a236ef"
+  },
+  "history_reopen": {
+    "url": "http://127.0.0.1:8031/app/records/ca2ea0a236ef",
+    "output_pages": 4
+  },
+  "settings": {
+    "display_name": "罗总",
+    "unit": "份"
+  },
+  "widths": {
+    "360": "mask-copy-v0.1.6-final-360.png",
+    "390": "mask-copy-v0.1.6-final-390.png",
+    "768": "mask-copy-v0.1.6-final-768.png",
+    "1280": "mask-copy-v0.1.6-final-1280.png"
+  },
+  "artifact": {
+    "path": "D:\\agent-portfolio\\_new24\\mask-copy\\assets\\mask-copy-masked-v0.1.6.pdf",
+    "bytes": 206457,
+    "sha256": "e8602264342336e61acff27c9f6863236b0646fe14de4b7535327bc1c243bfb1",
+    "boxes_path": "D:\\agent-portfolio\\_new24\\mask-copy\\assets\\mask-copy-boxes-v0.1.6.csv",
+    "boxes_bytes": 295,
+    "boxes_sha256": "bf2ac91ab0f22fc5c423fb0c8822815a690b44dd2dcd18925a90e4d501cfaa63",
+    "status": "ok",
+    "boxes": "page,label,x,y,w,h,ok\r\n1,姓名,60,174,230,24,yes\r\n1,银行账号,60,274,390,24,yes\r\n1,空白备注,60,320,240,28,yes\r\n1,证件号,60,234,230,24,yes\r\n2,联系人,60,158,260,24,yes\r\n2,电话,60,278,300,24,yes\r\n3,旋转页内部编号,100,65,25,135,yes\r\n4,附件说明,60,158,430,24,yes"
+  },
+  "videos": {
+    "desktop": "D:\\agent-portfolio\\_new24\\mask-copy\\assets\\evidence\\videos\\mask-copy-v0.1.6-desktop.webm",
+    "mobile": "D:\\agent-portfolio\\_new24\\mask-copy\\assets\\evidence\\videos\\mask-copy-v0.1.6-mobile.webm"
+  }
+}

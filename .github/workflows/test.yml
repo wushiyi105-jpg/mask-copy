@@ -12,10 +12,12 @@ jobs:
       - run: uv run ruff check .
       - name: mypy
         run: uv run mypy mask_copy
-      - name: pytest with JUnit
+      - name: pytest with JUnit and coverage
         run: |
           set -o pipefail
-          uv run pytest -q --junitxml=pytest.xml 2>&1 | tee pytest.log
+          uv run coverage run --source=mask_copy -m pytest -q --junitxml=pytest.xml 2>&1 | tee pytest.log
+          uv run coverage xml
+          uv run coverage report --fail-under=70
       - name: Test counts
         if: always()
         run: |
@@ -37,12 +39,38 @@ jobs:
               out.write(open('pytest.xml', encoding='utf-8').read())
               out.write('\n```\n')
           PY
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v4
+        with:
+          files: ./coverage.xml
+          fail_ci_if_error: false
+          verbose: true
       - name: Upgrade v0.1.2 database
         run: |
           mkdir -p data
           cp tests/fixtures/mask-copy-v0.1.2.db data/legacy-v0.1.2.db
-          MASK_COPY_DB="$PWD/data/legacy-v0.1.2.db" uv run alembic upgrade head
-          MASK_COPY_DB="$PWD/data/legacy-v0.1.2.db" uv run python scripts/check_legacy_db.py
+          export MASK_COPY_DB="$PWD/data/legacy-v0.1.2.db"
+          export LEGACY_SNAPSHOT="$PWD/data/legacy-v0.1.2-before.json"
+          uv run python scripts/legacy_snapshot.py
+          uv run alembic upgrade head
+          LEGACY_RECORD_ID=caa726cb6f18 LEGACY_BYTES=105155 \
+            LEGACY_SHA=1585cec7e680d258ecdd3eecdf3f707c0bb42e3935daa61526e66b398a9b519a \
+            uv run python scripts/check_legacy_db.py
+      - name: Upgrade v0.1.4 database
+        run: |
+          mkdir -p data
+          cp tests/fixtures/mask-copy-v0.1.4.db data/legacy-v0.1.4.db
+          export MASK_COPY_DB="$PWD/data/legacy-v0.1.4.db"
+          export LEGACY_SNAPSHOT="$PWD/data/legacy-v0.1.4-before.json"
+          uv run python scripts/legacy_snapshot.py
+          uv run alembic upgrade head
+          LEGACY_RECORD_ID=a948f07736e9 LEGACY_BYTES=200067 \
+            LEGACY_SHA=a62f85280bbd66110c2b4463d7a904d2db6012a84cb4c185a5500c994c802043 \
+            uv run python scripts/check_legacy_db.py
+      - name: Empty database upgrade
+        run: |
+          rm -f data/fresh-v0.1.6.db
+          MASK_COPY_DB="$PWD/data/fresh-v0.1.6.db" uv run alembic upgrade head
       - name: JUnit log
         if: always()
         run: cat pytest.xml
@@ -53,4 +81,30 @@ jobs:
           path: |
             pytest.xml
             pytest.log
-      - run: uv run alembic upgrade head
+            coverage.xml
+            data/legacy-v0.1.2-before.json
+            data/legacy-v0.1.4-before.json
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t mask-copy:ci .
+      - name: Run and probe /app
+        run: |
+          docker run -d --name mask-copy-ci -p 8000:8000 mask-copy:ci
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8000/app >/dev/null; then
+              echo "container ready on port 8000"
+              exit 0
+            fi
+            sleep 1
+          done
+          docker logs mask-copy-ci
+          exit 1
+      - name: Container logs
+        if: always()
+        run: docker logs mask-copy-ci || true
+      - name: Stop container
+        if: always()
+        run: docker rm -f mask-copy-ci || true

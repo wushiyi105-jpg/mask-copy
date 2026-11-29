@@ -1,0 +1,16 @@
+.git
+.github
+.venv
+.pytest_cache
+.ruff_cache
+.mypy_cache
+data
+__pycache__
+*.pyc
+.env
+*.db
+assets/shots
+assets/evidence/videos
+assets/demo.gif
+pytest*.xml
+coverage.xml
