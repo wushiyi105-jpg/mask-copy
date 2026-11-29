@@ -43,6 +43,22 @@ class SqlStore:
             db.add(Record(id=record_id, kind=kind, status=status, fields=fields, result=result))
         return record_id
 
+    def update(self, record_id: str, *, status: str | None = None, fields: dict[str, Any] | None = None,
+               result: dict[str, Any] | None = None) -> str | None:
+        """更新已有记录；用于页面上保存框位，不新建重复主键。"""
+        with SessionLocal.begin() as db:
+            row = db.get(Record, record_id)
+            if row is None:
+                return None
+            if status is not None:
+                row.status = status
+            if fields is not None:
+                row.fields = fields
+            if result is not None:
+                row.result = result
+            row.updated_at = datetime.now()
+        return record_id
+
     def get(self, record_id: str) -> dict[str, Any] | None:
         with SessionLocal() as db:
             row = db.get(Record, record_id)

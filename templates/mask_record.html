@@ -1,4 +1,6 @@
 {% extends "base.html" %}
+{% set is_preview = rec.result.kind == 'mask-preview' %}
+{% set can_export = rec.result.status == 'ok' %}
 {% block title %}{{ rec.result.title }} · {{ p.name }}{% endblock %}
 {% block body %}
 <main class="shell">
@@ -6,11 +8,11 @@
   {% if error %}<div class="alert">{{ error }}</div>{% endif %}
   <header class="detail-head">
     <div>
-      <span class="eyebrow">{{ '遮挡预览' if rec.result.kind == 'mask-preview' else '已导出副本' }} · {{ rec.created_at[:16].replace('T',' ') }}</span>
+      <span class="eyebrow">{{ '遮挡预览' if is_preview else '已导出副本' }} · {{ rec.created_at[:16].replace('T',' ') }}</span>
       <h1>{{ rec.result.title }}</h1>
       <p class="deck">{{ rec.result.summary }}</p>
     </div>
-    <span class="status-badge {{ 'draft' if rec.result.kind == 'mask-preview' else 'ok' }}">{{ '待确认' if rec.result.kind == 'mask-preview' else '已完成' }}</span>
+    <span class="status-badge {{ 'draft' if is_preview else 'ok' }}">{{ '待确认' if is_preview else '已完成' }}</span>
   </header>
 
   <section class="metrics mask-metrics">
@@ -20,45 +22,63 @@
   </section>
 
   <div class="detail-grid">
-    <section class="pad preview-pad">
-      <div class="preview-toolbar">
-        <div><span class="eyebrow">实际页面</span><h2>框位与覆盖预览</h2></div>
-        <span class="legend"><i class="legend-solid"></i>已确认 <i class="legend-pending"></i>待确认</span>
+    {% if is_preview %}
+    <section class="pad preview-pad editor-pad">
+      <div class="preview-toolbar editor-toolbar">
+        <div><span class="eyebrow">实际页面 · 直接画框</span><h2>在页面上拖出遮挡范围</h2></div>
+        <div class="editor-tools">
+          <button class="btn ghost page-nav" type="button" id="prevPage">上一页</button>
+          <span class="page-counter" id="pageCounter">第 1 / {{ pages|length }} 页</span>
+          <button class="btn ghost page-nav" type="button" id="nextPage">下一页</button>
+          <label class="zoom-control">缩放
+            <input type="range" id="zoom" min="50" max="160" value="100" step="10">
+            <b id="zoomLabel">100%</b>
+          </label>
+          <label class="new-label">新框名
+            <input type="text" id="newLabel" value="待命名" maxlength="40" aria-label="新框名称">
+          </label>
+        </div>
       </div>
-      <div class="page-grid">
+
+      <div class="editor-stage" id="editorStage">
+        <div class="page-frame editor-frame" id="editorFrame">
+          <img id="pageImage" src="{{ pages[0].image if pages else '' }}" alt="当前页预览">
+          <div class="draw-layer" id="drawLayer"></div>
+        </div>
+      </div>
+      <p class="fine editor-hint" id="editorHint">按住鼠标或手指在页面上拖出一个框。框默认待确认，右侧改名字后勾“确认”。</p>
+
+      <div class="page-status-strip" id="pageStatusStrip">
         {% for page in pages %}
-        <figure class="page-card">
-          <div class="page-frame" style="aspect-ratio:{{ page.w }}/{{ page.h }}">
-            <img src="{{ page.image }}" alt="第 {{ page.number }} 页预览" loading="lazy">
-            {% for b in page.boxes %}
-            <div class="mask-box {{ 'is-pending' if not b.ok else '' }}"
-                 style="left:{{ (b.x / page.w * 100)|round(2) }}%;top:{{ (b.y / page.h * 100)|round(2) }}%;width:{{ (b.w / page.w * 100)|round(2) }}%;height:{{ (b.h / page.h * 100)|round(2) }}%">
-              <span>{{ b.label }}</span>
-            </div>
-            {% endfor %}
-          </div>
-          <figcaption><b>第 {{ page.number }} 页</b><span>{{ page.w }} × {{ page.h }} pt · 文字层 {{ page.chars }} 字 · {{ page.boxes|length }} 框</span></figcaption>
-        </figure>
+        <button type="button" class="page-status {{ 'ready' if page.status.status == '可导出' else 'pending' }}" data-go-page="{{ page.number }}">
+          <b>第 {{ page.number }} 页</b>
+          <span>{{ page.status.confirmed }}/{{ page.status.boxes }} 已确认{% if page.status.rotation %} · {{ page.status.rotation }}°{% endif %}</span>
+        </button>
         {% endfor %}
       </div>
-      <p class="fine">红色斜纹是尚未确认的框；导出时只接受 ok=yes 的框。最终副本每页都是图像层。</p>
+
+      <form method="post" action="/app/records/{{ rec.id }}/boxes" class="editor-save" id="boxesForm">
+        <textarea name="boxes" id="boxesCsv" class="sr-only" spellcheck="false">{{ rec.fields.boxes }}</textarea>
+        <button class="btn" type="submit" id="saveBoxes">保存框位</button>
+        <span class="save-state" id="saveState">改动会写回这条记录，不会覆盖原 PDF。</span>
+      </form>
     </section>
 
     <aside class="side detail-side">
-      {% if rec.result.kind == 'mask-preview' %}
-      <span class="eyebrow">下一步</span>
-      <h2 class="side-title">确认后生成副本</h2>
-      <p class="side-copy">当前只是预览。点击导出会重新读取源 PDF，把每个框填黑，并把整页渲染成图像层，再复核文本层为空。</p>
-      <form method="post" action="/app/records/{{ rec.id }}/redact">
-        <button class="btn" type="submit">确认并导出脱敏副本</button>
+      <span class="eyebrow">本页框</span>
+      <h2 class="side-title" id="boxListTitle">第 1 页 · 0 个框</h2>
+      <div class="box-editor" id="boxEditor"></div>
+      <p class="fine" id="boxEmpty">本页还没有框。在左边页面上拖一下就能加。</p>
+
+      <div class="editor-band">
+        <span class="eyebrow">导出门槛</span>
+        <p class="side-copy">每一页都要有至少一个框，并且所有框都勾了确认。少一页、少一个框，导出都会被拦住。</p>
+        <span class="export-state" id="exportState">{{ '条件满足，可保存后导出' if can_export else '还有页面或框没确认' }}</span>
+      </div>
+
+      <form method="post" action="/app/records/{{ rec.id }}/redact" id="redactForm">
+        <button class="btn" type="submit" id="exportBtn" {% if not can_export %}disabled{% endif %}>确认并导出脱敏副本</button>
       </form>
-      {% else %}
-      <span class="eyebrow">交付</span>
-      <h2 class="side-title">下载脱敏副本</h2>
-      <p class="side-copy">已复核：输出 PDF 无文本层，被遮文字无法搜索、复制或提取。</p>
-      <a class="btn" href="{{ rec.result.download }}">下载 masked-copy.pdf</a>
-      <a class="btn ghost" href="/app/records/{{ rec.id }}.csv">导出框清单 CSV</a>
-      {% endif %}
       <a class="btn ghost" href="/app/records/{{ rec.id }}.md">导出复核 Markdown</a>
 
       <div class="source-kv">
@@ -78,6 +98,375 @@
         </div>
       {% endfor %}
     </aside>
+
+    {% else %}
+    <section class="pad preview-pad">
+      <div class="preview-toolbar">
+        <div><span class="eyebrow">实际导出件</span><h2>原稿与成品对照</h2></div>
+        <div class="view-switch" role="tablist" aria-label="预览切换">
+          <button class="chip" type="button" data-view="source" role="tab" aria-selected="false">原稿页图</button>
+          <button class="chip active" type="button" data-view="output" role="tab" aria-selected="true">成品页图</button>
+        </div>
+      </div>
+
+      <div id="sourceView" class="page-grid" hidden>
+        {% for page in pages %}
+        <figure class="page-card">
+          <div class="page-frame" style="aspect-ratio:{{ page.w }}/{{ page.h }}">
+            <img src="{{ page.image }}" alt="第 {{ page.number }} 页原稿预览" loading="lazy">
+            {% for b in page.boxes %}
+            <div class="mask-box {{ 'is-pending' if not b.ok else '' }}"
+                 style="left:{{ (b.x / page.w * 100)|round(2) }}%;top:{{ (b.y / page.h * 100)|round(2) }}%;width:{{ (b.w / page.w * 100)|round(2) }}%;height:{{ (b.h / page.h * 100)|round(2) }}%">
+              <span>{{ b.label }}</span>
+            </div>
+            {% endfor %}
+          </div>
+          <figcaption><b>第 {{ page.number }} 页</b><span>{{ page.w }} × {{ page.h }} pt{% if page.rotation %} · {{ page.rotation }}°{% endif %} · {{ page.boxes|length }} 框</span></figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+
+      <div id="outputView" class="page-grid">
+        {% for page in output_pages %}
+        <figure class="page-card">
+          <div class="page-frame" style="aspect-ratio:{{ page.w }}/{{ page.h }}">
+            <img src="{{ page.image }}" alt="第 {{ page.number }} 页成品预览" loading="lazy">
+          </div>
+          <figcaption><b>第 {{ page.number }} 页</b><span>{{ page.w }} × {{ page.h }} pt · 图像层</span></figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+      <p class="fine">成品页图来自实际导出的 PDF，不是原稿预览。原稿里的旋转页、隐藏文字和附件不会进入图像层副本。</p>
+    </section>
+
+    <aside class="side detail-side">
+      <span class="eyebrow">交付</span>
+      <h2 class="side-title">下载脱敏副本</h2>
+      <p class="side-copy">已复核：输出 PDF 无文本层、无附件，被遮文字无法搜索、复制或提取；未遮内容仍可在页图上读到。</p>
+      <a class="btn" href="{{ rec.result.download }}">下载 masked-copy.pdf</a>
+      <a class="btn ghost" href="/app/records/{{ rec.id }}.csv">导出框清单 CSV</a>
+      <a class="btn ghost" href="/app/records/{{ rec.id }}.md">导出复核 Markdown</a>
+
+      <div class="source-kv">
+        <div><b>源文件</b><span>{{ rec.fields.pdf_name }}</span></div>
+        <div><b>记录</b><span>{{ rec.id }}</span></div>
+        <div><b>状态</b><span>{{ rec.status }}</span></div>
+      </div>
+
+      {% for section in rec.result.sections %}
+        <div class="side-sect">
+          <span class="eyebrow">{{ section.heading }}</span>
+          {% if section.type == 'table' %}
+            <div class="mini-table"><table><thead><tr>{% for c in section.columns %}<th>{{ c }}</th>{% endfor %}</tr></thead><tbody>{% for row in section.rows %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+          {% elif section.type == 'list' %}
+            <ul class="bullet">{% for item in section['items'] %}<li>{{ item }}</li>{% endfor %}</ul>
+          {% else %}<p>{{ section.text }}</p>{% endif %}
+        </div>
+      {% endfor %}
+    </aside>
+    {% endif %}
   </div>
 </main>
+{% endblock %}
+
+{% block scripts %}
+<script>
+{% if is_preview %}
+const pageData = {{ pages|tojson }};
+const state = {
+  index: 0,
+  zoom: 100,
+  boxes: pageData.flatMap(p => p.boxes.map(b => ({...b, page: p.number}))),
+  selected: null,
+  dirty: false,
+};
+const frame = document.getElementById('editorFrame');
+const image = document.getElementById('pageImage');
+const overlay = document.getElementById('drawLayer');
+const csv = document.getElementById('boxesCsv');
+const boxEditor = document.getElementById('boxEditor');
+const boxEmpty = document.getElementById('boxEmpty');
+const boxListTitle = document.getElementById('boxListTitle');
+const exportBtn = document.getElementById('exportBtn');
+const exportState = document.getElementById('exportState');
+const saveState = document.getElementById('saveState');
+const pageCounter = document.getElementById('pageCounter');
+const zoomLabel = document.getElementById('zoomLabel');
+const pageStatusStrip = document.getElementById('pageStatusStrip');
+
+function currentPage() { return pageData[state.index]; }
+
+function pageStatus(pageNumber) {
+  const boxes = state.boxes.filter(b => b.page === pageNumber);
+  const confirmed = boxes.filter(b => b.ok).length;
+  return {boxes: boxes.length, confirmed, pending: boxes.length - confirmed, ready: boxes.length > 0 && confirmed === boxes.length};
+}
+
+function allReady() {
+  return pageData.every(p => pageStatus(p.number).ready);
+}
+
+function syncCsv() {
+  const lines = ['page,label,x,y,w,h,ok'];
+  for (const b of state.boxes) {
+    lines.push([b.page, b.label, Math.round(b.x), Math.round(b.y), Math.round(b.w), Math.round(b.h), b.ok ? 'yes' : 'no'].join(','));
+  }
+  csv.value = lines.join('\n');
+}
+
+function updateExportState() {
+  const ready = allReady();
+  exportBtn.disabled = !ready || state.dirty;
+  exportState.textContent = state.dirty ? '先保存框位，再导出' : (ready ? '条件满足，可以导出' : '还有页面或框没确认');
+}
+
+function setDirty(value) {
+  state.dirty = value;
+  saveState.textContent = value ? '有未保存改动；先点“保存框位”。' : '改动会写回这条记录，不会覆盖原 PDF。';
+  updateExportState();
+}
+
+function renderPage() {
+  const page = currentPage();
+  if (!page) return;
+  image.src = page.image;
+  image.alt = '第 ' + page.number + ' 页预览';
+  frame.dataset.page = page.number;
+  frame.style.aspectRatio = page.w + ' / ' + page.h;
+  frame.style.width = state.zoom + '%';
+  pageCounter.textContent = '第 ' + (state.index + 1) + ' / ' + pageData.length + ' 页';
+  zoomLabel.textContent = state.zoom + '%';
+  renderBoxes();
+  renderBoxList();
+  renderPageStatus();
+}
+
+function renderBoxes() {
+  overlay.innerHTML = '';
+  const page = currentPage();
+  for (const [index, b] of state.boxes.entries()) {
+    if (b.page !== page.number) continue;
+    const el = document.createElement('div');
+    el.className = 'mask-box' + (b.ok ? '' : ' is-pending') + (state.selected === index ? ' selected' : '');
+    el.style.left = (b.x / page.w * 100) + '%';
+    el.style.top = (b.y / page.h * 100) + '%';
+    el.style.width = (b.w / page.w * 100) + '%';
+    el.style.height = (b.h / page.h * 100) + '%';
+    el.dataset.index = index;
+    el.tabIndex = 0;
+    el.setAttribute('role', 'button');
+    el.setAttribute('aria-label', '遮挡框 ' + b.label);
+    const label = document.createElement('span');
+    label.textContent = b.label;
+    el.appendChild(label);
+    el.addEventListener('pointerdown', (event) => {
+      event.stopPropagation();
+      state.selected = index;
+      renderBoxes();
+      renderBoxList();
+      boxEditor.querySelector('input[type=text]')?.focus();
+    });
+    el.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        state.selected = index;
+        renderBoxes();
+        renderBoxList();
+        boxEditor.querySelector('input[type=text]')?.focus();
+      }
+    });
+    overlay.appendChild(el);
+  }
+}
+
+function renderBoxList() {
+  const page = currentPage();
+  const boxes = state.boxes.map((b, i) => ({...b, index: i})).filter(b => b.page === page.number);
+  boxListTitle.textContent = '第 ' + page.number + ' 页 · ' + boxes.length + ' 个框';
+  boxEmpty.hidden = boxes.length > 0;
+  boxEditor.innerHTML = '';
+  for (const b of boxes) {
+    const row = document.createElement('div');
+    row.className = 'box-row' + (state.selected === b.index ? ' selected' : '');
+    const top = document.createElement('div');
+    top.className = 'box-row-top';
+    const check = document.createElement('input');
+    check.type = 'checkbox';
+    check.checked = b.ok;
+    check.id = 'ok-' + b.index;
+    check.addEventListener('change', () => {
+      state.boxes[b.index].ok = check.checked;
+      setDirty(true);
+      renderBoxes();
+      renderPageStatus();
+      renderBoxList();
+    });
+    const checkLabel = document.createElement('label');
+    checkLabel.htmlFor = check.id;
+    checkLabel.textContent = '确认';
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'text-danger';
+    del.textContent = '删除';
+    del.addEventListener('click', () => {
+      state.boxes.splice(b.index, 1);
+      state.selected = null;
+      setDirty(true);
+      renderBoxes();
+      renderBoxList();
+      renderPageStatus();
+    });
+    top.append(check, checkLabel, del);
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.value = b.label;
+    input.setAttribute('aria-label', '框名称');
+    input.addEventListener('input', () => {
+      state.boxes[b.index].label = input.value || '待命名';
+      setDirty(true);
+      renderBoxes();
+    });
+    const meta = document.createElement('small');
+    meta.textContent = 'x ' + Math.round(b.x) + ' · y ' + Math.round(b.y) + ' · w ' + Math.round(b.w) + ' · h ' + Math.round(b.h);
+    row.append(top, input, meta);
+    boxEditor.appendChild(row);
+  }
+  updateExportState();
+}
+
+function renderPageStatus() {
+  for (const btn of pageStatusStrip.querySelectorAll('[data-go-page]')) {
+    const number = Number(btn.dataset.goPage);
+    const status = pageStatus(number);
+    btn.classList.toggle('ready', status.ready);
+    btn.classList.toggle('pending', !status.ready);
+    btn.querySelector('span').textContent = status.confirmed + '/' + status.boxes + ' 已确认' + (pageData.find(p => p.number === number)?.rotation ? ' · ' + pageData.find(p => p.number === number).rotation + '°' : '');
+  }
+}
+
+let dragStart = null;
+function point(event) {
+  const rect = frame.getBoundingClientRect();
+  const page = currentPage();
+  return {
+    x: Math.max(0, Math.min(page.w, (event.clientX - rect.left) / rect.width * page.w)),
+    y: Math.max(0, Math.min(page.h, (event.clientY - rect.top) / rect.height * page.h)),
+  };
+}
+
+frame.addEventListener('pointerdown', (event) => {
+  if (event.button !== 0) return;
+  if (event.target.closest('.mask-box')) return;
+  const p = point(event);
+  dragStart = p;
+  const rect = document.createElement('div');
+  rect.className = 'draft-rect';
+  rect.id = 'draftRect';
+  overlay.appendChild(rect);
+  frame.setPointerCapture(event.pointerId);
+});
+
+frame.addEventListener('pointermove', (event) => {
+  if (!dragStart) return;
+  const p = point(event);
+  const rect = document.getElementById('draftRect');
+  if (!rect) return;
+  const page = currentPage();
+  rect.style.left = (Math.min(dragStart.x, p.x) / page.w * 100) + '%';
+  rect.style.top = (Math.min(dragStart.y, p.y) / page.h * 100) + '%';
+  rect.style.width = (Math.abs(p.x - dragStart.x) / page.w * 100) + '%';
+  rect.style.height = (Math.abs(p.y - dragStart.y) / page.h * 100) + '%';
+});
+
+frame.addEventListener('pointerup', (event) => {
+  if (!dragStart) return;
+  const p = point(event);
+  const x = Math.round(Math.min(dragStart.x, p.x));
+  const y = Math.round(Math.min(dragStart.y, p.y));
+  const w = Math.round(Math.abs(p.x - dragStart.x));
+  const h = Math.round(Math.abs(p.y - dragStart.y));
+  dragStart = null;
+  document.getElementById('draftRect')?.remove();
+  if (w < 6 || h < 6) return;
+  const labelInput = document.getElementById('newLabel');
+  const label = labelInput?.value?.trim() || '新框 ' + (state.boxes.length + 1);
+  state.boxes.push({page: currentPage().number, label, x, y, w, h, ok: false});
+  state.selected = state.boxes.length - 1;
+  setDirty(true);
+  renderBoxes();
+  renderBoxList();
+  renderPageStatus();
+});
+
+function goPage(delta) {
+  state.index = Math.max(0, Math.min(pageData.length - 1, state.index + delta));
+  state.selected = null;
+  renderPage();
+}
+
+document.getElementById('prevPage').addEventListener('click', () => goPage(-1));
+document.getElementById('nextPage').addEventListener('click', () => goPage(1));
+document.getElementById('zoom').addEventListener('input', (event) => {
+  state.zoom = Number(event.target.value);
+  renderPage();
+});
+for (const btn of pageStatusStrip.querySelectorAll('[data-go-page]')) {
+  btn.addEventListener('click', () => {
+    state.index = Number(btn.dataset.goPage) - 1;
+    state.selected = null;
+    renderPage();
+  });
+}
+document.getElementById('boxesForm').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  syncCsv();
+  const button = document.getElementById('saveBoxes');
+  button.disabled = true;
+  saveState.textContent = '正在保存框位…';
+  const body = new FormData(event.currentTarget);
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    try {
+      const response = await fetch(event.currentTarget.action, {method: 'POST', body, redirect: 'follow'});
+      if (response.ok) {
+        window.location.href = response.url;
+        return;
+      }
+      const html = await response.text();
+      document.open();
+      document.write(html);
+      document.close();
+      return;
+    } catch (error) {
+      if (attempt === 3) {
+        saveState.textContent = '网络不稳定，保存没成功；框位还在本页，点“保存框位”重试。';
+        button.disabled = false;
+        return;
+      }
+      saveState.textContent = `网络慢，正在重试 ${attempt}/2…`;
+      await new Promise(resolve => setTimeout(resolve, 500 * attempt));
+    }
+  }
+});
+document.getElementById('redactForm').addEventListener('submit', (event) => {
+  syncCsv();
+  if (state.dirty) {
+    event.preventDefault();
+    alert('先点“保存框位”，让服务端收到最新框位。');
+  }
+});
+syncCsv();
+renderPage();
+{% else %}
+for (const btn of document.querySelectorAll('[data-view]')) {
+  btn.addEventListener('click', () => {
+    for (const other of document.querySelectorAll('[data-view]')) {
+      other.classList.toggle('active', other === btn);
+      other.setAttribute('aria-selected', other === btn ? 'true' : 'false');
+    }
+    document.getElementById('sourceView').hidden = btn.dataset.view !== 'source';
+    document.getElementById('outputView').hidden = btn.dataset.view !== 'output';
+  });
+}
+{% endif %}
+</script>
 {% endblock %}

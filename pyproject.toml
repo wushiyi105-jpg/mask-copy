@@ -1,7 +1,7 @@
 [project]
 name = "mask-copy"
-version = "0.1.2"
-description = "PDF 遮挡副本：上传有文字层的 PDF，页图预览框位，导出无可提取文字层的图像副本。"
+version = "0.1.3"
+description = "PDF 遮挡副本：上传有文字层的 PDF，页面上直接画框，导出无可提取文字层/附件的图像副本。"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
@@ -27,6 +27,7 @@ dev = [
     "httpx>=0.27,<1",
     "ruff>=0.6,<1",
     "reportlab>=4,<5",
+    "mypy>=1.10,<2",
 ]
 
 [build-system]
@@ -51,4 +52,10 @@ target-version = "py310"
 [tool.ruff.lint]
 select = ["E", "F", "I"]
 ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+check_untyped_defs = true
+exclude = ["tests", "scripts"]
 

@@ -1,0 +1,14 @@
+{
+  "editor_url": "http://127.0.0.1:8027/app/records/2c55d16bacaa",
+  "final_url": "http://127.0.0.1:8027/app/records/42cf34fb98dd",
+  "blocked_record_url": "http://127.0.0.1:8027/app/records/82424506ce44",
+  "blocked_response_url": "http://127.0.0.1:8027/app/records/82424506ce44",
+  "editor_url_768": "http://127.0.0.1:8027/app/records/5b948bb31169",
+  "editor_url_390": "http://127.0.0.1:8027/app/records/ab2a17ddc561",
+  "editor_url_360": "http://127.0.0.1:8027/app/records/30b4b5adcdb5",
+  "mobile_editor_url": "http://127.0.0.1:8027/app/records/0e22c04bc7cc",
+  "mobile_final_request": "http://127.0.0.1:8027/app/records/de3a464e4968",
+  "mobile_final_url": "http://127.0.0.1:8027/app/records/38b0d5301c66",
+  "mobile_blocked_record": "http://127.0.0.1:8027/app/records/830d451c958c",
+  "mobile_blocked_response": "http://127.0.0.1:8027/app/records/830d451c958c"
+}

@@ -27,12 +27,34 @@ def inspect(path: str | Path) -> list[dict[str, Any]]:
                 "number": index + 1,
                 "w": int(round(width)),
                 "h": int(round(height)),
+                "rotation": int(page.get_rotation()),
                 "chars": len(text.strip()),
                 "text": text,
             })
         if not pages:
             raise ValueError("PDF 没有可读取的页面")
         return pages
+    finally:
+        pdf.close()
+
+
+def document_info(path: str | Path) -> dict[str, Any]:
+    """读取附件和文档元数据，用于验收源文件和导出副本的差异。"""
+    pdf = pdfium.PdfDocument(str(path))
+    try:
+        attachments = []
+        for index in range(pdf.count_attachments()):
+            attachment = pdf.get_attachment(index)
+            attachments.append({
+                "name": attachment.get_name() or "",
+                "bytes": len(attachment.get_data() or b""),
+            })
+        metadata = pdf.get_metadata_dict() or {}
+        return {
+            "pages": len(pdf),
+            "attachments": attachments,
+            "metadata": {str(k): str(v) for k, v in metadata.items() if v},
+        }
     finally:
         pdf.close()
 
@@ -104,4 +126,4 @@ def extract_text(path: str | Path) -> str:
         pdf.close()
 
 
-__all__ = ["inspect", "render_preview", "redact", "extract_text", "PREVIEW_SCALE"]
+__all__ = ["inspect", "document_info", "render_preview", "redact", "extract_text", "PREVIEW_SCALE"]

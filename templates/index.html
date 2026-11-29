@@ -34,9 +34,9 @@
         </div>
 
         <label class="field box-field">
-          <span>Step 02 · 遮挡框 <em>page,label,x,y,w,h,ok</em></span>
-          <textarea name="boxes" rows="10" spellcheck="false">{{ values.get('boxes','') }}</textarea>
-          <small class="field-hint">坐标单位是 PDF 点，原点在页面左上角；ok=yes 才会计入导出。有 no 时导出会被拒绝。</small>
+          <span>Step 02 · 遮挡框 <em>可留空，上传后直接画</em></span>
+          <textarea name="boxes" rows="10" spellcheck="false" placeholder="page,label,x,y,w,h,ok">{{ values.get('boxes','') }}</textarea>
+          <small class="field-hint">这里可以粘坐标 CSV，也可以留空。上传后进入页面编辑器，用鼠标或手指拖框；坐标单位是 PDF 点，原点在页面左上角。</small>
         </label>
 
         <div class="actionline">
@@ -45,7 +45,7 @@
           <a class="btn ghost" href="/static/samples/mask-sample.pdf" download>下载样例 PDF</a>
           <a class="btn ghost" href="/app/assistant">让 AI 帮我填</a>
         </div>
-        <p class="fine">样例 PDF 含 2 页文字层：姓名、证件号、账号。预览页会直接画出框位；确认后才生成可下载副本。</p>
+        <p class="fine">样例 PDF 有 4 页：姓名、银行账号、电话、旋转页、隐藏文字和 settlement.csv 附件各占一块。上传后先在页面上核对，画框并逐页确认，才能导出。</p>
       </form>
     </section>
 

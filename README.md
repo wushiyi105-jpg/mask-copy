@@ -1,16 +1,17 @@
 # Mask Copy
 
-**遮挡副本。上传有文字层的 PDF，在页面上看见框位；确认后重建图像层副本，并复核被遮文字不可提取。**
+**遮挡副本。上传有文字层的 PDF，直接在页面上画框；确认后重建图像层副本，并复核被遮文字、隐藏文字和附件不可提取。**
 
 Mask Copy 只解决一个明确时刻：发出去之前，先看每一块遮挡是否盖住了该盖的字。输入是真实 PDF，输出是一份能打开、能复核的脱敏副本，不是覆盖率的文本对账。
 
 ## 真实样例
 
-- 样例 PDF：`static/samples/mask-sample.pdf`，2 页、595×842 pt，文字层 223 / 142 字。
-- 样例框：`assets/mask-copy-boxes-v0.1.2.csv`，4 个框，覆盖姓名、证件号、联系人、账号。
-- 真实产物：`assets/mask-copy-masked-v0.1.2.pdf`（105155 bytes），2 页图像层 PDF，文本层为空。
-- 复核：源文件 SHA-256 `8aafd24c58ce8ba67c55bc157a1bdaf77e9aad32fa55fadf36f42f1217df9ff4`；脱敏副本 SHA-256 `1585cec7e680d258ecdd3eecdf3f707c0bb42e3935daa61526e66b398a9b519a`。
-- 用 pypdfium2 对源文件提取 `LIN ZHIYUAN`、证件号、账号均命中；对输出提取为空白，上述字符串均不命中。
+- 样例 PDF：`static/samples/mask-sample.pdf`，4 页、595×842 pt，含文字层、白色隐藏文字、`/Rotate 90` 旋转页和嵌入的 `settlement.csv` 附件。
+- 样例框：`assets/mask-copy-boxes-v0.1.3.csv`，6 个框，覆盖姓名、银行账号、联系人、电话、旋转页内部编号和附件说明。
+- 真实产物：`assets/mask-copy-masked-v0.1.3.pdf`（200067 bytes），4 页图像层 PDF，文本层和附件都为空。
+- 复核：源文件 SHA-256 `7c17914b57f4553fb05d9ebf4969db36c08a42c5db7d50c4727e448bc36b4af6`；脱敏副本 SHA-256 `13f88e26b6f785cbacd94b2f02683235020bf8ca70c841d3c57febc6fea49d06`。
+- 用 pypdfium2 对源文件提取 `LIN ZHIYUAN`、`6222 0202 0000 9876 543`、`+86 138 0000 1234`、`HIDDEN CODE 9988` 均命中；对输出提取为空白，上述字符串均不命中。
+
 
 ## 跑起来
 
@@ -23,28 +24,30 @@ uv run python -m mask_copy web --port 8000
 
 ## 主流程
 
-1. 上传一份有文字层的 PDF（≤20 MB、≤30 页）。
-2. 填 `page,label,x,y,w,h,ok` 遮挡框；坐标单位 PDF 点，原点在页面左上角。
-3. 提交后进入预览页：真实页图 + 框位叠加，逐页显示框数、确认面积、文字层字数。
-4. 确认所有框 `ok=yes` 后点“确认并导出脱敏副本”。
-5. 服务重新读取源 PDF，把框填黑，把整页渲染为图像层 PDF；导出后再用 pypdfium2 提取一次文本，非空则删除产物并拒绝交付。
+1. 上传一份有文字层的 PDF（≤20 MB、≤30 页）；框表可以留空。
+2. 进入页面编辑器：桌面拖鼠标、手机拖手指画框；可翻页、缩放、改名称、确认、删除和保存。
+3. 每一页至少一个框，且所有框都勾“确认”；有未确认框或空页时，导出按钮不可用，服务端也返回 400。
+4. 点“确认并导出脱敏副本”。服务重新读取源 PDF，把框填黑，把整页渲染为图像层 PDF；导出后再用 pypdfium2 提取一次文本、读一次附件，非空则删除产物并拒绝交付。
+5. 结果页可切换原稿页图和实际成品页图；成品图从导出的 PDF 重新渲染，不是原稿复用。
 6. 结果页提供 `masked-copy.pdf` 下载、框清单 CSV、复核 Markdown。
 
 ## 边界与失败
 
-- 有任一 `ok=no`：预览页标红斜纹，导出按钮返回 400，提示“还有未确认的框”，不生成副本。
+- 有任一 `ok=no` 或任一页没有框：导出按钮不可用，直接请求也返回 400，提示具体页和框，不生成副本。
 - 框越界、页号不存在、尺寸为 0、非整数：表单上方指出具体行和修复方式。
 - 上传非 PDF、文件头不是 `%PDF`、超过 20 MB / 30 页：拒绝并保留表单，不落记录。
 - 输出 PDF 是图像层：整页不可搜索，未遮挡文字也不再可复制。这是用“整份副本无文本层”换取脱敏确定性；如果业务要求未遮挡部分仍可搜索，本版本不满足。
 - 扫描件没有文字层时预览会提示“未检测到文字层”，仍可遮挡，但不能用文本提取复核。
+- 源文件里的隐藏文字、旋转页和附件会进入核验记录；输出附件必须为 0，否则拒绝交付。
+
 
 ## 页面
 
 | 页面 | 路径 | 用途 |
 | --- | --- | --- |
 | 落地页 | `/` | 用途、文字样例、开始入口 |
-| 工作台 | `/app` | 上传 PDF、填框、最近记录 |
-| 预览/结果 | `/app/records/{id}` | 页图叠加框、逐页覆盖、导出 |
+| 工作台 | `/app` | 上传 PDF、可选坐标 CSV、最近记录 |
+| 遮挡台 | `/app/records/{id}` | 直接画框、翻页缩放、确认、保存、导出 |
 | 记录列表 | `/app/records` | 历史结果 |
 | 下载副本 | `/app/records/{id}/download.pdf` | 实际脱敏 PDF |
 | CSV / Markdown | `/app/records/{id}.csv`、`.md` | 框清单与复核记录 |
@@ -63,6 +66,7 @@ FastAPI + Jinja + SQLite + SQLAlchemy + Alembic + Pydantic + Typer，Python ≥3
 
 ```powershell
 uv run ruff check .
+uv run mypy mask_copy
 uv run pytest
 uv run alembic upgrade head
 ```
@@ -80,16 +84,18 @@ MIT。作者署名 shiyi。
 
 ## 界面证据
 
-以下为本机实跑、Playwright + Chrome 无头截图的真实页面，不是效果图；同一提交的 v0.1.2：
+以下为本机实跑、Playwright + Chrome 无头截图的真实页面，不是效果图；同一提交的 v0.1.3：
 
 ![工作台 1280](assets/shots/mask-copy-workbench-1280.png)
 
-![遮挡预览 1280](assets/shots/mask-copy-preview-1280.png)
+![遮挡台直接画框 1280](assets/shots/mask-copy-editor-1280.png)
 
-![导出副本 1280](assets/shots/mask-copy-final-1280.png)
+![原稿/成品对照 1280](assets/shots/mask-copy-final-1280.png)
 
 ![异常：未确认框阻止导出](assets/shots/mask-copy-blocked-1280.png)
 
-- 工作台 1280 / 768 / 390 / 360 四宽度均已重截，见 `assets/shots/`。
-- 预览页与导出页各有 390 宽截图；导出 PDF 首页/次页渲染在 `mask-copy-artifact-page-1.png`、`-2.png`。
-- 全部截图由真实上传的 2 页 PDF 和真实框坐标产生，非静态样张。
+- 工作台、遮挡台 1280 / 768 / 390 / 360 四宽度均已重截，见 `assets/shots/`。
+- 桌面和手机操作录屏：`assets/video/mask-copy-v0.1.3-desktop.webm`、`assets/video/mask-copy-v0.1.3-mobile.webm`。
+- 成品 4 页页图从实际导出 PDF 渲染在 `mask-copy-artifact-page-1..4.png`；第 3 页旋转页整块遮住，导出的文本层仍为 0 字符。
+- 触区实测：`assets/mask-copy-v0.1.3-touch-targets.json`、`assets/mask-copy-v0.1.3-touch-targets-mobile.json`；手机保存/导出 48px，上一页/下一页 44px。
+- 全部截图由真实上传的 4 页 PDF 和真实框坐标产生，非静态样张。

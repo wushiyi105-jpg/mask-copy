@@ -81,7 +81,7 @@ def landing(request: Request):
 @app.get("/app", response_class=HTMLResponse)
 def workbench(request: Request):
     draft = None
-    vals = {"boxes": PRODUCT["sample"]["boxes"]}
+    vals = {"boxes": ""}
     draft_id = request.query_params.get("draft")
     if draft_id:
         rec = store.get(draft_id)
@@ -120,10 +120,12 @@ async def _receive_pdf(upload: UploadFile | None) -> tuple[Path, str]:
 def _preview_pages(rec: dict[str, Any]) -> list[dict[str, Any]]:
     preview = rec["result"].get("preview", {})
     all_boxes = preview.get("boxes", {})
+    page_status = preview.get("page_status", {})
     pages = []
     for page in preview.get("pages", []):
         boxes = all_boxes.get(str(page["number"]), all_boxes.get(page["number"], []))
-        pages.append({**page, "boxes": boxes})
+        status = page_status.get(str(page["number"]), {})
+        pages.append({**page, "boxes": boxes, "status": status})
     return pages
 
 
@@ -138,6 +140,21 @@ async def preview_pdf(request: Request, boxes: str = Form(""), pdf_file: UploadF
             "values": {"boxes": boxes}, "records": store.list("mask-copy", 6), "draft": None, "error": str(exc),
         }, status_code=400)
     return RedirectResponse(f"/app/records/{data['id']}", status_code=303)
+
+
+@app.post("/app/records/{record_id}/boxes")
+def save_boxes(request: Request, record_id: str, boxes: str = Form("")):
+    rec = store.get(record_id)
+    if rec is None or rec["kind"] != "mask-copy":
+        return PlainTextResponse("记录不存在", status_code=404)
+    try:
+        data = service.update_boxes(rec, boxes)
+    except DomainError as exc:
+        return TEMPLATES.TemplateResponse(request, "mask_record.html", {
+            "rec": rec, "pages": _preview_pages(rec), "output_pages": [], "error": str(exc),
+        }, status_code=400)
+    store.update(record_id, status=data["status"], fields=data["fields"], result=data["result"])
+    return RedirectResponse(f"/app/records/{record_id}", status_code=303)
 
 
 @app.post("/app/run")
@@ -156,7 +173,7 @@ def redact_record(request: Request, record_id: str):
         store.save("mask-copy", "ok", data["fields"], data["result"], data["id"])
     except DomainError as exc:
         return TEMPLATES.TemplateResponse(request, "mask_record.html", {
-            "rec": rec, "pages": _preview_pages(rec), "error": str(exc),
+            "rec": rec, "pages": _preview_pages(rec), "output_pages": [], "error": str(exc),
         }, status_code=400)
     return RedirectResponse(f"/app/records/{data['id']}", status_code=303)
 
@@ -218,13 +235,9 @@ def record_detail(request: Request, record_id: str):
     if rec is None:
         return PlainTextResponse("记录不存在", status_code=404)
     template = "mask_record.html" if rec["result"].get("kind") in {"mask-preview", "mask-copy"} else "record.html"
-    pages = []
-    preview = rec["result"].get("preview", {})
-    all_boxes = preview.get("boxes", {})
-    for page in preview.get("pages", []):
-        boxes = all_boxes.get(str(page["number"]), all_boxes.get(page["number"], []))
-        pages.append({**page, "boxes": boxes})
-    return TEMPLATES.TemplateResponse(request, template, {"rec": rec, "pages": pages, "error": None})
+    pages = _preview_pages(rec)
+    output_pages = rec["result"].get("output_preview", {}).get("pages", [])
+    return TEMPLATES.TemplateResponse(request, template, {"rec": rec, "pages": pages, "output_pages": output_pages, "error": None})
 
 
 def _markdown(rec: dict[str, Any]) -> str:

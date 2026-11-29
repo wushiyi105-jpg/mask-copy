@@ -1,0 +1,22 @@
+{
+  "0e22c04bc7cc #saveBoxes": {
+    "width": 320,
+    "height": 48
+  },
+  "0e22c04bc7cc #prevPage": {
+    "width": 157,
+    "height": 44
+  },
+  "0e22c04bc7cc #nextPage": {
+    "width": 157,
+    "height": 44
+  },
+  "0e22c04bc7cc #exportBtn": {
+    "width": 319,
+    "height": 48
+  },
+  "38b0d5301c66 a.btn[href$=\"download.pdf\"]": {
+    "width": 319,
+    "height": 48
+  }
+}

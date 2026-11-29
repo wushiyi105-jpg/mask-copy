@@ -36,17 +36,18 @@ def test_full_pdf_preview_and_redact_flow(tmp_path):
     url = response.headers["location"]
     detail = client.get(url)
     assert detail.status_code == 200
-    assert "框位与覆盖预览" in detail.text
-    assert "第 1 页" in detail.text
-    assert "待确认" in detail.text
+    assert "在页面上拖出遮挡范围" in detail.text
+    assert "第 1 / 4 页" in detail.text
+    assert "旋转页内部编号" in detail.text
 
     redacted = client.post(url + "/redact", follow_redirects=False)
     assert redacted.status_code == 303, redacted.text
     final_url = redacted.headers["location"]
     final = client.get(final_url)
     assert final.status_code == 200
-    assert "下载 masked-copy.pdf" in final.text
-    assert "文本层" in final.text
+    assert "原稿与成品对照" in final.text
+    assert "成品页图" in final.text
+    assert "输出附件" in final.text
 
     download = client.get(final_url + "/download.pdf")
     assert download.status_code == 200
@@ -55,8 +56,34 @@ def test_full_pdf_preview_and_redact_flow(tmp_path):
     out.write_bytes(download.content)
     assert out.stat().st_size > 0
     assert pdf.extract_text(out).strip() == ""
+    assert pdf.document_info(out)["attachments"] == []
     assert client.get(final_url + ".csv").status_code == 200
     assert client.get(final_url + ".md").status_code == 200
+
+
+def test_empty_boxes_open_editor_and_save(tmp_path):
+    client = TestClient(app)
+    response = _upload(client, "")
+    assert response.status_code == 303, response.text
+    url = response.headers["location"]
+    detail = client.get(url)
+    assert detail.status_code == 200
+    assert "本页还没有框" in detail.text
+    saved = client.post(url + "/boxes", data={"boxes": PRODUCT["sample"]["boxes"]}, follow_redirects=False)
+    assert saved.status_code == 303, saved.text
+    after = client.get(url)
+    assert after.status_code == 200
+    assert "6 个框" in after.text
+    assert "旋转页内部编号" in after.text
+
+
+def test_pages_without_boxes_block_export():
+    client = TestClient(app)
+    boxes = "page,label,x,y,w,h,ok\n1,姓名,60,170,230,28,yes"
+    url = _upload(client, boxes).headers["location"]
+    response = client.post(url + "/redact", follow_redirects=False)
+    assert response.status_code == 400
+    assert "还有页面没有框" in response.text
 
 
 def test_unconfirmed_box_blocks_redact():
