@@ -1,4 +1,30 @@
-# UI 证据 · v0.1.10
+# UI 证据 · v0.1.11
+
+## v0.1.11 手机触控平移（同提交）
+
+截图由 Playwright 驱动本机 Chrome，访问 `127.0.0.1:8036` 的真实服务产生；输入是 `static/samples/mask-sample.pdf` 的 4 页真实文字层 PDF，编辑记录 `02f5aaa35101`，导出 `1b535f0b646a`。这一组专门证明手机 160% 缩放下的「平移／画框」切换、触控横移、新增框保存回访与导出；完整数值见 `assets/evidence/mask-copy-v0.1.11-pan.json` 和 `docs/V0.1.11-VERIFICATION.md`。
+
+| 类别 | 文件 | 尺寸 | 内容 |
+| --- | --- | --- | --- |
+| 模式 | `mask-copy-v0.1.11-mobile-mode-390.png` | 390×1200 | 390 宽默认平移；工具栏「画框／平移」两个按钮，平移 active，提示不会新增框 |
+| 缩放左端 | `mask-copy-v0.1.11-zoom-390-160-left.png` | 390×1200 | 390 宽 160%，`scrollLeft=0`，frame 464px 左缘对齐内容区 |
+| 缩放右端 | `mask-copy-v0.1.11-zoom-390-160-right.png` | 390×1200 | 390 宽 160%，单指触控后 `scrollLeft=174`，右缘对齐内容区 |
+| 缩放左端 | `mask-copy-v0.1.11-zoom-360-160-left.png` | 360×1200 | 360 宽 160%，`scrollLeft=0`，frame 416px |
+| 缩放右端 | `mask-copy-v0.1.11-zoom-360-160-right.png` | 360×1200 | 360 宽 160%，单指触控后 `scrollLeft=156` |
+| 模式 | `mask-copy-v0.1.11-mobile-draw-mode-390.png` | 390×1200 | 切到「画框」，画框 active，准备在右侧新增 |
+| 新增框 | `mask-copy-v0.1.11-mobile-added-box-390.png` | 390×1200 | 第 1 页新增 `右侧空白` 430/600/70/24，8 框，保存前导出被拦住 |
+| 回访 | `mask-copy-v0.1.11-mobile-reopen-390.png` | 390×1200 | 保存返回 303 后直接回访，8/8 已确认，默认仍是平移 |
+| 成品 | `mask-copy-v0.1.11-mobile-final-390.png` | 390×1200 | 成品页 `1b535f0b646a`，4 页、输出附件 0，可下载 PDF/CSV/Markdown |
+
+- 390 宽：`maxScrollLeft=174`，一次 16 点触控从 x=335 到 x=55，`scrollLeft` 0→174，框数 7→7；右端 frame 右缘 340、内容右缘 341。
+- 360 宽：`maxScrollLeft=156`，一次 16 点触控从 x=305 到 x=55，`scrollLeft` 0→156，框数 7→7；右端 frame 右缘 310、内容右缘 311。
+- 新增框保存后回访坐标仍为 `430/600/70/24`，`confirmed=true`；导出 PDF 205857 bytes、SHA-256 `560ebd6330808fa4a29cd68b6c0e103c4a9393d6136b534dcb54e25c53df2f67`；CSV 286 bytes、SHA-256 `ad35e1660ed9911366cd5fe837ea60b918e17aaf70e2d97b63b7e4405e832619`。
+- 录屏 `assets/evidence/videos/mask-copy-v0.1.11-mobile-pan.webm`：390×1200、13.2s、1256816 bytes、SHA-256 `588ac56e9186c91907f00d8b165d66bc8ac8902e0e9f96400f830e4adb749e7c`。
+- 截图包 [Release 下载](https://github.com/wushiyi105-jpg/mask-copy/releases/download/v0.1.11/mask-copy-v0.1.11-mobile-screenshots.zip)：9 张、382071 bytes、SHA-256 `6e4c9fc9e6fb81595436048caecd65cfbbacc349cb196f5519fd2b1017f80c0a`。
+
+## v0.1.10 历史证据
+
+以下保留 v0.1.10 同提交的桌面/手机完整流程，作为 v0.1.11 未改动部分的既有复核材料；v0.1.10 的 tag/Release 不移动。
 
 本记录是 Mask Copy v0.1.10 同提交的浏览器与成品证据。截图由 Playwright 驱动本机 Chrome，访问 `127.0.0.1:8034` 的真实服务产生；输入是 `static/samples/mask-sample.pdf` 的 4 页真实文字层 PDF，框由页面点击、`N`、添加框按钮和坐标输入写入，不是静态样张。
 

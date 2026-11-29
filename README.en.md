@@ -5,7 +5,7 @@
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)]()
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
-![Mask Copy v0.1.10 from workbench to output](assets/demo.gif)
+![Mask Copy v0.1.10 desktop flow (v0.1.11 touch evidence below)](assets/demo.gif)
 
 Draw every redaction box on the real page before a PDF leaves your machine.
 
@@ -13,7 +13,7 @@ Mask Copy is a local PDF redaction workbench. Upload a text-layer PDF, draw boxe
 
 ## What it does
 
-- **Draw on the actual page**: the PDF page image is the editor canvas. Mouse or touch draws a box; desktop also supports click-to-add, `N`, the “Add box” button, arrow-key move, `Shift` + arrows resize, Enter to expand, and PageUp/PageDown to turn pages.
+- **Draw on the actual page**: the PDF page image is the editor canvas. Mobile defaults to **Pan**, so one-finger drags move a 160%-wide page and never add a box; switch to **Draw** before masking. Desktop defaults to **Draw**. Mouse or touch draws a box; desktop also supports click-to-add, `N`, the “Add box” button, arrow-key move, `Shift` + arrows resize, Enter to expand, and PageUp/PageDown to turn pages.
 - **Per-page confirmation**: every page needs at least one box, and every box must be confirmed. A missing page or unconfirmed box disables export in the UI and returns HTTP 400 from the server.
 - **Rotated pages stay readable where they should**: the sample includes a real `/Rotate 90` page. The box covers the vertical code column while the page title remains visible.
 - **Export is a rebuild, not an overlay**: each page is rerendered as a page-image PDF. Text, hidden text, embedded attachments, and source document metadata fields do not enter the copy. A second extraction of text and attachments plus a metadata-allowlist check runs before delivery.
@@ -44,10 +44,12 @@ The image exposes 8000 and the command matches the server default. CI builds the
 ### Sample evidence
 
 - Source `static/samples/mask-sample.pdf`: 4 pages, 3863 bytes, SHA-256 `7c17914b57f4553fb05d9ebf4969db36c08a42c5db7d50c4727e448bc36b4af6`; text layer, white hidden text, `/Rotate 90` page, and `settlement.csv` attachment.
-- Desktop box CSV `assets/mask-copy-boxes-v0.1.10.csv`: 8 boxes, 295 bytes, SHA-256 `bf2ac91ab0f22fc5c423fb0c8822815a690b44dd2dcd18925a90e4d501cfaa63`. Page 1 has name, identity number, bank account, and blank note; page 2 has contact and phone; page 3 has the rotated-page code; page 4 has the attachment caption.
-- Desktop output `assets/mask-copy-masked-v0.1.10.pdf`: 206450 bytes, SHA-256 `7b7f2cc7e6933cd09a6b3b86435812ffdbc212ec9da8fb253497776fd64503cc`; 4 image pages, stripped text 0, attachments 0, source metadata fields not inherited.
-- Mobile output downloaded from the history record `8649cfc3ec2f`: `assets/mask-copy-masked-v0.1.10-mobile.pdf`, 205318 bytes, SHA-256 `9c6ff4640a1eadbe5059ca313b6249ecc2fea759570980f4f191b0b7dd92dd1a`; 7 boxes covering name, identity number, bank account, contact, phone, rotated code, and attachment caption.
-- Desktop editor record `82a6669d8181`, output record `830d8d463d69`; mobile editor record `da1189be9bd7`, output record `8649cfc3ec2f`. The page title remains visible on the rotated page; non-target labels remain visible.
+- v0.1.11 mobile output `assets/mask-copy-masked-v0.1.11-mobile.pdf`: 205857 bytes, SHA-256 `560ebd6330808fa4a29cd68b6c0e103c4a9393d6136b534dcb54e25c53df2f67`; 4 image pages and 8 boxes, including the new page-1 `右侧空白` box at 430/600/70/24.
+- v0.1.11 mobile box CSV `assets/mask-copy-boxes-v0.1.11-mobile.csv`: 286 bytes, SHA-256 `ad35e1660ed9911366cd5fe837ea60b918e17aaf70e2d97b63b7e4405e832619`; 8 rows, all `yes`.
+- v0.1.10 desktop box CSV `assets/mask-copy-boxes-v0.1.10.csv`: 8 boxes, 295 bytes, SHA-256 `bf2ac91ab0f22fc5c423fb0c8822815a690b44dd2dcd18925a90e4d501cfaa63`. Page 1 has name, identity number, bank account, and blank note; page 2 has contact and phone; page 3 has the rotated-page code; page 4 has the attachment caption.
+- v0.1.10 desktop output `assets/mask-copy-masked-v0.1.10.pdf`: 206450 bytes, SHA-256 `7b7f2cc7e6933cd09a6b3b86435812ffdbc212ec9da8fb253497776fd64503cc`; 4 image pages, stripped text 0, attachments 0, source metadata fields not inherited.
+- v0.1.10 mobile output downloaded from the history record `8649cfc3ec2f`: `assets/mask-copy-masked-v0.1.10-mobile.pdf`, 205318 bytes, SHA-256 `9c6ff4640a1eadbe5059ca313b6249ecc2fea759570980f4f191b0b7dd92dd1a`; 7 boxes covering name, identity number, bank account, contact, phone, rotated code, and attachment caption.
+- Records: desktop editor `82a6669d8181` → output `830d8d463d69`; mobile editor `da1189be9bd7` → output `8649cfc3ec2f`; v0.1.11 touch record `02f5aaa35101` → output `1b535f0b646a`. The page title remains visible on the rotated page; non-target labels remain visible.
 
 ## Why not ask a general model
 
@@ -169,7 +171,7 @@ mask-copy/
 ├── scripts/           make_sample_pdf.py  legacy_snapshot.py  check_legacy_db.py
 ├── tests/             25 tests + v0.1.2/v0.1.4/v0.1.7 fixtures
 ├── assets/            assets/demo.gif, output PDFs, box CSVs, shots/, evidence/
-├── docs/              PAGES, UI-EVIDENCE, PIXEL-METRIC, V0.1.10-VERIFICATION, RELEASE-EVIDENCE-v0.1.10
+├── docs/              PAGES, UI-EVIDENCE, PIXEL-METRIC, V0.1.11-VERIFICATION, RELEASE-EVIDENCE-v0.1.11
 ├── README.md / README.en.md / SECURITY.md / CONTRIBUTING.md / CODE_OF_CONDUCT.md
 ├── Dockerfile / .dockerignore
 └── .github/workflows/test.yml
@@ -185,7 +187,7 @@ mask-copy/
 - **Old database regression**: v0.1.2 and v0.1.4 fixtures are snapshotted, upgraded, and compared in CI; an empty database upgrade is also kept.
 - **Container**: the CI `docker` job builds and probes `/app`; not re-run locally because Docker is absent.
 - **Real users and scale**: no real-user trial, 30-page stress test, or real model-key validation; no claim that 85/100 or UI 24/30 has been signed off.
-- **Release**: [v0.1.10](https://github.com/wushiyi105-jpg/mask-copy/releases/tag/v0.1.10) (ID `462298071`, 17 assets). Per-asset digests, tag objects and CI are in `docs/RELEASE-EVIDENCE-v0.1.10.md`; the v0.1.9 tag/Release stay untouched.
+- **Release**: [v0.1.11](https://github.com/wushiyi105-jpg/mask-copy/releases/tag/v0.1.11) (ID `462328815`, 11 new/changed assets; v0.1.10's 17 unchanged assets remain in that Release). Per-asset digests, tag objects and CI are in `docs/RELEASE-EVIDENCE-v0.1.11.md`; the v0.1.9 and v0.1.10 tags/Releases stay untouched.
 
 ## Container verification
 
@@ -193,7 +195,31 @@ The Dockerfile uses `python:3.11-slim`, copies `uv` from `ghcr.io/astral-sh/uv`,
 
 ## UI evidence
 
-These are real screenshots from Playwright driving local Chrome against the running service, not mockups. All are from the same v0.1.10 build:
+### v0.1.11 mobile touch pan
+
+These screenshots come from the same Playwright + Chrome run against `127.0.0.1:8036`: editor record `02f5aaa35101`, output `1b535f0b646a`. Mobile defaults to Pan; the two 44px mode buttons are explicit. At 160% a real CDP touch trace moves from the page's left edge to the right while the box count stays at 7; the test then switches to Draw, adds an eighth box, saves, reopens, and exports.
+
+![Default Pan mode at 390](assets/shots/mask-copy-v0.1.11-mobile-mode-390.png)
+
+![390 at 160%, left edge](assets/shots/mask-copy-v0.1.11-zoom-390-160-left.png)
+
+![390 at 160%, right edge](assets/shots/mask-copy-v0.1.11-zoom-390-160-right.png)
+
+![360 at 160%, left edge](assets/shots/mask-copy-v0.1.11-zoom-360-160-left.png)
+
+![360 at 160%, right edge](assets/shots/mask-copy-v0.1.11-zoom-360-160-right.png)
+
+![New right-side blank box at 390](assets/shots/mask-copy-v0.1.11-mobile-added-box-390.png)
+
+- 390 width: `scrollLeft` 0→174 (`maxScrollLeft=174`) over a 16-point touch trace; boxes 7→7; right-edge frame 340, content edge 341.
+- 360 width: `scrollLeft` 0→156 (`maxScrollLeft=156`) over a 16-point touch trace; boxes 7→7; right-edge frame 310, content edge 311.
+- In Pan mode `frame.pointerdown` returns immediately: no pointer capture and no new box. `touch-action:pan-x pan-y` lets the browser perform the native scroll.
+- New `右侧空白` box 430/600/70/24; save POST returns 303; reopening still shows 8 boxes and identical coordinates; export produces a 4-page PDF and an 8-row CSV.
+- Evidence with per-image hashes: `assets/evidence/mask-copy-v0.1.11-pan.json`; recording `assets/evidence/videos/mask-copy-v0.1.11-mobile-pan.webm` (13.2s, 390×1200); [screenshot ZIP](https://github.com/wushiyi105-jpg/mask-copy/releases/download/v0.1.11/mask-copy-v0.1.11-mobile-screenshots.zip) 382071 bytes, SHA-256 `6e4c9fc9e6fb81595436048caecd65cfbbacc349cb196f5519fd2b1017f80c0a`. Details: `docs/V0.1.11-VERIFICATION.md`.
+
+### v0.1.10 desktop history
+
+These are real screenshots from Playwright driving local Chrome against the running service, not mockups. All are from the same v0.1.10 build and remain as prior verification for unchanged behavior:
 
 ![Workbench 1280](assets/shots/mask-copy-v0.1.10-workbench-1280.png)
 

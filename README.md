@@ -5,7 +5,7 @@
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)]()
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
-![Mask Copy v0.1.10 工作台到成品](assets/demo.gif)
+![Mask Copy v0.1.10 桌面流程（v0.1.11 手机触控证据见下文）](assets/demo.gif)
 
 发出 PDF 之前，先在真实页面上看见每一块遮挡，再交付一份能复核的副本。
 
@@ -13,7 +13,7 @@ Mask Copy 是一个本地 PDF 遮挡台：上传带文字层的 PDF，在页面�
 
 ## 功能特性
 
-- **在真实页面上画框**：PDF 页图直接铺在编辑器里，鼠标或手指拖框；桌面还支持点页加框、`N`、添加框按钮、方向键移动、`Shift` + 方向键改大小、Enter 展开、PageUp/PageDown 翻页。坐标输入与页面拖动改同一组值。
+- **在真实页面上画框**：PDF 页图直接铺在编辑器里。手机默认「平移」，单指拖动查看 160% 宽页且不新增框；要遮字先切「画框」。桌面默认「画框」，鼠标或手指拖框；桌面还支持点页加框、`N`、添加框按钮、方向键移动、`Shift` + 方向键改大小、Enter 展开、PageUp/PageDown 翻页。坐标输入与页面拖动改同一组值。
 - **逐页确认，空页拦住**：每页至少一个框，所有框都确认才能导出；UI 按钮禁用，服务端也返回 400。只保存第 1 页时，2–4 页空页会明确列在待处理里。
 - **旋转页与非目标文字分开**：样例第 3 页是真正的 `/Rotate 90` 页面；框只盖竖排代码列，页标题 `ROTATED PAGE · INTERNAL COPY` 完整保留。
 - **导出是重建，不是覆盖**：每页重新渲染为图像层 PDF，文字层、隐藏文字、嵌入附件和源文档元数据字段都不进入副本；再抽取一次文本、读取附件、检查元数据白名单做交付前复核。
@@ -45,11 +45,13 @@ docker run --rm -p 127.0.0.1:8000:8000 mask-copy
 ### 真实样例
 
 - 源 PDF `static/samples/mask-sample.pdf`：4 页、3863 bytes、SHA-256 `7c17914b57f4553fb05d9ebf4969db36c08a42c5db7d50c4727e448bc36b4af6`；含文字层、白色隐藏文字、`/Rotate 90` 旋转页和 `settlement.csv` 附件。
-- 桌面框 `assets/mask-copy-boxes-v0.1.10.csv`：8 个框、295 bytes、SHA-256 `bf2ac91ab0f22fc5c423fb0c8822815a690b44dd2dcd18925a90e4d501cfaa63`。第 1 页姓名/证件号/银行账号/空白备注，第 2 页联系人/电话，第 3 页旋转页内部编号，第 4 页附件说明。
-- 桌面成品 `assets/mask-copy-masked-v0.1.10.pdf`：206450 bytes、SHA-256 `7b7f2cc7e6933cd09a6b3b86435812ffdbc212ec9da8fb253497776fd64503cc`；4 页图像层、strip 后文本 0 字符、附件 0、源文档元数据字段未继承。
-- 手机成品 `assets/mask-copy-masked-v0.1.10-mobile.pdf`：205318 bytes、SHA-256 `9c6ff4640a1eadbe5059ca313b6249ecc2fea759570980f4f191b0b7dd92dd1a`；7 个框覆盖姓名、证件号、银行账号、联系人、电话、旋转页代码、附件说明。它是从历史列表 `8649cfc3ec2f` 成品页实际下载的，不是桌面成品改名。
-- 手机框 `assets/mask-copy-boxes-v0.1.10-mobile.csv`：252 bytes、SHA-256 `0bbd2e3254dafe9938bec9fb41770966bed51799bc000f4316d6f2a0f5f79e3d`；7 行数据全部 `yes`。
-- 记录：桌面编辑器 `82a6669d8181` → 成品 `830d8d463d69`；手机编辑器 `da1189be9bd7` → 成品 `8649cfc3ec2f`。
+- v0.1.11 手机成品 `assets/mask-copy-masked-v0.1.11-mobile.pdf`：205857 bytes、SHA-256 `560ebd6330808fa4a29cd68b6c0e103c4a9393d6136b534dcb54e25c53df2f67`；4 页图像层、8 个框，新增框是第 1 页右侧 `右侧空白` 430/600/70/24。
+- v0.1.11 手机框 `assets/mask-copy-boxes-v0.1.11-mobile.csv`：286 bytes、SHA-256 `ad35e1660ed9911366cd5fe837ea60b918e17aaf70e2d97b63b7e4405e832619`；8 行数据全部 `yes`。
+- v0.1.10 桌面框 `assets/mask-copy-boxes-v0.1.10.csv`：8 个框、295 bytes、SHA-256 `bf2ac91ab0f22fc5c423fb0c8822815a690b44dd2dcd18925a90e4d501cfaa63`。第 1 页姓名/证件号/银行账号/空白备注，第 2 页联系人/电话，第 3 页旋转页内部编号，第 4 页附件说明。
+- v0.1.10 桌面成品 `assets/mask-copy-masked-v0.1.10.pdf`：206450 bytes、SHA-256 `7b7f2cc7e6933cd09a6b3b86435812ffdbc212ec9da8fb253497776fd64503cc`；4 页图像层、strip 后文本 0 字符、附件 0、源文档元数据字段未继承。
+- v0.1.10 手机成品 `assets/mask-copy-masked-v0.1.10-mobile.pdf`：205318 bytes、SHA-256 `9c6ff4640a1eadbe5059ca313b6249ecc2fea759570980f4f191b0b7dd92dd1a`；7 个框覆盖姓名、证件号、银行账号、联系人、电话、旋转页代码、附件说明。它是从历史列表 `8649cfc3ec2f` 成品页实际下载的，不是桌面成品改名。
+- v0.1.10 手机框 `assets/mask-copy-boxes-v0.1.10-mobile.csv`：252 bytes、SHA-256 `0bbd2e3254dafe9938bec9fb41770966bed51799bc000f4316d6f2a0f5f79e3d`；7 行数据全部 `yes`。
+- 记录：桌面编辑器 `82a6669d8181` → 成品 `830d8d463d69`；手机编辑器 `da1189be9bd7` → 成品 `8649cfc3ec2f`。v0.1.11 触控记录 `02f5aaa35101` → 成品 `1b535f0b646a`。
 - 第 1 页证件号被黑条覆盖；第 3 页标题完整、代码被盖。框位避开标签行，保留姓名、证件号、银行账号等非目标标签。
 
 ## 为什么不用通用大模型直接问
@@ -178,7 +180,7 @@ mask-copy/
 ├── scripts/           make_sample_pdf.py  legacy_snapshot.py  check_legacy_db.py
 ├── tests/             25 条 + v0.1.2/v0.1.4/v0.1.7 fixtures
 ├── assets/            工作台 GIF、成品 PDF、框 CSV、shots/、evidence/
-├── docs/              PAGES、UI-EVIDENCE、PIXEL-METRIC、V0.1.10-VERIFICATION、RELEASE-EVIDENCE-v0.1.10
+├── docs/              PAGES、UI-EVIDENCE、PIXEL-METRIC、V0.1.11-VERIFICATION、RELEASE-EVIDENCE-v0.1.11
 ├── README.md / README.en.md / SECURITY.md / CONTRIBUTING.md / CODE_OF_CONDUCT.md
 ├── Dockerfile / .dockerignore
 └── .github/workflows/test.yml
@@ -194,7 +196,7 @@ mask-copy/
 - **旧库回归**：v0.1.2 / v0.1.4 两套 fixture 在 CI 里先快照、再 `alembic upgrade head`、再逐条比对记录和下载 SHA；空库升级同样保留，检查输出进入工件。
 - **容器**：CI `docker` job 构建镜像并探活 `/app`；本机无 Docker，未本地重复。
 - **真实用户与规模**：未做真实用户试用、30 页大文件压测和真实模型 Key 验证；不宣称 85/100 或 UI 24/30 已签收。
-- **发布**：[v0.1.10 Release](https://github.com/wushiyi105-jpg/mask-copy/releases/tag/v0.1.10)（ID `462298071`，17 个资产）。逐件 digest、tag 对象和 CI 见 `docs/RELEASE-EVIDENCE-v0.1.10.md`；v0.1.9 tag/Release 保持不动。
+- **发布**：[v0.1.11 Release](https://github.com/wushiyi105-jpg/mask-copy/releases/tag/v0.1.11)（ID `462328815`，11 个新增/变更资产；v0.1.10 的 17 个未变资产保留在原 Release）。逐件 digest、tag 对象和 CI 见 `docs/RELEASE-EVIDENCE-v0.1.11.md`；v0.1.9、v0.1.10 的 tag/Release 均保持不动。
 
 ## 容器验证
 
@@ -202,7 +204,31 @@ Dockerfile 使用 `python:3.11-slim`，从 `ghcr.io/astral-sh/uv` 复制 `uv`，
 
 ## 界面证据
 
-以下为本机 Playwright + Chrome 无头驱动真实服务的截图，不是效果图；同一提交的 v0.1.10：
+### v0.1.11 手机触控平移
+
+以下截图来自同一次 Playwright + Chrome 实测，服务 `127.0.0.1:8036`，编辑记录 `02f5aaa35101`，成品 `1b535f0b646a`。默认是平移模式，两个 44px 模式按钮明确分开；160% 下用真实 CDP 触控轨迹从页图左端滚到右端，框数保持 7；再切回画框新增第 8 框，保存回访后导出。
+
+![默认平移模式 390](assets/shots/mask-copy-v0.1.11-mobile-mode-390.png)
+
+![390 宽 160% 左端](assets/shots/mask-copy-v0.1.11-zoom-390-160-left.png)
+
+![390 宽 160% 右端](assets/shots/mask-copy-v0.1.11-zoom-390-160-right.png)
+
+![360 宽 160% 左端](assets/shots/mask-copy-v0.1.11-zoom-360-160-left.png)
+
+![360 宽 160% 右端](assets/shots/mask-copy-v0.1.11-zoom-360-160-right.png)
+
+![390 宽新增右侧空白框](assets/shots/mask-copy-v0.1.11-mobile-added-box-390.png)
+
+- 390 宽：`scrollLeft` 0→174（`maxScrollLeft=174`），16 点触控，框数 7→7；右端 frame 右缘 340、内容右缘 341。
+- 360 宽：`scrollLeft` 0→156（`maxScrollLeft=156`），16 点触控，框数 7→7；右端 frame 右缘 310、内容右缘 311。
+- 平移模式下 `frame.pointerdown` 直接返回，不捕获指针、不新增框；触屏由 `touch-action:pan-x pan-y` 走原生滚动。
+- 新增框 `右侧空白` 430/600/70/24，保存 POST 返回 303；回访仍为 8 框且坐标不变，导出 4 页 PDF/8 行 CSV。
+- 证据与逐张 hash：`assets/evidence/mask-copy-v0.1.11-pan.json`；录屏 `assets/evidence/videos/mask-copy-v0.1.11-mobile-pan.webm`（13.2s、390×1200）；[截图包](https://github.com/wushiyi105-jpg/mask-copy/releases/download/v0.1.11/mask-copy-v0.1.11-mobile-screenshots.zip) 9 张、382071 bytes、SHA-256 `6e4c9fc9e6fb81595436048caecd65cfbbacc349cb196f5519fd2b1017f80c0a`，完整值见 `docs/V0.1.11-VERIFICATION.md`。
+
+### v0.1.10 桌面历史
+
+以下为本机 Playwright + Chrome 无头驱动真实服务的截图，不是效果图；同一提交的 v0.1.10，保留作未改动部分的既有复核：
 
 ![工作台上传 1280](assets/shots/mask-copy-v0.1.10-workbench-1280.png)
 

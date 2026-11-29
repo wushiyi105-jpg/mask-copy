@@ -4,8 +4,8 @@
 
 | Version | Supported |
 | --- | --- |
-| 0.1.10 | Yes |
-| 0.1.8 and earlier | No |
+| 0.1.11 | Yes |
+| 0.1.10 and earlier | No |
 
 Security fixes land in the current 0.1.x release. Published tags and GitHub Releases are immutable; a fix gets a new version rather than a moved tag.
 

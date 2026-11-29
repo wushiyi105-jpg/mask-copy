@@ -1,0 +1,586 @@
+{
+  "version": "0.1.11",
+  "widths": {
+    "390": {
+      "left": {
+        "viewportWidth": 390,
+        "zoom": "160",
+        "scrollLeft": 0,
+        "maxScrollLeft": 174,
+        "stage": {
+          "left": 35,
+          "right": 355,
+          "width": 320,
+          "top": 914.359375,
+          "bottom": 1600.96875
+        },
+        "contentLeft": 49,
+        "contentRight": 341,
+        "frameLeft": 50,
+        "frameRight": 514,
+        "frameWidth": 464,
+        "mode": "pan",
+        "panPressed": "true",
+        "drawPressed": "false",
+        "boxRowsOnPage": 3,
+        "totalBoxes": 7
+      },
+      "right": {
+        "viewportWidth": 390,
+        "zoom": "160",
+        "scrollLeft": 174,
+        "maxScrollLeft": 174,
+        "stage": {
+          "left": 35,
+          "right": 355,
+          "width": 320,
+          "top": 914.359375,
+          "bottom": 1600.96875
+        },
+        "contentLeft": 49,
+        "contentRight": 341,
+        "frameLeft": -124,
+        "frameRight": 340,
+        "frameWidth": 464,
+        "mode": "pan",
+        "panPressed": "true",
+        "drawPressed": "false",
+        "boxRowsOnPage": 3,
+        "totalBoxes": 7
+      },
+      "swipes": [
+        {
+          "before": {
+            "viewportWidth": 390,
+            "zoom": "160",
+            "scrollLeft": 0,
+            "maxScrollLeft": 174,
+            "stage": {
+              "left": 35,
+              "right": 355,
+              "width": 320,
+              "top": 914.359375,
+              "bottom": 1600.96875
+            },
+            "contentLeft": 49,
+            "contentRight": 341,
+            "frameLeft": 50,
+            "frameRight": 514,
+            "frameWidth": 464,
+            "mode": "pan",
+            "panPressed": "true",
+            "drawPressed": "false",
+            "boxRowsOnPage": 3,
+            "totalBoxes": 7
+          },
+          "after": {
+            "viewportWidth": 390,
+            "zoom": "160",
+            "scrollLeft": 174,
+            "maxScrollLeft": 174,
+            "stage": {
+              "left": 35,
+              "right": 355,
+              "width": 320,
+              "top": 914.359375,
+              "bottom": 1600.96875
+            },
+            "contentLeft": 49,
+            "contentRight": 341,
+            "frameLeft": -124,
+            "frameRight": 340,
+            "frameWidth": 464,
+            "mode": "pan",
+            "panPressed": "true",
+            "drawPressed": "false",
+            "boxRowsOnPage": 3,
+            "totalBoxes": 7
+          },
+          "trace": [
+            {
+              "type": "touchStart",
+              "x": 335,
+              "y": 1120,
+              "t": 13
+            },
+            {
+              "type": "touchMove",
+              "x": 315.0,
+              "y": 1120,
+              "t": 45
+            },
+            {
+              "type": "touchMove",
+              "x": 295.0,
+              "y": 1120,
+              "t": 94
+            },
+            {
+              "type": "touchMove",
+              "x": 275.0,
+              "y": 1120,
+              "t": 144
+            },
+            {
+              "type": "touchMove",
+              "x": 255.0,
+              "y": 1120,
+              "t": 194
+            },
+            {
+              "type": "touchMove",
+              "x": 235.0,
+              "y": 1120,
+              "t": 228
+            },
+            {
+              "type": "touchMove",
+              "x": 215.0,
+              "y": 1120,
+              "t": 278
+            },
+            {
+              "type": "touchMove",
+              "x": 195.0,
+              "y": 1120,
+              "t": 328
+            },
+            {
+              "type": "touchMove",
+              "x": 175.0,
+              "y": 1120,
+              "t": 378
+            },
+            {
+              "type": "touchMove",
+              "x": 155.0,
+              "y": 1120,
+              "t": 415
+            },
+            {
+              "type": "touchMove",
+              "x": 135.0,
+              "y": 1120,
+              "t": 461
+            },
+            {
+              "type": "touchMove",
+              "x": 115.0,
+              "y": 1120,
+              "t": 512
+            },
+            {
+              "type": "touchMove",
+              "x": 95.0,
+              "y": 1120,
+              "t": 562
+            },
+            {
+              "type": "touchMove",
+              "x": 75.0,
+              "y": 1120,
+              "t": 623
+            },
+            {
+              "type": "touchMove",
+              "x": 55.0,
+              "y": 1120,
+              "t": 664
+            },
+            {
+              "type": "touchEnd",
+              "x": 55,
+              "y": 1120,
+              "t": 712
+            }
+          ],
+          "start_x": 335,
+          "end_x": 55,
+          "y": 1120
+        }
+      ],
+      "maxScrollLeft": 174,
+      "box_count_before": 7,
+      "box_count_after": 7
+    },
+    "360": {
+      "left": {
+        "viewportWidth": 360,
+        "zoom": "160",
+        "scrollLeft": 0,
+        "maxScrollLeft": 156,
+        "stage": {
+          "left": 35,
+          "right": 325,
+          "width": 290,
+          "top": 1086.453125,
+          "bottom": 1705.140625
+        },
+        "contentLeft": 49,
+        "contentRight": 311,
+        "frameLeft": 50,
+        "frameRight": 466,
+        "frameWidth": 416,
+        "mode": "pan",
+        "panPressed": "true",
+        "drawPressed": "false",
+        "boxRowsOnPage": 3,
+        "totalBoxes": 7
+      },
+      "right": {
+        "viewportWidth": 360,
+        "zoom": "160",
+        "scrollLeft": 156,
+        "maxScrollLeft": 156,
+        "stage": {
+          "left": 35,
+          "right": 325,
+          "width": 290,
+          "top": 1086.453125,
+          "bottom": 1705.140625
+        },
+        "contentLeft": 49,
+        "contentRight": 311,
+        "frameLeft": -106,
+        "frameRight": 310,
+        "frameWidth": 416,
+        "mode": "pan",
+        "panPressed": "true",
+        "drawPressed": "false",
+        "boxRowsOnPage": 3,
+        "totalBoxes": 7
+      },
+      "swipes": [
+        {
+          "before": {
+            "viewportWidth": 360,
+            "zoom": "160",
+            "scrollLeft": 0,
+            "maxScrollLeft": 156,
+            "stage": {
+              "left": 35,
+              "right": 325,
+              "width": 290,
+              "top": 1086.453125,
+              "bottom": 1705.140625
+            },
+            "contentLeft": 49,
+            "contentRight": 311,
+            "frameLeft": 50,
+            "frameRight": 466,
+            "frameWidth": 416,
+            "mode": "pan",
+            "panPressed": "true",
+            "drawPressed": "false",
+            "boxRowsOnPage": 3,
+            "totalBoxes": 7
+          },
+          "after": {
+            "viewportWidth": 360,
+            "zoom": "160",
+            "scrollLeft": 156,
+            "maxScrollLeft": 156,
+            "stage": {
+              "left": 35,
+              "right": 325,
+              "width": 290,
+              "top": 1086.453125,
+              "bottom": 1705.140625
+            },
+            "contentLeft": 49,
+            "contentRight": 311,
+            "frameLeft": -106,
+            "frameRight": 310,
+            "frameWidth": 416,
+            "mode": "pan",
+            "panPressed": "true",
+            "drawPressed": "false",
+            "boxRowsOnPage": 3,
+            "totalBoxes": 7
+          },
+          "trace": [
+            {
+              "type": "touchStart",
+              "x": 305,
+              "y": 1120,
+              "t": 5
+            },
+            {
+              "type": "touchMove",
+              "x": 287.1,
+              "y": 1120,
+              "t": 38
+            },
+            {
+              "type": "touchMove",
+              "x": 269.3,
+              "y": 1120,
+              "t": 88
+            },
+            {
+              "type": "touchMove",
+              "x": 251.4,
+              "y": 1120,
+              "t": 138
+            },
+            {
+              "type": "touchMove",
+              "x": 233.6,
+              "y": 1120,
+              "t": 189
+            },
+            {
+              "type": "touchMove",
+              "x": 215.7,
+              "y": 1120,
+              "t": 221
+            },
+            {
+              "type": "touchMove",
+              "x": 197.9,
+              "y": 1120,
+              "t": 256
+            },
+            {
+              "type": "touchMove",
+              "x": 180.0,
+              "y": 1120,
+              "t": 305
+            },
+            {
+              "type": "touchMove",
+              "x": 162.1,
+              "y": 1120,
+              "t": 367
+            },
+            {
+              "type": "touchMove",
+              "x": 144.3,
+              "y": 1120,
+              "t": 422
+            },
+            {
+              "type": "touchMove",
+              "x": 126.4,
+              "y": 1120,
+              "t": 456
+            },
+            {
+              "type": "touchMove",
+              "x": 108.6,
+              "y": 1120,
+              "t": 507
+            },
+            {
+              "type": "touchMove",
+              "x": 90.7,
+              "y": 1120,
+              "t": 562
+            },
+            {
+              "type": "touchMove",
+              "x": 72.9,
+              "y": 1120,
+              "t": 608
+            },
+            {
+              "type": "touchMove",
+              "x": 55.0,
+              "y": 1120,
+              "t": 655
+            },
+            {
+              "type": "touchEnd",
+              "x": 55,
+              "y": 1120,
+              "t": 704
+            }
+          ],
+          "start_x": 305,
+          "end_x": 55,
+          "y": 1120
+        }
+      ],
+      "maxScrollLeft": 156,
+      "box_count_before": 7,
+      "box_count_after": 7
+    }
+  },
+  "shots": [
+    "mask-copy-v0.1.11-mobile-mode-390.png",
+    "mask-copy-v0.1.11-zoom-390-160-left.png",
+    "mask-copy-v0.1.11-zoom-390-160-right.png",
+    "mask-copy-v0.1.11-zoom-360-160-left.png",
+    "mask-copy-v0.1.11-zoom-360-160-right.png",
+    "mask-copy-v0.1.11-mobile-draw-mode-390.png",
+    "mask-copy-v0.1.11-mobile-added-box-390.png",
+    "mask-copy-v0.1.11-mobile-reopen-390.png",
+    "mask-copy-v0.1.11-mobile-final-390.png"
+  ],
+  "editor_record": "02f5aaa35101",
+  "initial_boxes": 7,
+  "default_mode": "pan",
+  "export": {
+    "record": "1b535f0b646a",
+    "url": "http://127.0.0.1:8036/app/records/1b535f0b646a",
+    "output_pages": 4,
+    "pdf_bytes": 205857,
+    "pdf_sha256": "560ebd6330808fa4a29cd68b6c0e103c4a9393d6136b534dcb54e25c53df2f67",
+    "csv_bytes": 286,
+    "csv_sha256": "ad35e1660ed9911366cd5fe837ea60b918e17aaf70e2d97b63b7e4405e832619",
+    "heading": "脱敏副本"
+  },
+  "adjust": {
+    "before_boxes": 7,
+    "after_boxes": 8,
+    "box": {
+      "page": 1,
+      "label": "右侧空白",
+      "x": 430,
+      "y": 600,
+      "w": 70,
+      "h": 24
+    },
+    "save_responses": [
+      {
+        "url": "http://127.0.0.1:8036/app/records/02f5aaa35101/boxes",
+        "status": 303,
+        "method": "POST"
+      }
+    ],
+    "reopen": {
+      "url": "http://127.0.0.1:8036/app/records/02f5aaa35101",
+      "mode": "pan",
+      "total_boxes": 8,
+      "page_rows": 4,
+      "box": {
+        "page": 1,
+        "label": "右侧空白",
+        "x": 430,
+        "y": 600,
+        "w": 70,
+        "h": 24
+      },
+      "coords": [
+        "430",
+        "600",
+        "70",
+        "24"
+      ],
+      "label": "右侧空白",
+      "confirmed": true,
+      "page_status": [
+        "4/4 已确认",
+        "2/2 已确认",
+        "1/1 已确认 · 90°",
+        "1/1 已确认"
+      ],
+      "save_state": "改动会写回这条记录，不会覆盖原 PDF。"
+    }
+  },
+  "initial_mode": "pan",
+  "note": "touch swipe via CDP Input.dispatchTouchEvent; pan mode never calls frame pointer draw",
+  "generated_at": "2026-11-29T20:10:31+08:00",
+  "source_files": {
+    "pyproject.toml": "7deca9f685db814b00973e8d1a0a2566a240fd69fe2365de64cbb28942d28368",
+    "static/app.css": "5ed502364ea0eac3119d76725066d7ab6d14ffd558e418416eb64e31cbd65e10",
+    "templates/mask_record.html": "337c29635429a2702f426fe4c0b915a198b0a808729f892f36f611c960370433",
+    "templates/base.html": "05c4cafc7f85a417f7afec78204745a580d41eaa88b6d8a024a8227b0a80ca03"
+  },
+  "screenshots": {
+    "mask-copy-v0.1.11-mobile-mode-390.png": {
+      "bytes": 46079,
+      "sha256": "3cac539e2e344ad36616f9afbd5f97781df458402c93f03541f06f03530f1f13",
+      "px": [
+        390,
+        1200
+      ]
+    },
+    "mask-copy-v0.1.11-zoom-390-160-left.png": {
+      "bytes": 49969,
+      "sha256": "91be5de8fbeba36e6aaad06bda46a495bb766149cd7e0bc8117a3352aa0e17fd",
+      "px": [
+        390,
+        1200
+      ]
+    },
+    "mask-copy-v0.1.11-zoom-390-160-right.png": {
+      "bytes": 43480,
+      "sha256": "9b119e4cc9096fc4bcc7c6076055a49af63bf0320812ad637c730231f1525c5d",
+      "px": [
+        390,
+        1200
+      ]
+    },
+    "mask-copy-v0.1.11-zoom-360-160-left.png": {
+      "bytes": 45715,
+      "sha256": "41b17c564915c5180ba8b1cb861530aa37c6dc6825f812bf8533291037f095cd",
+      "px": [
+        360,
+        1200
+      ]
+    },
+    "mask-copy-v0.1.11-zoom-360-160-right.png": {
+      "bytes": 42974,
+      "sha256": "02a2e2b392c28d30170d25edb9d4560363626aa508f793d4d441cf9df0f19f17",
+      "px": [
+        360,
+        1200
+      ]
+    },
+    "mask-copy-v0.1.11-mobile-draw-mode-390.png": {
+      "bytes": 46180,
+      "sha256": "1654675a50c9512911756e69f44d09d83b8487bad71ad39b5070c7a01565eb62",
+      "px": [
+        390,
+        1200
+      ]
+    },
+    "mask-copy-v0.1.11-mobile-added-box-390.png": {
+      "bytes": 40549,
+      "sha256": "6cd0dbee7c82859d04254a82e2b5baf70a8d551b312a214622fd83f6dc91ec4e",
+      "px": [
+        390,
+        1200
+      ]
+    },
+    "mask-copy-v0.1.11-mobile-reopen-390.png": {
+      "bytes": 46748,
+      "sha256": "c0b883b00afe5631e07f073eb71cf1489b7b3b36ee71c26935b1fae8c59f5916",
+      "px": [
+        390,
+        1200
+      ]
+    },
+    "mask-copy-v0.1.11-mobile-final-390.png": {
+      "bytes": 49534,
+      "sha256": "76c68490370526c30a14bd01ebb564a8bdf4a2c1bcde639bca4db0a5c3ae7f93",
+      "px": [
+        390,
+        1200
+      ]
+    }
+  },
+  "output_pdf": {
+    "pages": 4,
+    "attachments": [],
+    "metadata": {
+      "Title": "1b535f0b646a-masked",
+      "CreationDate": "D:20261129120627Z",
+      "ModDate": "D:20261129120627Z"
+    },
+    "raw_text_repr": "'\\n\\n\\n'",
+    "stripped_text_length": 0,
+    "bytes": 205857,
+    "sha256": "560ebd6330808fa4a29cd68b6c0e103c4a9393d6136b534dcb54e25c53df2f67"
+  },
+  "video": {
+    "bytes": 1256816,
+    "sha256": "588ac56e9186c91907f00d8b165d66bc8ac8902e0e9f96400f830e4adb749e7c",
+    "width": 390,
+    "height": 1200,
+    "duration_seconds": 13.2
+  },
+  "code_commit": "1a979588c124a655c3353b3ef0c9fc5a4e38f659",
+  "source_hash_basis": "sha256 of git blob content at code_commit (canonical LF)"
+}
