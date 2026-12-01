@@ -250,7 +250,7 @@ Dockerfile 使用 `python:3.11-slim`，从 `ghcr.io/astral-sh/uv` 复制 `uv`，
 
 ## 作者
 
-shiyi · GitHub [@wushiyi105-jpg](https://github.com/wushiyi105-jpg) · 18384198104
+John Abuhl · 邮箱 JohnAbuhl@outlook.com
 
 MIT License，见 [LICENSE](./LICENSE)。
 
