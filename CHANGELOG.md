@@ -1,5 +1,13 @@
 # 变更记录
 
+## 0.1.12 · 2026-12-02
+
+- 新增 AI 复核台：在预览/成品记录上提供判断、解释、生成处置说明和工具反馈规划四项能力；模型只读业务字段，不读源 PDF/成品 PDF 字节、Key 和设置。
+- 四个受限工具 `record_context`、`pending_items`、`box_context`、`coverage_basis`，最多 5 步；有待处理项风险下限 high，重复动作/工具失败/非法动作写入轨迹与停止原因。
+- 处置说明可编辑保存，`expected_revision` 乐观锁，旧页面 409 保留本次编辑并回填版本；支持导出 Markdown（判断、解释、引用、工具轨迹、正文）。
+- 新增四提示词 `prompts/mask-copy_{plan,judge,explain,generate}.md`、复核服务 `app/review.py`、模型端口四方法、`tests/test_review.py`（4 例）、本地桩 `scripts/local_openai_stub.py` 与证据脚本 `scripts/capture_review_v0112.py`。
+- 版本升至 `0.1.12`；未移动 v0.1.9–v0.1.11 的 tag/Release。本机 29 tests、77% coverage、ruff、mypy 全过；UI 证据见 `docs/V0.1.12-VERIFICATION.md`。
+
 ## 0.1.11 · 2026-11-29
 
 - 补 v0.1.10 复核退回的手机触控平移：工具栏新增「画框／平移」两个 44px 模式按钮，`aria-pressed` 同步；触屏默认平移，桌面默认画框，切换时清掉未完成草稿并更新提示。

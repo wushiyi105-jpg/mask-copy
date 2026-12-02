@@ -174,13 +174,13 @@ mask-copy/
 │   ├── adapters/      pdf.py  db.py  model_api.py
 │   ├── iface/         web.py  config.py  settings_store.py
 │   └── __main__.py    Typer: web / sample
-├── templates/         index / mask_record / record / list / settings / help
+├── templates/         index / mask_record / record / list / review / settings / help
 ├── static/            app.css  samples/mask-sample.pdf
 ├── migrations/        Alembic 0001 / 0002
-├── scripts/           make_sample_pdf.py  legacy_snapshot.py  check_legacy_db.py
-├── tests/             25 条 + v0.1.2/v0.1.4/v0.1.7 fixtures
+├── scripts/           make_sample_pdf.py  legacy_snapshot.py  check_legacy_db.py  local_openai_stub.py  capture_review_v0112.py
+├── tests/             29 条 + v0.1.2/v0.1.4/v0.1.7 fixtures
 ├── assets/            工作台 GIF、成品 PDF、框 CSV、shots/、evidence/
-├── docs/              PAGES、UI-EVIDENCE、PIXEL-METRIC、V0.1.11-VERIFICATION、RELEASE-EVIDENCE-v0.1.11
+├── docs/              PAGES、UI-EVIDENCE、PIXEL-METRIC、V0.1.12-VERIFICATION、RELEASE-EVIDENCE-v0.1.11
 ├── README.md / README.en.md / SECURITY.md / CONTRIBUTING.md / CODE_OF_CONDUCT.md
 ├── Dockerfile / .dockerignore
 └── .github/workflows/test.yml
@@ -188,10 +188,10 @@ mask-copy/
 
 ## 质量与供应链
 
-- **测试**：25 条，覆盖领域框位解析、PDF 文本层/附件/旋转、真实导出复核、v0.1.2/v0.1.4/v0.1.7 旧库升级、Web 主路径、文件端点收口、保存重试和 `sample` CLI 兼容。
+- **测试**：29 条，覆盖领域框位解析、PDF 文本层/附件/旋转、真实导出复核、v0.1.2/v0.1.4/v0.1.7 旧库升级、Web 主路径、文件端点收口、保存重试、复核台判断/解释/生成/工具轨迹与 `sample` CLI 兼容。
 - **覆盖率**：本机 `coverage` 77%，CI `coverage report --fail-under=70` 低于 70% 直接失败；`coverage.xml` 作为工件保留。
 - **Codecov**：`codecov/codecov-action@v4` 上传 `coverage.xml`；CI 运行后以 Actions 与 Codecov 页面为准。
-- **静态检查**：`ruff check .` 全过；`mypy mask_copy` 20 个源文件无问题。
+- **静态检查**：`ruff check .` 全过；`mypy mask_copy` 21 个源文件无问题。
 - **依赖审计**：`pip-audit --skip-editable` 在锁定环境无已知漏洞；`cryptography` 50.0.2、`pillow` 13.0.0、`pytest` 9.2.0。
 - **旧库回归**：v0.1.2 / v0.1.4 两套 fixture 在 CI 里先快照、再 `alembic upgrade head`、再逐条比对记录和下载 SHA；空库升级同样保留，检查输出进入工件。
 - **容器**：CI `docker` job 构建镜像并探活 `/app`；本机无 Docker，未本地重复。
@@ -203,6 +203,10 @@ mask-copy/
 Dockerfile 使用 `python:3.11-slim`，从 `ghcr.io/astral-sh/uv` 复制 `uv`，`uv sync --frozen --no-dev` 安装锁定依赖，`EXPOSE 8000`，CMD 为 `uvicorn mask_copy.iface.web:app --host 0.0.0.0 --port 8000`。CI 会构建、启动并轮询 `/app`。
 
 ## 界面证据
+
+### v0.1.12 AI 复核台
+
+复核台在记录页发起：模型只读页数、框位、待处理项、页面状态和工具返回，不读源 PDF/成品 PDF 字节、Key 与设置。高风险分支走 `record_context → pending_items → box_context → coverage_basis → finish` 五步；判断风险有下限，处置说明可编辑保存（乐观锁 409 回填）并导出 Markdown。6 张 1280/390 截图、逐项检查 JSON、导出 Markdown 与本地桩轨迹在 `assets/evidence/mask-copy-v0.1.12-review-ui.json`、`assets/shots/mask-copy-v0.1.12-review-*.png`，口径见 `docs/V0.1.12-VERIFICATION.md`。
 
 ### v0.1.11 手机触控平移
 

@@ -1,4 +1,4 @@
-# 页面与工作台 · v0.1.11
+# 页面与工作台 · v0.1.12
 
 ## 站点地图
 
@@ -14,6 +14,7 @@
 | 个人主页 | `/app/me` | 本机用户 | 身份、最近记录 | 去设置 | 正常 | 单列 | 设置 |
 | 设置 | `/app/settings` | 本机用户 | 显示名、单位 | 保存 | 已保存 | 单列 | 个人主页 |
 | 帮助 | `/help` | 访客 | 三步遮挡、数据位置、导出核验范围、模型无 Key 回退、作者 `#project-author`、支持入口 | 返回工作台 | 正常 | 单列 | 工作台 |
+| AI 复核台 | `/app/records/{id}/review` | 本机用户 | 发送范围确认、AI 判断/解释/处置说明、工具轨迹、可编辑复核说明与 Markdown 导出 | 发起复核 / 保存说明 | 待确认 / 有待处理 / 各页已确认 | 单列，说明表单全宽 | 原记录 |
 
 ## 默认工作台
 
@@ -55,4 +56,6 @@
 - `/app/records/{id}/redact`：确认后重建图像层 PDF；有空页或未确认框返回 400；输出文本/附件/未允许元数据任一未清干净，删除产物并返回 400。`/files/` 只允许 `previews|artifacts/<12位id>/page-N.png`，不提供数据库、设置或上传原文件。
 - `/app/records/{id}/download.pdf`：下载实际脱敏副本。
 - `/files/previews/...`、`/files/artifacts/...`：只读本地页图，路径限制在 `data/` 下。
+- `/app/records/{id}/review`（GET 确认页 / POST 发起复核）：模型只读业务字段；四工具 `record_context`、`pending_items`、`box_context`、`coverage_basis`，最多 5 步；判断风险有下限（有待处理项至少 high）。
+- `/app/reviews/{id}`：复核结果页；`POST /app/reviews/{id}/memo` 用 `expected_revision` 乐观锁保存处置说明，旧页面 409 保留本次编辑并回填版本；`GET /app/reviews/{id}.md` 导出复核 Markdown。
 

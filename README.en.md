@@ -109,7 +109,7 @@ CI builds and starts the container and probes `/app`. Docker is not installed on
 | `uv run python -m mask_copy web [--host 127.0.0.1] [--port 8000]` | Start the web workbench, default 8000 |
 | `uv run python -m mask_copy sample [--json-out]` | Run the built-in sample through the domain flow |
 | `uv run alembic upgrade head` | Upgrade the database to `0002` |
-| `uv run pytest` | Run 25 tests |
+| `uv run pytest` | Run 29 tests |
 | `uv run coverage run --source=mask_copy -m pytest && uv run coverage report --fail-under=70` | Enforce the 70% coverage gate |
 | `uv run ruff check .` | Style check |
 | `uv run mypy mask_copy` | Type check |
@@ -165,13 +165,13 @@ mask-copy/
 │   ├── adapters/      pdf.py  db.py  model_api.py
 │   ├── iface/         web.py  config.py  settings_store.py
 │   └── __main__.py    Typer: web / sample
-├── templates/         index / mask_record / record / list / settings / help
+├── templates/         index / mask_record / record / list / review / settings / help
 ├── static/            app.css  samples/mask-sample.pdf
 ├── migrations/        Alembic 0001 / 0002
-├── scripts/           make_sample_pdf.py  legacy_snapshot.py  check_legacy_db.py
-├── tests/             25 tests + v0.1.2/v0.1.4/v0.1.7 fixtures
+├── scripts/           make_sample_pdf.py  legacy_snapshot.py  check_legacy_db.py  local_openai_stub.py  capture_review_v0112.py
+├── tests/             29 tests + v0.1.2/v0.1.4/v0.1.7 fixtures
 ├── assets/            assets/demo.gif, output PDFs, box CSVs, shots/, evidence/
-├── docs/              PAGES, UI-EVIDENCE, PIXEL-METRIC, V0.1.11-VERIFICATION, RELEASE-EVIDENCE-v0.1.11
+├── docs/              PAGES, UI-EVIDENCE, PIXEL-METRIC, V0.1.12-VERIFICATION, RELEASE-EVIDENCE-v0.1.11
 ├── README.md / README.en.md / SECURITY.md / CONTRIBUTING.md / CODE_OF_CONDUCT.md
 ├── Dockerfile / .dockerignore
 └── .github/workflows/test.yml
@@ -179,7 +179,7 @@ mask-copy/
 
 ## Quality and supply chain
 
-- **Tests**: 25 tests cover box parsing, text/attachment/rotation handling, real export verification, v0.1.2/v0.1.4/v0.1.7 upgrades, the web path, file-endpoint scope, save retry, and the `sample` CLI.
+- **Tests**: 29 tests cover box parsing, text/attachment/rotation handling, real export verification, v0.1.2/v0.1.4/v0.1.7 upgrades, the web path, file-endpoint scope, save retry, the review台 judgment/explanation/memo/tool trace, and the `sample` CLI.
 - **Coverage**: local `coverage` 77%; CI enforces `coverage report --fail-under=70` and keeps `coverage.xml`.
 - **Codecov**: `codecov/codecov-action@v4` uploads `coverage.xml`; use the Actions and Codecov pages for the authoritative run.
 - **Static checks**: `ruff check .` passes; `mypy mask_copy` reports 0 issues across 20 source files.
