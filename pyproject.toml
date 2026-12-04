@@ -1,6 +1,6 @@
 [project]
 name = "mask-copy"
-version = "0.1.16"
+version = "0.1.17"
 description = "PDF 遮挡副本：上传有文字层的 PDF，页面上直接画框，导出无可提取文字层/附件的图像副本。"
 readme = "README.md"
 requires-python = ">=3.11"
