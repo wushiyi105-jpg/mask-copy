@@ -6,10 +6,12 @@ import threading
 
 import pytest
 
-from mask_copy.adapters.db import Record, SessionLocal
+from mask_copy.adapters.db import Base, Record, SessionLocal, engine
 from mask_copy.app import review_task
 
 CONFIG = {"base_url": "https://api.example.com/v1", "model": "fake-model", "api_key": "sk-test"}
+
+Base.metadata.create_all(engine)
 
 
 def _checkpoint(_state, _version):
